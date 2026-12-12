@@ -405,7 +405,7 @@ fn fence_character(trimmed: &str) -> Option<char> {
 
 /// Joins body lines, dropping leading and trailing blank lines. Returns `None`
 /// when nothing but whitespace remains.
-fn collapse(lines: &[String]) -> Option<String> {
+fn collapse(lines: &[&str]) -> Option<String> {
     let mut start = 0;
     let mut end = lines.len();
     while start < end && trim_whitespace(&lines[start]).is_empty() {
@@ -503,14 +503,14 @@ struct ExtractedFrontmatter {
     body_start_line: usize,
 }
 
-struct PendingPlane {
+struct PendingPlane<'a> {
     line_number: usize,
     attributes: BTreeMap<String, String>,
-    body_lines: Vec<String>,
+    body_lines: Vec<&'a str>,
 }
 
 fn extract_frontmatter(
-    lines: &[String],
+    lines: &[&str],
     context: &ParseContext<'_>,
 ) -> Result<ExtractedFrontmatter, ParseFailure> {
     let mut index = 0;
@@ -697,17 +697,17 @@ struct ParsedBody {
 }
 
 fn parse_body(
-    lines: &[String],
+    lines: &[&str],
     body_start_line: usize,
     context: &ParseContext<'_>,
 ) -> Result<ParsedBody, ParseFailure> {
     let mut seen_z = HashSet::new();
     let mut planes: Vec<Plane> = Vec::new();
     let mut pending: Option<PendingPlane> = None;
-    let mut preamble_lines: Vec<String> = Vec::new();
+    let mut preamble_lines: Vec<&str> = Vec::new();
     let mut fence: Option<char> = None;
 
-    for (offset, raw) in lines.iter().enumerate() {
+    for (offset, &raw) in lines.iter().enumerate() {
         context.check()?;
         let line_number = body_start_line + offset;
         let trimmed = trim_whitespace(raw);
@@ -717,8 +717,10 @@ fn parse_body(
         // block) is body text, not a new plane.
         let mut is_directive = false;
         if let Some(open) = fence {
-            let closing: String = [open, open, open].iter().collect();
-            if trimmed.starts_with(&closing) {
+            // A char array would match any one of its characters (the &[char]
+            // Pattern semantics), so compare against the literal marker.
+            let closing: &str = if open == '`' { "```" } else { "~~~" };
+            if trimmed.starts_with(closing) {
                 fence = None;
             }
         } else if let Some(opened) = fence_character(trimmed) {
@@ -729,8 +731,8 @@ fn parse_body(
 
         if !is_directive {
             match pending.as_mut() {
-                Some(current) => current.body_lines.push(raw.clone()),
-                None => preamble_lines.push(raw.clone()),
+                Some(current) => current.body_lines.push(raw),
+                None => preamble_lines.push(raw),
             }
             continue;
         }
@@ -817,15 +819,17 @@ pub fn parse(source: &str) -> Result<Document, ParseError> {
 
 fn parse_internal(source: &str, context: &ParseContext<'_>) -> Result<Document, ParseFailure> {
     context.check()?;
-    let mut normalized = source.replace("\r\n", "\n");
-    if let Some(stripped) = normalized.strip_prefix('\u{FEFF}') {
-        normalized = stripped.to_string();
-    }
-    let mut lines = Vec::new();
-    for line in normalized.split('\n') {
-        context.check()?;
-        lines.push(line.to_string());
-    }
+    // Only copy when the source actually contains CRLF; otherwise borrow.
+    let normalized: std::borrow::Cow<'_, str> = if source.contains("\r\n") {
+        std::borrow::Cow::Owned(source.replace("\r\n", "\n"))
+    } else {
+        std::borrow::Cow::Borrowed(source)
+    };
+    let normalized = match normalized.strip_prefix('\u{FEFF}') {
+        Some(stripped) => std::borrow::Cow::Owned(stripped.to_string()),
+        None => normalized,
+    };
+    let lines: Vec<&str> = normalized.split('\n').collect();
 
     let frontmatter = extract_frontmatter(&lines, context)?;
     let interpreted = interpret_frontmatter(&frontmatter.fields, context)?;
