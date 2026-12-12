@@ -523,10 +523,10 @@ struct ExtractedFrontmatter {
     body_start_line: usize,
 }
 
-struct PendingPlane<'a> {
+struct PendingPlane {
     line_number: usize,
-    attributes: BTreeMap<String, String>,
-    body_lines: Vec<&'a str>,
+    reserved: ReservedAttrs,
+    extras: BTreeMap<String, String>,
 }
 
 fn extract_frontmatter(
@@ -623,13 +623,24 @@ fn interpret_frontmatter(
     }
 }
 
+/// The four reserved plane attributes, kept out of the extras map so
+/// `make_plane` never rebuilds a BTreeMap it is about to destructure.
+#[derive(Default)]
+struct ReservedAttrs {
+    z: Option<String>,
+    x: Option<String>,
+    y: Option<String>,
+    label: Option<String>,
+}
+
 fn parse_directive(
     trimmed: &str,
     line: usize,
     context: &ParseContext<'_>,
-) -> Result<BTreeMap<String, String>, ParseFailure> {
+) -> Result<(ReservedAttrs, BTreeMap<String, String>), ParseFailure> {
     let remainder = trim_whitespace(&trimmed["@plane".len()..]);
-    let mut result: BTreeMap<String, String> = BTreeMap::new();
+    let mut reserved = ReservedAttrs::default();
+    let mut extras: BTreeMap<String, String> = BTreeMap::new();
     let mut keys = BTreeMap::new();
 
     for token in tokenize(remainder, line, context)? {
@@ -657,15 +668,24 @@ fn parse_directive(
                     }
                     .into());
                 }
-                context.insert_source_value(&mut result, &mut keys, key.into_owned(), value)?;
+                // Reserved keys are ASCII, so the lowercase Cow already holds
+                // the exact key; a repeated reserved key overwrites, matching
+                // the map's last-wins overwrite.
+                match key.as_ref() {
+                    "z" => reserved.z = Some(value),
+                    "x" => reserved.x = Some(value),
+                    "y" => reserved.y = Some(value),
+                    "label" => reserved.label = Some(value),
+                    _ => context.insert_source_value(&mut extras, &mut keys, key.into_owned(), value)?,
+                }
             }
         }
     }
 
-    Ok(result)
+    Ok((reserved, extras))
 }
 fn optional_double(
-    value: Option<&String>,
+    value: Option<&str>,
     key: &str,
     line: usize,
 ) -> Result<Option<f64>, ParseError> {
@@ -681,38 +701,28 @@ fn optional_double(
     }
 }
 
-fn make_plane(pending: PendingPlane) -> Result<Plane, ParseError> {
-    let attributes = pending.attributes;
-    let line = pending.line_number;
+fn make_plane(pending: PendingPlane, body: String) -> Result<Plane, ParseError> {
+    let PendingPlane {
+        line_number: line,
+        reserved,
+        extras,
+    } = pending;
 
-    let z_raw = attributes
-        .get("z")
+    let z_raw = reserved
+        .z
+        .as_deref()
         .ok_or(ParseError::MissingPlanePosition { line })?;
     let z = parse_finite_decimal(z_raw).ok_or_else(|| ParseError::InvalidPlaneDirective {
         line,
         detail: format!("z must be a finite decimal number, found '{z_raw}'"),
     })?;
 
-    let x = optional_double(attributes.get("x"), "x", line)?;
-    let y = optional_double(attributes.get("y"), "y", line)?;
+    let x = optional_double(reserved.x.as_deref(), "x", line)?;
+    let y = optional_double(reserved.y.as_deref(), "y", line)?;
 
-    // Move the reserved and extra entries out instead of cloning them.
-    let mut extras: BTreeMap<String, String> = BTreeMap::new();
-    let mut label: Option<String> = None;
-    for (key, value) in attributes {
-        match key.as_str() {
-            "label" => label = Some(value),
-            "z" | "x" | "y" => {}
-            _ => {
-                extras.insert(key, value);
-            }
-        }
-    }
-
-    let body = collapse(&pending.body_lines).unwrap_or_default();
     Ok(Plane {
         z,
-        label,
+        label: reserved.label,
         x,
         y,
         attributes: extras,
@@ -733,7 +743,10 @@ fn parse_body(
     let mut seen_z = HashSet::new();
     let mut planes: Vec<Plane> = Vec::new();
     let mut pending: Option<PendingPlane> = None;
-    let mut preamble_lines: Vec<&str> = Vec::new();
+    // One line buffer, reused for the preamble and every plane body: the
+    // collapse at each boundary copies into the plane's owned String anyway.
+    let mut buffer: Vec<&str> = Vec::new();
+    let mut preamble: Option<String> = None;
     let mut fence: Option<char> = None;
 
     for (offset, &raw) in lines.iter().enumerate() {
@@ -759,30 +772,35 @@ fn parse_body(
         }
 
         if !is_directive {
-            match pending.as_mut() {
-                Some(current) => current.body_lines.push(raw),
-                None => preamble_lines.push(raw),
-            }
+            buffer.push(raw);
             continue;
         }
 
         if let Some(flushed) = pending.take() {
-            flush_pending(flushed, &mut seen_z, &mut planes)?;
+            let body = collapse(&buffer).unwrap_or_default();
+            buffer.clear();
+            flush_pending(flushed, body, &mut seen_z, &mut planes)?;
+        } else if preamble.is_none() {
+            // Lines before the first directive are the preamble.
+            preamble = collapse(&buffer);
+            buffer.clear();
         }
 
-        let attributes = parse_directive(trimmed, line_number, context)?;
+        let (reserved, extras) = parse_directive(trimmed, line_number, context)?;
         pending = Some(PendingPlane {
             line_number,
-            attributes,
-            body_lines: Vec::new(),
+            reserved,
+            extras,
         });
     }
 
     if let Some(flushed) = pending.take() {
-        flush_pending(flushed, &mut seen_z, &mut planes)?;
+        let body = collapse(&buffer).unwrap_or_default();
+        buffer.clear();
+        flush_pending(flushed, body, &mut seen_z, &mut planes)?;
+    } else if planes.is_empty() && preamble.is_none() {
+        preamble = collapse(&buffer);
     }
-
-    let preamble = collapse(&preamble_lines);
 
     if planes.is_empty() {
         return match preamble {
@@ -809,10 +827,11 @@ fn parse_body(
 
 fn flush_pending(
     pending: PendingPlane,
+    body: String,
     seen_z: &mut HashSet<u64>,
     planes: &mut Vec<Plane>,
 ) -> Result<(), ParseError> {
-    let plane = make_plane(pending)?;
+    let plane = make_plane(pending, body)?;
     if !seen_z.insert(storage::position_key(plane.z)) {
         return Err(ParseError::DuplicatePlane { z: plane.z });
     }
