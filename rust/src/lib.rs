@@ -313,39 +313,48 @@ fn starts_plane_directive(line: &str) -> bool {
 /// Splits a directive remainder into tokens, keeping single- or double-quoted
 /// spans intact. A backslash inside a quoted span escapes the next character, so
 /// `\"` does not close a double-quoted value. Returns an error on an
-/// unterminated quote.
-fn tokenize(
-    input: &str,
+/// unterminated quote. Tokens borrow from the input: quoting only decides
+/// where tokens end, so no token is copied.
+fn tokenize<'a>(
+    input: &'a str,
     line: usize,
     context: &ParseContext<'_>,
-) -> Result<Vec<String>, ParseFailure> {
-    let mut tokens: Vec<String> = Vec::new();
-    let mut current = String::new();
-    let mut active_quote: Option<char> = None;
+) -> Result<Vec<&'a str>, ParseFailure> {
+    let bytes = input.as_bytes();
+    let mut tokens: Vec<&str> = Vec::new();
+    let mut start = 0;
+    let mut in_token = false;
+    let mut active_quote: Option<u8> = None;
     let mut escaped = false;
 
-    for (index, character) in input.chars().enumerate() {
+    for (index, &byte) in bytes.iter().enumerate() {
         if index.is_multiple_of(4096) {
             context.check()?;
         }
         if let Some(quote) = active_quote {
-            current.push(character);
             if escaped {
                 escaped = false;
-            } else if character == '\\' {
+            } else if byte == b'\\' {
                 escaped = true;
-            } else if character == quote {
+            } else if byte == quote {
                 active_quote = None;
             }
-        } else if character == '"' || character == '\'' {
-            active_quote = Some(character);
-            current.push(character);
-        } else if character == ' ' || character == '\t' {
-            if !current.is_empty() {
-                tokens.push(std::mem::take(&mut current));
+        } else if byte == b'"' || byte == b'\'' {
+            if !in_token {
+                start = index;
+                in_token = true;
+            }
+            active_quote = Some(byte);
+        } else if byte == b' ' || byte == b'\t' {
+            if in_token {
+                tokens.push(&input[start..index]);
+                in_token = false;
             }
         } else {
-            current.push(character);
+            if !in_token {
+                start = index;
+                in_token = true;
+            }
         }
     }
 
@@ -356,8 +365,8 @@ fn tokenize(
         }
         .into());
     }
-    if !current.is_empty() {
-        tokens.push(current);
+    if in_token {
+        tokens.push(&input[start..]);
     }
     Ok(tokens)
 }
@@ -655,7 +664,6 @@ fn parse_directive(
 
     Ok(result)
 }
-
 fn optional_double(
     value: Option<&String>,
     key: &str,

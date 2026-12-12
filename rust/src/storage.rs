@@ -836,18 +836,18 @@ pub(crate) fn canonical_data(
     for plane in &document.planes {
         writer.line("")?;
         writer.append("@plane z=")?;
-        writer.append(&canonical_number(plane.z))?;
+        append_canonical_number(&mut writer, plane.z)?;
         if let Some(label) = &plane.label {
             writer.append(" label=")?;
             writer.quoted(label)?;
         }
         if let Some(x) = plane.x {
             writer.append(" x=")?;
-            writer.append(&canonical_number(x))?;
+            append_canonical_number(&mut writer, x)?;
         }
         if let Some(y) = plane.y {
             writer.append(" y=")?;
-            writer.append(&canonical_number(y))?;
+            append_canonical_number(&mut writer, y)?;
         }
         for key in canonical_keys(&plane.attributes, options)? {
             let value = &plane.attributes[key];
@@ -902,6 +902,37 @@ fn lowered_key(key: &str) -> std::borrow::Cow<'_, str> {
         std::borrow::Cow::Owned(key.to_lowercase())
     }
 }
+
+/// Writes a canonical coordinate straight into the writer. Integral values,
+/// the common case, are formatted on the stack instead of through a String.
+fn append_canonical_number(
+    writer: &mut BoundedWriter<'_>,
+    value: f64,
+) -> Result<(), DocumentStorageError> {
+    if value == value.round() && value.abs() < 1e15 {
+        let mut buffer = [0u8; 20];
+        let mut end = buffer.len();
+        let mut magnitude = (value as i64).unsigned_abs();
+        loop {
+            end -= 1;
+            buffer[end] = b'0' + (magnitude % 10) as u8;
+            magnitude /= 10;
+            if magnitude == 0 {
+                break;
+            }
+        }
+        // Ordered comparison, not is_sign_negative: -0.0 must spell "0",
+        // exactly like the (value as i64).to_string() path it replaces.
+        if value < 0.0 {
+            end -= 1;
+            buffer[end] = b'-';
+        }
+        writer.append_bytes(&buffer[end..])
+    } else {
+        let text = canonical_number(value);
+        writer.append(&text)
+    }
+}
 impl<'a> BoundedWriter<'a> {
     fn new(maximum: usize, options: &'a OperationOptions) -> Self {
         Self {
@@ -916,6 +947,14 @@ impl<'a> BoundedWriter<'a> {
             return Err(DocumentStorageError::OversizedOutput);
         }
         self.data.extend_from_slice(text.as_bytes());
+        Ok(())
+    }
+    fn append_bytes(&mut self, bytes: &[u8]) -> Result<(), DocumentStorageError> {
+        self.options.check()?;
+        if bytes.len() > self.maximum - self.data.len() {
+            return Err(DocumentStorageError::OversizedOutput);
+        }
+        self.data.extend_from_slice(bytes);
         Ok(())
     }
     fn line(&mut self, text: &str) -> Result<(), DocumentStorageError> {
