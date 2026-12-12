@@ -245,6 +245,21 @@ fn is_foundation_whitespace(character: char) -> bool {
 
 /// Mirrors Swift `trimmingCharacters(in: .whitespaces)`.
 fn trim_whitespace(value: &str) -> &str {
+    // Fast path: `\t` and space are the only ASCII members of the foundation
+    // whitespace set, so an ordinary-ASCII first and last byte mean there is
+    // nothing to trim; the multi-byte members cannot hide behind an ASCII byte.
+    let bytes = value.as_bytes();
+    if bytes.len() >= 2 {
+        let first = bytes[0];
+        let last = bytes[bytes.len() - 1];
+        if first.is_ascii()
+            && last.is_ascii()
+            && !matches!(first, b' ' | b'\t')
+            && !matches!(last, b' ' | b'\t')
+        {
+            return value;
+        }
+    }
     value.trim_matches(is_foundation_whitespace)
 }
 
