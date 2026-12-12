@@ -443,27 +443,37 @@ pub(crate) fn parse_data(
     if data.len() > limits.maximum_decoded_bytes {
         return Err(DocumentStorageError::OversizedOutput);
     }
-    let mut lines = 1;
-    let mut record = 0;
-    for (index, byte) in data.iter().enumerate() {
-        if index % 65_536 == 0 {
-            options.check()?;
-        }
-        if *byte == 10 {
-            lines += 1;
-            record = 0;
-            if lines > limits.maximum_lines {
-                return Err(DocumentStorageError::TooManyLines);
+    // The line/record scan only enforces those two limits and carries the
+    // cancellation heartbeat; with unlimited limits and no token there is
+    // nothing left to enforce, and the parser re-checks cancellation per line.
+    let scan_limits = limits.maximum_lines != usize::MAX
+        || limits.maximum_record_bytes != usize::MAX
+        || options.cancellation.is_some();
+    if scan_limits {
+        let mut lines = 1;
+        let mut record = 0;
+        for (index, byte) in data.iter().enumerate() {
+            if index % 65_536 == 0 {
+                options.check()?;
             }
-        } else {
-            record += 1;
-            if record > limits.maximum_record_bytes {
-                return Err(DocumentStorageError::OversizedRecord);
+            if *byte == 10 {
+                lines += 1;
+                record = 0;
+                if lines > limits.maximum_lines {
+                    return Err(DocumentStorageError::TooManyLines);
+                }
+            } else {
+                record += 1;
+                if record > limits.maximum_record_bytes {
+                    return Err(DocumentStorageError::OversizedRecord);
+                }
             }
         }
     }
     let source = std::str::from_utf8(data).map_err(|_| DocumentStorageError::InvalidUtf8)?;
-    preflight_planes(source, limits, options)?;
+    if limits.maximum_planes != usize::MAX || limits.maximum_record_bytes != usize::MAX {
+        preflight_planes(source, limits, options)?;
+    }
     let document = crate::parse_with_options(source, options)?;
     validate_records(&document, limits, options)?;
     Ok(document)
