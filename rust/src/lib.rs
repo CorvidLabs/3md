@@ -311,17 +311,18 @@ fn starts_plane_directive(line: &str) -> bool {
 }
 
 /// Splits a directive remainder into tokens, keeping single- or double-quoted
-/// spans intact. A backslash inside a quoted span escapes the next character, so
-/// `\"` does not close a double-quoted value. Returns an error on an
-/// unterminated quote. Tokens borrow from the input: quoting only decides
-/// where tokens end, so no token is copied.
+/// spans intact, appending into the caller's reused buffer. A backslash inside a quoted
+/// span escapes the next character, so `\"` does not close a double-quoted value.
+/// Returns an error on an unterminated quote. Tokens borrow from the input: quoting only
+/// decides where tokens end, so no token is copied.
 fn tokenize<'a>(
     input: &'a str,
     line: usize,
     context: &ParseContext<'_>,
-) -> Result<Vec<&'a str>, ParseFailure> {
+    tokens: &mut Vec<&'a str>,
+) -> Result<(), ParseFailure> {
     let bytes = input.as_bytes();
-    let mut tokens: Vec<&str> = Vec::new();
+    tokens.clear();
     let mut start = 0;
     let mut in_token = false;
     let mut active_quote: Option<u8> = None;
@@ -368,7 +369,7 @@ fn tokenize<'a>(
     if in_token {
         tokens.push(&input[start..]);
     }
-    Ok(tokens)
+    Ok(())
 }
 
 /// Strips a single pair of matching surrounding quotes and reverses backslash
@@ -425,7 +426,12 @@ fn fence_character(trimmed: &str) -> Option<char> {
 
 /// Joins body lines, dropping leading and trailing blank lines. Returns `None`
 /// when nothing but whitespace remains.
-fn collapse(lines: &[&str]) -> Option<String> {
+///
+/// `source` is the string the lines were split from, and `lines` a consecutive
+/// run of that one `split('\n')`. Consecutive split spans plus their single
+/// '\n' separators are one contiguous span of `source`, so the selected run
+/// copies in one piece instead of a join's per-line copies.
+fn collapse(source: &str, lines: &[&str]) -> Option<String> {
     let mut start = 0;
     let mut end = lines.len();
     while start < end && trim_whitespace(&lines[start]).is_empty() {
@@ -437,7 +443,19 @@ fn collapse(lines: &[&str]) -> Option<String> {
     if start >= end {
         return None;
     }
-    Some(lines[start..end].join("\n"))
+    let selected = &lines[start..end];
+    let base = source.as_ptr() as usize;
+    let first = selected[0].as_ptr() as usize;
+    let last = selected[selected.len() - 1];
+    let last_end = last.as_ptr() as usize + last.len();
+    debug_assert!(first >= base && last_end <= base + source.len());
+    debug_assert!(
+        selected.windows(2).all(|pair| pair[1].as_ptr() as usize
+            == pair[0].as_ptr() as usize + pair[0].len() + 1)
+    );
+    Some(String::from(
+        &source[first - base..last_end - base],
+    ))
 }
 
 /// Parses a finite decimal number for `z`/`x`/`y`: optional sign, digits with an
@@ -523,9 +541,9 @@ struct ExtractedFrontmatter {
     body_start_line: usize,
 }
 
-struct PendingPlane {
+struct PendingPlane<'a> {
     line_number: usize,
-    reserved: ReservedAttrs,
+    reserved: ReservedAttrs<'a>,
     extras: BTreeMap<String, String>,
 }
 
@@ -625,25 +643,40 @@ fn interpret_frontmatter(
 
 /// The four reserved plane attributes, kept out of the extras map so
 /// `make_plane` never rebuilds a BTreeMap it is about to destructure.
+/// Plain (unquoted, unescaped) values borrow from the source line; only
+/// quoted or escaped values allocate.
 #[derive(Default)]
-struct ReservedAttrs {
-    z: Option<String>,
-    x: Option<String>,
-    y: Option<String>,
-    label: Option<String>,
+struct ReservedAttrs<'a> {
+    z: Option<std::borrow::Cow<'a, str>>,
+    x: Option<std::borrow::Cow<'a, str>>,
+    y: Option<std::borrow::Cow<'a, str>>,
+    label: Option<std::borrow::Cow<'a, str>>,
 }
 
-fn parse_directive(
-    trimmed: &str,
+/// [`unquote`] without allocating when the value is provably unchanged: no
+/// surrounding quote pair and no backslash to reverse.
+fn unquote_borrowed(value: &str) -> std::borrow::Cow<'_, str> {
+    if value.starts_with('"') || value.starts_with('\'') || value.contains('\\') {
+        std::borrow::Cow::Owned(unquote(value))
+    } else {
+        std::borrow::Cow::Borrowed(value)
+    }
+}
+
+fn parse_directive<'a>(
+    trimmed: &'a str,
     line: usize,
     context: &ParseContext<'_>,
-) -> Result<(ReservedAttrs, BTreeMap<String, String>), ParseFailure> {
+    tokens: &mut Vec<&'a str>,
+) -> Result<(ReservedAttrs<'a>, BTreeMap<String, String>), ParseFailure> {
     let remainder = trim_whitespace(&trimmed["@plane".len()..]);
     let mut reserved = ReservedAttrs::default();
     let mut extras: BTreeMap<String, String> = BTreeMap::new();
     let mut keys = BTreeMap::new();
 
-    for token in tokenize(remainder, line, context)? {
+    tokens.clear();
+    tokenize(remainder, line, context, tokens)?;
+    for token in tokens.iter().copied() {
         context.check()?;
         match token.find('=') {
             None => {
@@ -660,7 +693,7 @@ fn parse_directive(
                 } else {
                     std::borrow::Cow::Owned(key.to_lowercase())
                 };
-                let value = unquote(trim_whitespace(&token[separator + 1..]));
+                let value = unquote_borrowed(trim_whitespace(&token[separator + 1..]));
                 if key.is_empty() {
                     return Err(ParseError::InvalidPlaneDirective {
                         line,
@@ -676,7 +709,7 @@ fn parse_directive(
                     "x" => reserved.x = Some(value),
                     "y" => reserved.y = Some(value),
                     "label" => reserved.label = Some(value),
-                    _ => context.insert_source_value(&mut extras, &mut keys, key.into_owned(), value)?,
+                    _ => context.insert_source_value(&mut extras, &mut keys, key.into_owned(), value.into_owned())?,
                 }
             }
         }
@@ -701,7 +734,7 @@ fn optional_double(
     }
 }
 
-fn make_plane(pending: PendingPlane, body: String) -> Result<Plane, ParseError> {
+fn make_plane<'a>(pending: PendingPlane<'a>, body: String) -> Result<Plane, ParseError> {
     let PendingPlane {
         line_number: line,
         reserved,
@@ -722,7 +755,7 @@ fn make_plane(pending: PendingPlane, body: String) -> Result<Plane, ParseError> 
 
     Ok(Plane {
         z,
-        label: reserved.label,
+        label: reserved.label.map(std::borrow::Cow::into_owned),
         x,
         y,
         attributes: extras,
@@ -735,8 +768,9 @@ struct ParsedBody {
     planes: Vec<Plane>,
 }
 
-fn parse_body(
-    lines: &[&str],
+fn parse_body<'a>(
+    source: &str,
+    lines: &[&'a str],
     body_start_line: usize,
     context: &ParseContext<'_>,
 ) -> Result<ParsedBody, ParseFailure> {
@@ -746,6 +780,9 @@ fn parse_body(
     // One line buffer, reused for the preamble and every plane body: the
     // collapse at each boundary copies into the plane's owned String anyway.
     let mut buffer: Vec<&str> = Vec::new();
+    // One token buffer, reused across every directive: quoting only moves the
+    // spans, so nothing here needs to outlive one directive.
+    let mut tokens: Vec<&'a str> = Vec::new();
     let mut preamble: Option<String> = None;
     let mut fence: Option<char> = None;
 
@@ -777,16 +814,16 @@ fn parse_body(
         }
 
         if let Some(flushed) = pending.take() {
-            let body = collapse(&buffer).unwrap_or_default();
+            let body = collapse(source, &buffer).unwrap_or_default();
             buffer.clear();
             flush_pending(flushed, body, &mut seen_z, &mut planes)?;
         } else if preamble.is_none() {
             // Lines before the first directive are the preamble.
-            preamble = collapse(&buffer);
+            preamble = collapse(source, &buffer);
             buffer.clear();
         }
 
-        let (reserved, extras) = parse_directive(trimmed, line_number, context)?;
+        let (reserved, extras) = parse_directive(trimmed, line_number, context, &mut tokens)?;
         pending = Some(PendingPlane {
             line_number,
             reserved,
@@ -795,11 +832,11 @@ fn parse_body(
     }
 
     if let Some(flushed) = pending.take() {
-        let body = collapse(&buffer).unwrap_or_default();
+        let body = collapse(source, &buffer).unwrap_or_default();
         buffer.clear();
         flush_pending(flushed, body, &mut seen_z, &mut planes)?;
     } else if planes.is_empty() && preamble.is_none() {
-        preamble = collapse(&buffer);
+        preamble = collapse(source, &buffer);
     }
 
     if planes.is_empty() {
@@ -825,8 +862,8 @@ fn parse_body(
     Ok(ParsedBody { preamble, planes })
 }
 
-fn flush_pending(
-    pending: PendingPlane,
+fn flush_pending<'a>(
+    pending: PendingPlane<'a>,
     body: String,
     seen_z: &mut HashSet<u64>,
     planes: &mut Vec<Plane>,
@@ -882,6 +919,7 @@ fn parse_internal(source: &str, context: &ParseContext<'_>) -> Result<Document, 
     let frontmatter = extract_frontmatter(&lines, context)?;
     let interpreted = interpret_frontmatter(&frontmatter.fields, context)?;
     let parsed_body = parse_body(
+        &normalized,
         &lines[frontmatter.body_start_line - 1..],
         frontmatter.body_start_line,
         context,
