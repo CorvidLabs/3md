@@ -13,3 +13,5 @@ threemd = { path = "../../../rust" }
 
 [profile.release]
 debug = false
+lto = "fat"
+codegen-units = 1
