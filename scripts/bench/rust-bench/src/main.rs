@@ -33,7 +33,6 @@ const MIN_REPS: u32 = 1;
 const MAX_REPS: u32 = 100;
 
 struct Input {
-    name: String,
     /// Canonical text bytes.
     text: Vec<u8>,
     /// Bounded decode of the text (the perf-gate `d`).
@@ -89,7 +88,7 @@ fn main() {
             .unwrap_or_else(|e| fail(&format!("Examples/{name}: {e}")));
         let kind2 = storage::encode(&document, DocumentStorageFormat::Binary(DocumentCompression::None), &limits, &options)
             .unwrap_or_else(|e| fail(&format!("Examples/{name}: {e}")));
-        inputs.push(Input { name: format!("examples/{name}"), text, document, kind2 });
+        inputs.push(Input { text, document, kind2 });
     }
 
     // Probe: pick repetitions per (operation, input) so each run lasts >= PROBE_TARGET.
@@ -215,7 +214,7 @@ fn load_text(path: &str, name: &str) -> Input {
         .unwrap_or_else(|e| fail(&format!("{name}: {e}")));
     let kind2 = storage::encode(&document, DocumentStorageFormat::Binary(DocumentCompression::None), &limits, &options)
         .unwrap_or_else(|e| fail(&format!("{name}: {e}")));
-    Input { name: name.to_string(), text, document, kind2 }
+    Input { text, document, kind2 }
 }
 
 fn fail(message: &str) -> ! {

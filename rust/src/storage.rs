@@ -663,6 +663,19 @@ pub(crate) fn canonical_keys<'a>(
     map: &'a BTreeMap<String, String>,
     options: &OperationOptions,
 ) -> Result<Vec<&'a String>, DocumentStorageError> {
+    // Fast path: pure-ASCII keys are already NFC-identical, so the normalized
+    // order equals the map's byte order and no normalized copy is needed.
+    let mut all_ascii = true;
+    for key in map.keys() {
+        options.check()?;
+        if !key.is_ascii() {
+            all_ascii = false;
+            break;
+        }
+    }
+    if all_ascii {
+        return Ok(map.keys().collect());
+    }
     let mut keys = BTreeMap::new();
     for key in map.keys() {
         options.check()?;
@@ -746,6 +759,7 @@ pub(crate) fn canonical_data(
         ));
     }
     let mut seen = BTreeSet::new();
+    let mut writer_hint = 1_024usize;
     for plane in &document.planes {
         options.check()?;
         if !plane.z.is_finite()
@@ -761,8 +775,21 @@ pub(crate) fn canonical_data(
                 "Plane positions must be unique.".into(),
             ));
         }
+        // A capacity hint for the canonical text: bodies plus per-plane
+        // directive overhead. Over-reserving is harmless; doubling is not.
+        writer_hint += plane.body.len() + 128;
+        if let Some(label) = &plane.label {
+            writer_hint += label.len() + 16;
+        }
+        for (key, value) in &plane.attributes {
+            writer_hint += key.len() + value.len() + 16;
+        }
+    }
+    if let Some(preamble) = &document.preamble {
+        writer_hint += preamble.len() + 1;
     }
     let mut writer = BoundedWriter::new(limits.maximum_decoded_bytes, options);
+    writer.data.reserve(writer_hint);
     writer.line("---")?;
     writer.append("3md: ")?;
     writer.quoted(&document.version)?;
@@ -777,8 +804,8 @@ pub(crate) fn canonical_data(
     }
     for key in canonical_keys(&document.metadata, options)? {
         let value = &document.metadata[key];
-        let lowered = key.to_lowercase();
-        if ["3md", "axis", "title"].contains(&lowered.as_str())
+        let lowered = lowered_key(key);
+        if ["3md", "axis", "title"].contains(&lowered.as_ref())
             || key.contains(':')
             || crate::trim_whitespace(key).starts_with('#')
         {
@@ -814,9 +841,9 @@ pub(crate) fn canonical_data(
         }
         for key in canonical_keys(&plane.attributes, options)? {
             let value = &plane.attributes[key];
-            let lowered = key.to_lowercase();
-            if ["z", "x", "y", "label"].contains(&lowered.as_str())
-                || *key != lowered
+            let lowered = lowered_key(key);
+            if ["z", "x", "y", "label"].contains(&lowered.as_ref())
+                || *key != lowered.as_ref()
                 || key.contains('=')
             {
                 return Err(DocumentStorageError::InvalidDocument(
@@ -854,6 +881,16 @@ struct BoundedWriter<'a> {
     data: Vec<u8>,
     maximum: usize,
     options: &'a OperationOptions,
+}
+
+/// Lowercases a key, borrowing when the key is already ASCII lowercase (the
+/// common case) so the canonical writer does not allocate per attribute.
+fn lowered_key(key: &str) -> std::borrow::Cow<'_, str> {
+    if key.is_ascii() && !key.bytes().any(|byte| byte.is_ascii_uppercase()) {
+        std::borrow::Cow::Borrowed(key)
+    } else {
+        std::borrow::Cow::Owned(key.to_lowercase())
+    }
 }
 impl<'a> BoundedWriter<'a> {
     fn new(maximum: usize, options: &'a OperationOptions) -> Self {
