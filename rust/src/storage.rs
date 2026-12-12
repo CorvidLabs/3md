@@ -545,42 +545,47 @@ fn validate_records(
         return Err(DocumentStorageError::TooManyPlanes);
     }
     let mut total = 0;
-    let mut charge = |value: &str, scalar: bool| -> Result<(), DocumentStorageError> {
-        options.check()?;
-        if value.len() > limits.maximum_record_bytes {
-            return Err(DocumentStorageError::OversizedRecord);
-        }
-        if scalar && value.contains(['\n', '\r']) {
-            return Err(DocumentStorageError::InvalidDocument(
-                "Scalar fields cannot contain physical line breaks.".into(),
-            ));
-        }
-        if value.len() >= limits.maximum_decoded_bytes - total {
-            return Err(DocumentStorageError::OversizedOutput);
-        }
-        total += value.len() + 1;
-        Ok(())
-    };
-    charge(&document.version, true)?;
-    charge(&document.axis, true)?;
+    // The checks are inlined at every record site. A closure here kept its own
+    // frame and a Result round trip for up to seven calls per plane; the macro
+    // makes each charge straight-line code with the same check order.
+    macro_rules! charge {
+        ($value:expr, $scalar:expr) => {
+            options.check()?;
+            let value = $value;
+            if value.len() > limits.maximum_record_bytes {
+                return Err(DocumentStorageError::OversizedRecord);
+            }
+            if $scalar && value.contains(['\n', '\r']) {
+                return Err(DocumentStorageError::InvalidDocument(
+                    "Scalar fields cannot contain physical line breaks.".into(),
+                ));
+            }
+            if value.len() >= limits.maximum_decoded_bytes - total {
+                return Err(DocumentStorageError::OversizedOutput);
+            }
+            total += value.len() + 1;
+        };
+    }
+    charge!(document.version.as_str(), true);
+    charge!(document.axis.as_str(), true);
     if let Some(title) = &document.title {
-        charge(title, true)?;
+        charge!(title.as_str(), true);
     }
     for (key, value) in &document.metadata {
-        charge(key, true)?;
-        charge(value, true)?;
+        charge!(key.as_str(), true);
+        charge!(value.as_str(), true);
     }
     if let Some(preamble) = &document.preamble {
-        charge(preamble, false)?;
+        charge!(preamble.as_str(), false);
     }
     for plane in &document.planes {
-        charge(&plane.body, false)?;
+        charge!(plane.body.as_str(), false);
         if let Some(label) = &plane.label {
-            charge(label, true)?;
+            charge!(label.as_str(), true);
         }
         for (key, value) in &plane.attributes {
-            charge(key, true)?;
-            charge(value, true)?;
+            charge!(key.as_str(), true);
+            charge!(value.as_str(), true);
         }
     }
     Ok(())
@@ -673,6 +678,19 @@ pub(crate) fn canonical_keys<'a>(
     map: &'a BTreeMap<String, String>,
     options: &OperationOptions,
 ) -> Result<Vec<&'a String>, DocumentStorageError> {
+    let mut keys = Vec::new();
+    canonical_keys_into(map, &mut keys, options)?;
+    Ok(keys)
+}
+
+/// [`canonical_keys`] appending into a caller-reused buffer, so a canonical
+/// encode of a plane-heavy document does not allocate one Vec per plane.
+pub(crate) fn canonical_keys_into<'a>(
+    map: &'a BTreeMap<String, String>,
+    out: &mut Vec<&'a String>,
+    options: &OperationOptions,
+) -> Result<(), DocumentStorageError> {
+    out.clear();
     // Fast path: pure-ASCII keys are already NFC-identical, so the normalized
     // order equals the map's byte order and no normalized copy is needed.
     let mut all_ascii = true;
@@ -684,7 +702,8 @@ pub(crate) fn canonical_keys<'a>(
         }
     }
     if all_ascii {
-        return Ok(map.keys().collect());
+        out.extend(map.keys());
+        return Ok(());
     }
     let mut keys = BTreeMap::new();
     for key in map.keys() {
@@ -695,7 +714,8 @@ pub(crate) fn canonical_keys<'a>(
             ));
         }
     }
-    Ok(keys.into_values().collect())
+    out.extend(keys.into_values());
+    Ok(())
 }
 
 /// Storage-only shortest decimal spelling, leaving the legacy serializer unchanged.
@@ -812,7 +832,12 @@ pub(crate) fn canonical_data(
         writer.quoted(title)?;
         writer.line("")?;
     }
-    for key in canonical_keys(&document.metadata, options)? {
+    // One key buffer, reused for the metadata keys and every plane's
+    // attribute keys: a plane-heavy document would otherwise allocate one Vec
+    // per plane.
+    let mut key_buffer: Vec<&String> = Vec::new();
+    canonical_keys_into(&document.metadata, &mut key_buffer, options)?;
+    for key in key_buffer.iter().copied() {
         let value = &document.metadata[key];
         let lowered = lowered_key(key);
         if ["3md", "axis", "title"].contains(&lowered.as_ref())
@@ -849,7 +874,8 @@ pub(crate) fn canonical_data(
             writer.append(" y=")?;
             append_canonical_number(&mut writer, y)?;
         }
-        for key in canonical_keys(&plane.attributes, options)? {
+        canonical_keys_into(&plane.attributes, &mut key_buffer, options)?;
+        for key in key_buffer.iter().copied() {
             let value = &plane.attributes[key];
             let lowered = lowered_key(key);
             if ["z", "x", "y", "label"].contains(&lowered.as_ref())
