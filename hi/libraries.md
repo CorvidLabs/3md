@@ -21,3 +21,4 @@ I want Sculpt.3md to stay the Mac app beside those libraries, and I want a forma
 - **LIBRARIES-6**  The Homebrew formula threemd is 2.2.1.
 - **LIBRARIES-7**  Sculpt.3md is the Mac app at apps/sculpt. Its package name is Rook. It is not another format parser, and its compact .3mdb is not the upstream binary.
 - **LIBRARIES-8**  A format change lands in Swift, TypeScript, Rust, and GDScript.
+- **LIBRARIES-9**  I want parse and serialize throughput of the 3md format libraries to improve, measured by a local benchmark loop over the performance-gate inputs. Conformance stays byte-identical; only speed changes. (Leif, pi chat 2026-12-12, chose 'Parse/serialize throughput' as the autoresearch objective.)

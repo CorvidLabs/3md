@@ -1,0 +1,15 @@
+[package]
+name = "rust-bench"
+version = "0.1.0"
+edition = "2021"
+description = "Local performance harness for the Rust threemd library (docs/design/threemd-2.1/perf-gate.md). Not published."
+license = "MIT"
+publish = false
+
+[dependencies]
+threemd = { path = "../../../rust" }
+
+[workspace]
+
+[profile.release]
+debug = false
