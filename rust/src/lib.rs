@@ -232,7 +232,6 @@ impl std::error::Error for ParseError {}
 
 // MARK: - Lexing helpers
 
-const RESERVED_PLANE_KEYS: [&str; 4] = ["z", "x", "y", "label"];
 
 /// Foundation's horizontal whitespace set, including U+200B and excluding
 /// newlines and U+FEFF. Rust's `char::is_whitespace` differs from this set.
@@ -283,6 +282,13 @@ impl ParseContext<'_> {
         key: String,
         value: String,
     ) -> Result<(), ParseFailure> {
+        if key.is_ascii() {
+            // NFC is the identity on pure-ASCII keys, so the normalized order
+            // equals the key order and the normalization map is redundant:
+            // BTreeMap uniqueness already gives the same last-wins overwrite.
+            values.insert(key, value);
+            return Ok(());
+        }
         let mut normalized = String::new();
         for (index, character) in key.nfc().enumerate() {
             if index.is_multiple_of(4096) {
@@ -296,11 +302,12 @@ impl ParseContext<'_> {
     }
 }
 
-/// Returns the first space/tab-delimited token of a line, or the empty string.
-fn first_token(line: &str) -> &str {
-    line.split([' ', '\t'])
-        .find(|token| !token.is_empty())
-        .unwrap_or("")
+/// True when the line's first space/tab-delimited token is exactly `@plane`,
+/// without allocating the split iterator's scan over the whole rest of line.
+fn starts_plane_directive(line: &str) -> bool {
+    const DIRECTIVE: &str = "@plane";
+    line.starts_with(DIRECTIVE)
+        && line.as_bytes().get(DIRECTIVE.len()).is_none_or(|byte| *byte == b' ' || *byte == b'\t')
 }
 
 /// Splits a directive remainder into tokens, keeping single- or double-quoted
@@ -358,13 +365,14 @@ fn tokenize(
 /// Strips a single pair of matching surrounding quotes and reverses backslash
 /// escaping (`\\` and `\"`). Mirrors the Swift `unquote(_:)` helper.
 fn unquote(value: &str) -> String {
-    let characters: Vec<char> = value.chars().collect();
-    if characters.len() >= 2 {
-        let first = characters[0];
-        let last = characters[characters.len() - 1];
-        if (first == '"' && last == '"') || (first == '\'' && last == '\'') {
-            let inner: String = characters[1..characters.len() - 1].iter().collect();
-            return unescape(&inner);
+    let mut characters = value.chars();
+    let first = characters.next();
+    let last = characters.next_back();
+    if let (Some(head), Some(tail)) = (first, last) {
+        // Both quote forms are one byte, so the byte slice is UTF-8 safe.
+        if value.len() >= 2 && ((head == '"' && tail == '"') || (head == '\'' && tail == '\'')) {
+            let inner = &value[1..value.len() - 1];
+            return unescape(inner);
         }
     }
     value.to_string()
@@ -373,6 +381,9 @@ fn unquote(value: &str) -> String {
 /// Reverses the serializer's backslash escaping, so `\\` becomes `\` and `\"`
 /// becomes `"`. Any other escaped character yields the character itself.
 fn unescape(value: &str) -> String {
+    if !value.contains('\\') {
+        return value.to_string();
+    }
     let mut result = String::new();
     let mut escaping = false;
     for character in value.chars() {
@@ -623,7 +634,12 @@ fn parse_directive(
                 .into());
             }
             Some(separator) => {
-                let key = trim_whitespace(&token[..separator]).to_lowercase();
+                let key = trim_whitespace(&token[..separator]);
+                let key = if key.is_ascii() && !key.bytes().any(|byte| byte.is_ascii_uppercase()) {
+                    std::borrow::Cow::Borrowed(key)
+                } else {
+                    std::borrow::Cow::Owned(key.to_lowercase())
+                };
                 let value = unquote(trim_whitespace(&token[separator + 1..]));
                 if key.is_empty() {
                     return Err(ParseError::InvalidPlaneDirective {
@@ -632,7 +648,7 @@ fn parse_directive(
                     }
                     .into());
                 }
-                context.insert_source_value(&mut result, &mut keys, key, value)?;
+                context.insert_source_value(&mut result, &mut keys, key.into_owned(), value)?;
             }
         }
     }
@@ -671,12 +687,17 @@ fn make_plane(pending: PendingPlane) -> Result<Plane, ParseError> {
 
     let x = optional_double(attributes.get("x"), "x", line)?;
     let y = optional_double(attributes.get("y"), "y", line)?;
-    let label = attributes.get("label").cloned();
 
+    // Move the reserved and extra entries out instead of cloning them.
     let mut extras: BTreeMap<String, String> = BTreeMap::new();
-    for (key, value) in &attributes {
-        if !RESERVED_PLANE_KEYS.contains(&key.as_str()) {
-            extras.insert(key.clone(), value.clone());
+    let mut label: Option<String> = None;
+    for (key, value) in attributes {
+        match key.as_str() {
+            "label" => label = Some(value),
+            "z" | "x" | "y" => {}
+            _ => {
+                extras.insert(key, value);
+            }
         }
     }
 
@@ -725,7 +746,7 @@ fn parse_body(
             }
         } else if let Some(opened) = fence_character(trimmed) {
             fence = Some(opened);
-        } else if !raw.starts_with(' ') && !raw.starts_with('\t') && first_token(raw) == "@plane" {
+        } else if !raw.starts_with(' ') && !raw.starts_with('\t') && starts_plane_directive(raw) {
             is_directive = true;
         }
 
