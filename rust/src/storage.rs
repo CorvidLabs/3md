@@ -443,34 +443,57 @@ pub(crate) fn parse_data(
     if data.len() > limits.maximum_decoded_bytes {
         return Err(DocumentStorageError::OversizedOutput);
     }
-    // The line/record scan only enforces those two limits and carries the
-    // cancellation heartbeat; with unlimited limits and no token there is
-    // nothing left to enforce, and the parser re-checks cancellation per line.
+    scan_line_record(data, limits, options)?;
+    let source = std::str::from_utf8(data).map_err(|_| DocumentStorageError::InvalidUtf8)?;
+    parse_tail(source, limits, options)
+}
+
+/// The line/record limit scan and its cancellation heartbeat. With unlimited
+/// limits and no token there is nothing to enforce, and the parser re-checks
+/// cancellation per line.
+fn scan_line_record(
+    data: &[u8],
+    limits: &DocumentDecodeLimits,
+    options: &OperationOptions,
+) -> Result<(), DocumentStorageError> {
     let scan_limits = limits.maximum_lines != usize::MAX
         || limits.maximum_record_bytes != usize::MAX
         || options.cancellation.is_some();
-    if scan_limits {
-        let mut lines = 1;
-        let mut record = 0;
-        for (index, byte) in data.iter().enumerate() {
-            if index % 65_536 == 0 {
-                options.check()?;
+    if !scan_limits {
+        return Ok(());
+    }
+    let mut lines = 1;
+    let mut record = 0;
+    for (index, byte) in data.iter().enumerate() {
+        if index % 65_536 == 0 {
+            options.check()?;
+        }
+        if *byte == 10 {
+            lines += 1;
+            record = 0;
+            if lines > limits.maximum_lines {
+                return Err(DocumentStorageError::TooManyLines);
             }
-            if *byte == 10 {
-                lines += 1;
-                record = 0;
-                if lines > limits.maximum_lines {
-                    return Err(DocumentStorageError::TooManyLines);
-                }
-            } else {
-                record += 1;
-                if record > limits.maximum_record_bytes {
-                    return Err(DocumentStorageError::OversizedRecord);
-                }
+        } else {
+            record += 1;
+            if record > limits.maximum_record_bytes {
+                return Err(DocumentStorageError::OversizedRecord);
             }
         }
     }
-    let source = std::str::from_utf8(data).map_err(|_| DocumentStorageError::InvalidUtf8)?;
+    Ok(())
+}
+
+/// The tail of [`parse_data`] once the source is known-valid UTF-8 and the
+/// line/record scan has run. The canonical writer produces its text from
+/// already-valid strings, so its round trip enters here and skips a full
+/// revalidation of the buffer it just wrote; the writer's own budget already
+/// enforces the decoded-byte ceiling the scan does not cover.
+fn parse_tail(
+    source: &str,
+    limits: &DocumentDecodeLimits,
+    options: &OperationOptions,
+) -> Result<Document, DocumentStorageError> {
     if limits.maximum_planes != usize::MAX || limits.maximum_record_bytes != usize::MAX {
         preflight_planes(source, limits, options)?;
     }
@@ -555,10 +578,15 @@ fn validate_records(
             if value.len() > limits.maximum_record_bytes {
                 return Err(DocumentStorageError::OversizedRecord);
             }
-            if $scalar && value.contains(['\n', '\r']) {
-                return Err(DocumentStorageError::InvalidDocument(
-                    "Scalar fields cannot contain physical line breaks.".into(),
-                ));
+            if $scalar {
+                // bytes().any beats str::contains([char; 2]): the multi-char
+                // pattern runs a generic per-position search, while this folds
+                // to two byte compares per step with early exit.
+                if value.bytes().any(|byte| byte == b'\n' || byte == b'\r') {
+                    return Err(DocumentStorageError::InvalidDocument(
+                        "Scalar fields cannot contain physical line breaks.".into(),
+                    ));
+                }
             }
             if value.len() >= limits.maximum_decoded_bytes - total {
                 return Err(DocumentStorageError::OversizedOutput);
@@ -898,7 +926,8 @@ pub(crate) fn canonical_data(
         }
     }
     let data = writer.data;
-    let restored = parse_data(&data, limits, options).map_err(|error| match error {
+    scan_line_record(data.as_bytes(), limits, options)?;
+    let restored = parse_tail(&data, limits, options).map_err(|error| match error {
         DocumentStorageError::InvalidText(parse_error) => {
             DocumentStorageError::InvalidDocument(parse_error.to_string())
         }
@@ -910,11 +939,14 @@ pub(crate) fn canonical_data(
         ));
     }
     options.check()?;
-    Ok(data)
+    Ok(data.into_bytes())
 }
 
 struct BoundedWriter<'a> {
-    data: Vec<u8>,
+    /// The canonical text. A String, not bytes: every write comes from an
+    /// already-valid &str field or an ASCII literal, so the buffer is valid
+    /// UTF-8 by construction and the round-trip parse needs no revalidation.
+    data: String,
     maximum: usize,
     options: &'a OperationOptions,
 }
@@ -953,7 +985,12 @@ fn append_canonical_number(
             end -= 1;
             buffer[end] = b'-';
         }
-        writer.append_bytes(&buffer[end..])
+        // The buffer holds ASCII digits and at most one '-'; the validation
+        // is a cheap proof for the writer's by-construction-UTF-8 contract.
+        let digits = std::str::from_utf8(&buffer[end..]).map_err(|_| {
+            DocumentStorageError::InvalidDocument("Canonical number is not text.".into())
+        })?;
+        writer.append(digits)
     } else {
         let text = canonical_number(value);
         writer.append(&text)
@@ -962,7 +999,7 @@ fn append_canonical_number(
 impl<'a> BoundedWriter<'a> {
     fn new(maximum: usize, options: &'a OperationOptions) -> Self {
         Self {
-            data: Vec::new(),
+            data: String::new(),
             maximum,
             options,
         }
@@ -972,15 +1009,7 @@ impl<'a> BoundedWriter<'a> {
         if text.len() > self.maximum - self.data.len() {
             return Err(DocumentStorageError::OversizedOutput);
         }
-        self.data.extend_from_slice(text.as_bytes());
-        Ok(())
-    }
-    fn append_bytes(&mut self, bytes: &[u8]) -> Result<(), DocumentStorageError> {
-        self.options.check()?;
-        if bytes.len() > self.maximum - self.data.len() {
-            return Err(DocumentStorageError::OversizedOutput);
-        }
-        self.data.extend_from_slice(bytes);
+        self.data.push_str(text);
         Ok(())
     }
     fn line(&mut self, text: &str) -> Result<(), DocumentStorageError> {
@@ -989,19 +1018,26 @@ impl<'a> BoundedWriter<'a> {
     }
     fn quoted(&mut self, text: &str) -> Result<(), DocumentStorageError> {
         self.append("\"")?;
+        // Copy the runs between escapes in one piece; only the (rare)
+        // quote/backslash bytes take the per-byte path. Escaping only ever
+        // inserts ASCII before an original byte, so the result stays valid
+        // UTF-8.
+        let mut run_start = 0;
         for (index, byte) in text.bytes().enumerate() {
             if index % 65_536 == 0 {
                 self.options.check()?;
             }
-            let count = if byte == b'"' || byte == b'\\' { 2 } else { 1 };
-            if count > self.maximum - self.data.len() {
-                return Err(DocumentStorageError::OversizedOutput);
+            if byte == b'"' || byte == b'\\' {
+                self.append(&text[run_start..index])?;
+                if 2 > self.maximum - self.data.len() {
+                    return Err(DocumentStorageError::OversizedOutput);
+                }
+                self.data.push('\\');
+                self.data.push(byte as char);
+                run_start = index + 1;
             }
-            if count == 2 {
-                self.data.push(b'\\');
-            }
-            self.data.push(byte);
         }
+        self.append(&text[run_start..])?;
         self.append("\"")
     }
 }
