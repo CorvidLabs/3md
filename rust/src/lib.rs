@@ -29,6 +29,26 @@
 use std::collections::{BTreeMap, HashSet};
 use unicode_normalization::UnicodeNormalization;
 
+/// The `&str` gateway for untrusted bytes, shared by the storage entry and the structured
+/// reader (Leif's scoped unsafe lift, 2026-12-13 — see the crate policy note above).
+///
+/// `[u8]::is_ascii()` is a vectorized std scan; bytes in `0x00..=0x7F` are exactly one
+/// UTF-8 scalar each with the same value, so the `from_utf8_unchecked` below is proven
+/// by the scan that just ran. Anything non-ASCII falls through to std's validator, the
+/// only sanctioned producer of `&str` for non-ASCII bytes under this crate's
+/// `deny(unsafe_code)` discipline.
+#[inline]
+#[allow(unsafe_code)]
+pub(crate) fn validated(bytes: &[u8]) -> Result<&str, ()> {
+    if bytes.is_ascii() {
+        // SAFETY: `is_ascii()` returned true, so every byte is 0x00..=0x7F; each is a
+        // complete, valid one-byte UTF-8 scalar and the slice is contiguous and well-
+        // formed. No lifetime aliasing: the input slice outlives the returned reference.
+        return Ok(unsafe { std::str::from_utf8_unchecked(bytes) });
+    }
+    std::str::from_utf8(bytes).map_err(|_| ())
+}
+
 
 mod checksum;
 pub mod composition;
