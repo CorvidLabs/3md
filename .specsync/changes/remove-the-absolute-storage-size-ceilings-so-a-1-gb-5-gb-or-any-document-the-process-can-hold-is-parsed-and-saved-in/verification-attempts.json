@@ -30,6 +30,24 @@
       "commands": [],
       "requirement_ids": [],
       "refusal": "verification cannot start: no requirement evidence for REQ-ThreeMD-049; add a row for it to the `## Requirement evidence` table in .specsync/changes/remove-the-absolute-storage-size-ceilings-so-a-1-gb-5-gb-or-any-document-the-process-can-hold-is-parsed-and-saved-in/testing.md"
+    },
+    {
+      "timestamp": 1797184749,
+      "commit": "4e7d4c7c0bebd031e29136d7aaa184e1ab9cd4da",
+      "contract_digest": "d63076f9859f67afa18b72abe64dcca7ff3bbb0fc17731e1226caafaad2cb78b",
+      "execution_digest": "8742beede788d7789b0b4a80b7e1805db306f064e2607beb71781489f7fa5ae0",
+      "workspace_digest": "977f1aed6c48b608a7fa6de849852f1cad719eb4b4e28027b79b7a9aaab4d784",
+      "passed": true,
+      "commands": [
+        {
+          "command": "specsync check --spec ThreeMD",
+          "success": true,
+          "exit_code": 0
+        }
+      ],
+      "requirement_ids": [
+        "REQ-ThreeMD-049"
+      ]
     }
   ]
 }

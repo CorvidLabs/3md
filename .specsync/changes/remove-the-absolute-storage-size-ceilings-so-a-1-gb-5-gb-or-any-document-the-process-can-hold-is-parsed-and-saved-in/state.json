@@ -7,11 +7,11 @@
   "title": "Remove the absolute storage size ceilings so a 1 GB, 5 GB, or any document the process can hold is parsed and saved in Swift, TypeScript, and Rust. Callers may still set a lower limit. Length and count integers grow past 256 MB. Coordinate integers stay at 4 bytes.",
   "description": "Remove the absolute storage size ceilings so a 1 GB, 5 GB, or any document the process can hold is parsed and saved in Swift, TypeScript, and Rust. Callers may still set a lower limit. Length and count integers grow past 256 MB. Coordinate integers stay at 4 bytes.",
   "kind": "feature",
-  "state": "implementing",
+  "state": "verifying",
   "canonical_applied": true,
   "base_commit": "d5f0730696b5da6da8f4e6181b1c4f24485cfcf4",
   "created_at": 1791388600,
-  "updated_at": 1797184736,
+  "updated_at": 1797184751,
   "affected_specs": [
     "ThreeMD"
   ],
