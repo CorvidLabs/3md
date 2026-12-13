@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "reviews": [
+    {
+      "schema_version": 2,
+      "change_id": "document-viewer-examples-and-supported-file-folder-and-github-opening-workflows",
+      "reviewer": "0xLeif",
+      "provenance": {
+        "schema_version": 1,
+        "provider": "github_actions_check",
+        "required_check": "SpecSync scoped review"
+      },
+      "verdict": "pass",
+      "implementation_commit": "2f51069c139efa204ad83fde15ff5f1795c25540",
+      "contract_digest": "15696a49a060f43344e43fcc830ce7413d265cda61d9031e33750ef073f6d590",
+      "execution_digest": "ab68f592a2d69ad1942dd3acb8ad6cf063006bcdcc5900342d30ce7ce10c2c4f",
+      "workspace_digest": "de7291ca2b0609662d935de727cb5c9fac93b1c739e91ef7576aa9d790f4a0c4",
+      "timestamp": 1797183736
+    }
+  ]
+}
