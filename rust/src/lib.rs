@@ -49,7 +49,6 @@ pub(crate) fn validated(bytes: &[u8]) -> Result<&str, ()> {
     std::str::from_utf8(bytes).map_err(|_| ())
 }
 
-
 mod checksum;
 pub mod composition;
 pub mod diagnostics;
