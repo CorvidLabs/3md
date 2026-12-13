@@ -45,3 +45,9 @@ Still required before the change is called complete: composition-graph edits bey
 | GD-05 | `composition_check.gd`, `file_check.gd`, `edit_check.gd`. Composition edits and full diagnostics remain open |
 | GD-06 | `gdscript/tools/interchange.sh`. Local receipt: 16 pairs, 31984 imports, `passed` true. Verify lane stays at nine pairs |
 | GD-07 | `gdscript/examples/layers.3md`, README, CONTRIBUTING, `fledge run gdscript` |
+
+## Requirement evidence
+
+| Requirement | Canonical requirement | Planned tests | Evidence |
+|---|---|---|---|
+| GDScript fourth language | REQ-ThreeMD-043 | Sixteen-pair interchange gate (`THREEMD_GODOT`): receipt `3md-interchange-receipt-1` — 569 cases, 16 producer/consumer pairs, 31,984 imports, each pair 1999, passed true; Godot 4.7.2 examples over layers, the linked grove, both payload kinds, composition, edits, and editor import; verify lane green (Godot stays a local check) | Done — receipt committed with the addon (PR #77); `fledge trust verify` exit 0 on the 2026-12-13 tree containing the merged work |

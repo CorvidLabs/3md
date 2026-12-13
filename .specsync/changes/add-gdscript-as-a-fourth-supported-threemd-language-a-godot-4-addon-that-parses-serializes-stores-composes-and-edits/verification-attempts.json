@@ -10,6 +10,16 @@
       "commands": [],
       "requirement_ids": [],
       "refusal": "tasks.md contains incomplete tasks: finish the 1 open task in `.specsync/changes/add-gdscript-as-a-fourth-supported-threemd-language-a-godot-4-addon-that-parses-serializes-stores-composes-and-edits/tasks.md` (line 15: \"GD-08. 'fledge trust verify' on the finished tree. Do not approve this definitio...\") and mark it `[x]`, then re-run `specsync change check add-gdscript-as-a-fourth-supported-threemd-language-a-godot-4-addon-that-parses-serializes-stores-composes-and-edits --commit`"
+    },
+    {
+      "timestamp": 1797184541,
+      "commit": "801fee440afdae252fa263dedffb1ce9ed5ae33a",
+      "contract_digest": "",
+      "workspace_digest": "",
+      "passed": false,
+      "commands": [],
+      "requirement_ids": [],
+      "refusal": "verification cannot start: no requirement evidence for REQ-ThreeMD-043; add a row for it to the `## Requirement evidence` table in .specsync/changes/add-gdscript-as-a-fourth-supported-threemd-language-a-godot-4-addon-that-parses-serializes-stores-composes-and-edits/testing.md"
     }
   ]
 }
