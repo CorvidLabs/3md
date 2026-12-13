@@ -25,6 +25,10 @@
 /// between directives is plain Markdown. A document with no directives parses as
 /// a single plane at `z = 0`.
 public struct Parser: Sendable {
+    /// The coordinate and label keys a plane directive cannot redefine as attributes.
+    /// Hoisted so per-plane work does not rebuild the set 4,096 times a document.
+    private static let reservedKeys: Set<String> = ["z", "x", "y", "label"]
+
     // MARK: - Initializers
 
     /// Creates a parser.
@@ -231,8 +235,7 @@ public struct Parser: Sendable {
         let y = try optionalDouble(attributes["y"], key: "y", line: line)
         let label = attributes["label"]
 
-        let reserved: Set<String> = ["z", "x", "y", "label"]
-        let extras = attributes.filter { !reserved.contains($0.key) }
+        let extras = attributes.filter { !Self.reservedKeys.contains($0.key) }
 
         return Plane(z: z, label: label, x: x, y: y, attributes: extras, body: collapse(pending.bodyLines) ?? "")
     }
@@ -363,6 +366,19 @@ public struct Parser: Sendable {
             slice = slice.dropLast()
         }
         guard !slice.isEmpty else { return nil }
-        return slice.joined(separator: "\n")
+        if slice.count == 1, let only = slice.first { return String(only) }
+        // Size the result once so the appends never grow through realloc: joined()
+        // on a Sequence pays a malloc-per-growth cycle per plane body.
+        var total = slice.count - 1
+        for line in slice { total += line.utf8.count }
+        var result = String()
+        result.reserveCapacity(total)
+        var iterator = slice.makeIterator()
+        if let firstLine = iterator.next() { result += firstLine }
+        while let line = iterator.next() {
+            result += "\n"
+            result += line
+        }
+        return result
     }
 }
