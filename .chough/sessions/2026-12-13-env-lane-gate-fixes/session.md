@@ -5,13 +5,13 @@ aliases: [env-lane-gate-fixes]
 objective: "Fix the two environment-dependent verify-lane failures documented in PR #102: rebuild the stale web bundle asset with the current Bun (Leif approved committing the bundle artifact for this fix) and correct the js Unicode-skew test's runtime-conditional premise to assert the library's pinned-dependency behavior. Direct instruction: Leif, pi chat, 2026-12-13, typed yes to 'both, separate PR'."
 intent_scope: ""
 modules: []
-stage: intent
+stage: accept
 stage_status: active
 iteration: 1
 callers: []
-native_change: ""
+native_change: make-the-repository-verify-lane-reproducible-on-a-current-machine-rebuild-the-stale-web-bundle-asset-with-the-installed
 pr: ""
-criteria: []
+criteria: [LIBRARIES-11]
 requirements: []
 cases: []
 design: []
@@ -41,4 +41,27 @@ Fix the two environment-dependent verify-lane failures documented in PR #102: re
 
 - 2026-12-13T15:37:54Z · start · intent → intent · Fix the two environment-dependent verify-lane failures documented in PR #102: rebuild the stale web bundle asset with the current Bun (Leif approved committing the bundle artifact for this fix) and correct the js Unicode-skew test's runtime-conditional premise to assert the library's pinned-dependency behavior. Direct instruction: Leif, pi chat, 2026-12-13, typed yes to 'both, separate PR'. ^t-4f95cf
   - revision: 6e8f04b4641c5c13be60d7653a89cb4722076df9
+  - by: unknown agent (hc t1vm)
+- 2026-12-13T16:51:40Z · advance · intent → design ·  ^t-c83dec
+  - native_change: make-the-repository-verify-lane-reproducible-on-a-current-machine-rebuild-the-stale-web-bundle-asset-with-the-installed
+  - revision: 6bc871bcf5e9592b84e4af729c5c0b527a3bc553
+  - by: unknown agent (hc t1vm)
+- 2026-12-13T16:51:40Z · advance · design → plan ·  ^t-f4b7c1
+  - native_change: make-the-repository-verify-lane-reproducible-on-a-current-machine-rebuild-the-stale-web-bundle-asset-with-the-installed
+  - revision: 6bc871bcf5e9592b84e4af729c5c0b527a3bc553
+  - by: unknown agent (hc t1vm)
+- 2026-12-13T16:51:40Z · advance · plan → build · native:verifying ^t-b6264d
+  - native_change: make-the-repository-verify-lane-reproducible-on-a-current-machine-rebuild-the-stale-web-bundle-asset-with-the-installed
+  - gate: native:verifying
+  - revision: 6bc871bcf5e9592b84e4af729c5c0b527a3bc553
+  - by: unknown agent (hc t1vm)
+- 2026-12-13T16:51:40Z · advance · build → test · native:verifying ^t-36a1c5
+  - native_change: make-the-repository-verify-lane-reproducible-on-a-current-machine-rebuild-the-stale-web-bundle-asset-with-the-installed
+  - gate: native:verifying
+  - revision: 6bc871bcf5e9592b84e4af729c5c0b527a3bc553
+  - by: unknown agent (hc t1vm)
+- 2026-12-13T16:51:40Z · advance · test → accept · native:verifying ^t-37dcaa
+  - native_change: make-the-repository-verify-lane-reproducible-on-a-current-machine-rebuild-the-stale-web-bundle-asset-with-the-installed
+  - gate: native:verifying
+  - revision: 6bc871bcf5e9592b84e4af729c5c0b527a3bc553
   - by: unknown agent (hc t1vm)
