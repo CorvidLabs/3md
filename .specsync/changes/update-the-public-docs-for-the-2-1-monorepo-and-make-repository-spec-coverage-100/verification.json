@@ -1,9 +1,9 @@
 {
-  "timestamp": 1791476781,
-  "commit": "b36b622370b2b1c1d8f9e873c82630b737f05aa7",
+  "timestamp": 1797184110,
+  "commit": "c9b8e7ed25b8b0da6e354ca081f9502ef67bf94b",
   "contract_digest": "9b4b06a3e7fba5520cac1ac207d4a18d303c68b9088d664d3bcb241dc9d1701b",
-  "execution_digest": "f503a46867ddf9a20fa0a50c96fa0a8e3f8ddc917f9bc7bdb81714395785427f",
-  "workspace_digest": "1bd77ebde01402e1941f77733cf4413c723bb1d97ad0d4bf8d5b880aef6e97da",
+  "execution_digest": "f49f2867521291f50654670c6852d465d87183ea56fba69b0c06b0aa530a5964",
+  "workspace_digest": "c81b8c71eff4ed6cd156c91e8e9a0b66833ff7759bc4d2550d131c62a35304b7",
   "passed": true,
   "commands": [
     {
@@ -13,7 +13,6 @@
     }
   ],
   "requirement_ids": [
-    "REQ-ThreeMD-044",
-    "REQ-ThreeMD-045"
+    "REQ-ThreeMD-044"
   ]
 }
