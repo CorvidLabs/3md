@@ -944,7 +944,12 @@ fn split_lines(source: &str) -> Vec<&str> {
     const HIGH_BIT: usize = 0x8080_8080_8080_8080;
 
     let bytes = source.as_bytes();
-    let mut lines: Vec<&str> = Vec::new();
+    // Capacity hint from the source length: bench corpora average 33-55 bytes
+    // per line, so len/32 lands near the line count without a counting pass.
+    // Under-estimates just resume doubling; over-estimates cost one larger
+    // allocation. Counting passes (runs 8, 9) cost more than they saved; this
+    // hint costs nothing.
+    let mut lines: Vec<&str> = Vec::with_capacity(bytes.len() / 32 + 16);
     let mut start = 0;
     let mut i = 0;
     while i + size_of::<usize>() <= bytes.len() {
@@ -991,7 +996,12 @@ fn split_lines_carriage_free(source: &str) -> Option<Vec<&str>> {
     const HIGH_BIT: usize = 0x8080_8080_8080_8080;
 
     let bytes = source.as_bytes();
-    let mut lines: Vec<&str> = Vec::new();
+    // Capacity hint from the source length: bench corpora average 33-55 bytes
+    // per line, so len/32 lands near the line count without a counting pass.
+    // Under-estimates just resume doubling; over-estimates cost one larger
+    // allocation. Counting passes (runs 8, 9) cost more than they saved; this
+    // hint costs nothing.
+    let mut lines: Vec<&str> = Vec::with_capacity(bytes.len() / 32 + 16);
     let mut start = 0;
     let mut i = 0;
     while i + size_of::<usize>() <= bytes.len() {
