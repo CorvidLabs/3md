@@ -1,6 +1,6 @@
 ---
 id: add-a-structured-binary-document-payload-kind-2-to-threemd-2-1-in-swift-typescript-and-rust-with-fast-checksums-cli
-state: approved
+state: verifying
 type: feature
 base_commit: b7ac4361bd6386dc1efebb3c0384913518435fbc
 ---

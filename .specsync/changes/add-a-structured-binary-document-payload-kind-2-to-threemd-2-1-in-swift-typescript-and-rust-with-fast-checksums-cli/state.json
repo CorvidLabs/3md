@@ -7,10 +7,11 @@
   "title": "Add a structured binary document payload (kind 2) to ThreeMD 2.1 in Swift, TypeScript and Rust, with fast checksums, CLI binary support and a performance gate",
   "description": "Add a structured binary document payload (kind 2) to ThreeMD 2.1 in Swift, TypeScript and Rust, with fast checksums, CLI binary support and a performance gate",
   "kind": "feature",
-  "state": "approved",
+  "state": "verifying",
+  "canonical_applied": true,
   "base_commit": "b7ac4361bd6386dc1efebb3c0384913518435fbc",
   "created_at": 1791343053,
-  "updated_at": 1791352844,
+  "updated_at": 1797184241,
   "affected_specs": [
     "ThreeMD",
     "ThreeMDCLI",
