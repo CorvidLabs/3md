@@ -7,11 +7,11 @@
   "title": "Update the public docs for the 2.1 monorepo and make repository spec coverage 100%.",
   "description": "Update the public docs for the 2.1 monorepo and make repository spec coverage 100%.",
   "kind": "feature",
-  "state": "verifying",
+  "state": "accepted",
   "canonical_applied": true,
   "base_commit": "e2eada6648eb8d66899274641574c6e6ec42c49a",
   "created_at": 1791475161,
-  "updated_at": 1797184117,
+  "updated_at": 1797184151,
   "affected_specs": [
     "ThreeMD"
   ],

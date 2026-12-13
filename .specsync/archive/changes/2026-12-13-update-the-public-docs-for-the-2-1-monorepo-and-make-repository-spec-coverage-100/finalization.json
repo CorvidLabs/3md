@@ -1,0 +1,12 @@
+{
+  "schema_version": 2,
+  "change_id": "update-the-public-docs-for-the-2-1-monorepo-and-make-repository-spec-coverage-100",
+  "implementation_commit": "15fd950bd254013eacc0a81625a628d0417fb4ba",
+  "implementation_tree": "df950d545af1e7d06b9593bafd9d489c91c37a08",
+  "contract_digest": "9b4b06a3e7fba5520cac1ac207d4a18d303c68b9088d664d3bcb241dc9d1701b",
+  "workspace_digest": "c81b8c71eff4ed6cd156c91e8e9a0b66833ff7759bc4d2550d131c62a35304b7",
+  "closing_digest": "27983ef4425a8a16da5d27a1db45c2b352de258ac0272b193ef5c17283fdc0fb",
+  "review_digest": "1af7aceff63ebe867b907ff12552136c100fea0dbddff85e7c39989c8cb29ba5",
+  "finalization_digest": "149190588c3226ebda2028132c33b60d34384a0e1d0d3f2fdf1c040e6e82eedb",
+  "timestamp": 1797184151
+}

@@ -151,6 +151,13 @@
       "approved_delta_bases": {
         "ThreeMD: REQUIREMENT REQ-ThreeMD-044": "089515ecb3b4e9f95a44fd5442c0b2aef9243651fd0b3db87050150f8bab6242"
       }
+    },
+    {
+      "gate": "finalization",
+      "actor": "specsync:finalization",
+      "timestamp": 1797184151,
+      "digest": "27983ef4425a8a16da5d27a1db45c2b352de258ac0272b193ef5c17283fdc0fb",
+      "note": "Same-PR finalization closing digest"
     }
   ],
   "reopenings": []

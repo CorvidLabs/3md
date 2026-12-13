@@ -1,6 +1,6 @@
 ---
 id: update-the-public-docs-for-the-2-1-monorepo-and-make-repository-spec-coverage-100
-state: verifying
+state: archived
 type: feature
 base_commit: e2eada6648eb8d66899274641574c6e6ec42c49a
 ---
