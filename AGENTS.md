@@ -1,5 +1,24 @@
 # 3md
 
+## 2.2.2
+
+On 2026-12-13 Leif asked to release 2.2.2 and authorized uploading the crate to
+crates.io from this machine. The only product change is Rust throughput: the
+LIBRARIES-9 autoresearch session (37 runs) plus the hardware CRC32 and validated
+UTF-8 runs lift the Rust library to 116.5 MiB/s parse and 104.8 MiB/s encode on
+the committed performance-gate workloads (3.1x/4.7x the 2.2.1 crate), with
+parity 100% and no format, API, or behavior change. Leif's typed gate decision
+of 2026-12-13 scoped the crate's unsafe policy: `#![forbid(unsafe_code)]`
+became `#![deny(unsafe_code)]`, allowing unsafe only in `checksum::update`'s
+AArch64 `__crc32d` path and the `validated` UTF-8 gateway, each with safety
+comments; any other unsafe remains a compile error. The decision and evidence
+live in `knowledge/journal/2026-12-14-scoped-unsafe-lift-crc32-utf8.md` and
+PR #106. Swift and TypeScript stay the 2.1.0 library. Package manifests read
+2.2.2. crates.io publishes from the maintainer's machine because
+`CRATES_IO_TOKEN` is still unset; the cargo-publish workflow remains configured
+and will take over once the secret exists. Do not publish or weaken a trust
+gate from this note. The Godot SpecSync definition stays an unapproved draft.
+
 ## 2.2.1
 
 On 2026-10-08 Leif asked to release 2.2.1. The only product change is that a
