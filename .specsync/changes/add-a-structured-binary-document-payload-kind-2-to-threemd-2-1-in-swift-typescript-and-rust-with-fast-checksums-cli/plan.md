@@ -5,13 +5,28 @@ artifact: plan
 
 # Plan
 
+## Approach
+
+Add the structured binary document payload (kind 2) to ThreeMD 2.1 in Swift,
+TypeScript and Rust per SPEC.md 11.3-11.5, with shared fixtures driving all
+nine writer/reader pairs, fast checksums, CLI binary support, and a committed
+performance gate. The work packages below are the plan of record; they were
+executed in order and shipped with the 2.1.0 release.
+
+## Out of scope
+
+(Nothing beyond the work packages below; merging, tagging and publishing follow
+the ground rules and happen only through the maintainer-chosen path.)
+
+## Steps
+
 Target: ThreeMD 2.1.0 (SPEC 1.2) in Swift, TypeScript and Rust. Format: SPEC.md 11.3 to 11.5. API: `design.md`.
 Tests: `testing.md`. Requirements: `requirements.md` (SB-01 to SB-36). The specification package's goldens and
 prototypes are the fixture source for WP1. "Test-plan section N" means `docs/design/threemd-2.1/test-plan.md` and
 "perf-gate section N" means `docs/design/threemd-2.1/perf-gate.md`, the committed copies of the package's test plan
 and performance gate (WP0).
 
-## Ground rules
+### Ground rules
 
 - Branch `leif/structured-binary-2.1` from main `b7ac436` (`1ebe67d` plus one commit that touches only `.specsync/`;
   the goldens and prototypes were generated from the `1ebe67d` archive, and no file they read differs).
@@ -28,7 +43,7 @@ and performance gate (WP0).
 - Merging, tagging and publishing happen only when every gate is green, through the merge with the maintainer bypass
   that Leif chose, followed by the 2.1.0 release. No work package below merges, tags or publishes on its own.
 
-## Owners and directory ownership
+### Owners and directory ownership
 
 | Owner | Directories it owns in this change |
 |---|---|
@@ -46,7 +61,7 @@ Files touched by more than one package, in order: `Tests/ThreeMDTests/ExtensionC
 WP8); `scripts/check-element-bundle.mjs` (WP2, then WP3 if the budget moves); `specs/ThreeMD/ThreeMD.spec.md` (WP0,
 then the WP2 TypeScript and Rust commits, then the integration merge; see "Staged contract entries" under WP0).
 
-## Order
+### Order
 
 ```
 WP0 spec and lifecycle ──┬─> WP1 fixtures ───────────────┐
@@ -72,7 +87,7 @@ run verify` must be green on that merge and on every commit after it.
 
 ---
 
-## WP0. Spec text and lifecycle (owner: spec lead)
+### WP0. Spec text and lifecycle (owner: spec lead)
 
 Files:
 
@@ -134,7 +149,7 @@ Done when: `specsync check --strict --force --require-coverage 100` passes on th
 commit because each commit above adds its own entries; the change validates in its current state; the SPEC diff is in
 the delivery pull request for Leif to read (context.md records why the merge does not wait for a separate review).
 
-## WP1. Shared fixtures (owner: fixtures)
+### WP1. Shared fixtures (owner: fixtures)
 
 Files (all new; no existing manifest is edited here, so no existing test changes):
 
@@ -168,7 +183,7 @@ Files (all new; no existing manifest is edited here, so no existing test changes
 Done when: the files are committed in a commit of their own, SHA-256 values match the golden manifest, both input
 generators reproduce their pinned SHA-256, and the verify lane is green (no test reads the fixtures yet).
 
-## WP2. Prerequisite fixes (owners: Swift, TypeScript, Rust, in parallel)
+### WP2. Prerequisite fixes (owners: Swift, TypeScript, Rust, in parallel)
 
 These change no format bytes and can land before the ports. They ship in 2.1.0; there is no 2.0.1.
 
@@ -191,7 +206,7 @@ These change no format bytes and can land before the ports. They ship in 2.1.0; 
   `storage.ts` for top-level side effects; extend `scripts/check-element-bundle.mjs` with the markers and the
   50,000-byte budget. Done: the element bundle is byte-identical to 2.0.0 and the new assertions pass.
 
-## WP3. TypeScript port (owner: TypeScript)
+### WP3. TypeScript port (owner: TypeScript)
 
 Files:
 
@@ -213,7 +228,7 @@ Done when: every golden is byte-identical and decodes to the text decode; all 15
 limits; the two chunked-UTF-8 tests pass on Node and Bun; P6 at CI volume shows 0 disagreements; `bun run typecheck &&
 bun run build && bun test` passes; the element bundle check passes.
 
-## WP4. Rust port (owner: Rust)
+### WP4. Rust port (owner: Rust)
 
 Files:
 
@@ -235,7 +250,7 @@ Done when: as WP3, plus `cargo fmt --check`, `cargo clippy --all-targets -- -D w
 SWAR LF scan, Phase L bound shortcut, no per-plane allocation in the decode loop, one `str::from_utf8` per string), and
 WP4 measures G1 on synthetic-2000 before WP11.
 
-## WP5. Swift port (owner: Swift)
+### WP5. Swift port (owner: Swift)
 
 Files:
 
@@ -257,7 +272,7 @@ Files:
 Done when: as WP3, plus `swift-format lint --strict`, `swift build` and `swift test` on macOS and in the Linux
 container, and the TSan job.
 
-## WP6. Interchange protocol 2 and fixture wiring (owner: interchange)
+### WP6. Interchange protocol 2 and fixture wiring (owner: interchange)
 
 Files:
 
@@ -290,7 +305,7 @@ Done when: `swift run threemd-interchange` passes with the new totals (nine pair
 `textContainerHex`, all 156 vectors under their limits, the fixed protocol cases, P4 and P7 at CI volume); every
 reader consumes every writer's kind 1 and kind 2; the generator check passes.
 
-## WP7. ThreeMD 2.0.0 compatibility job (owner: tooling and CI)
+### WP7. ThreeMD 2.0.0 compatibility job (owner: tooling and CI)
 
 Files: `.github/workflows/linux.yml` (new job `compat-2-0`; also the `rustup target add i686-unknown-linux-gnu` and
 `apt-get install -y gcc-multilib` steps and the `CARGO_TARGET_I686_UNKNOWN_LINUX_GNU_LINKER: clang` variable for the
@@ -307,7 +322,7 @@ adapters, with `3md-interchange-1` requests and no limits, `unsupportedPayloadKi
 composition envelopes as composition requests) and `expected20` for the 127 limit-free vectors; through the v2.0.0
 libraries, `expected20` for all 156 vectors under their limits.
 
-## WP8. CLI (owner: Swift)
+### WP8. CLI (owner: Swift)
 
 Files: `Sources/CLI/main.swift` (binary input for every subcommand; `ErrorOutput` gains the storage branch with
 `code`, `message`, `detail` and `line`; the `threemd: <path>: <code>: <description>` stderr line; `convert` with format
@@ -320,7 +335,7 @@ Done when: the CLI tests pass on macOS and Linux; `swift run threemd inspect
 conformance/structured/worked-document.3mdb` prints kind 2 and `ok`; the existing CLI behavior on text is
 byte-identical.
 
-## WP9. Documentation (owner: docs and release)
+### WP9. Documentation (owner: docs and release)
 
 Files: `README.md`, `docs/MIGRATION-2.1.md` (new), `docs/RELEASE-2.1.0.md` (new), `docs/FILE-COMPOSITION.md`,
 `docs/EDITING-RELEASE.md`, `js/README.md`, `Examples/README.md`, `Examples/LinkedVillage/README.md`,
@@ -330,7 +345,7 @@ Files: `README.md`, `docs/MIGRATION-2.1.md` (new), `docs/RELEASE-2.1.0.md` (new)
 Done when: the docs drift checks pass; every statement about binary payloads says which kind; no ratio is quoted
 without its language, runtime and baseline.
 
-## WP10. Versions 2.1.0 (owner: docs and release)
+### WP10. Versions 2.1.0 (owner: docs and release)
 
 Files: `js/package.json`, `rust/Cargo.toml` and `rust/Cargo.lock`, `element/package.json`,
 `editor/vscode/package.json`, the rebuilt `web/assets/three-md.js` and `element/dist/three-md.js` if a version string
@@ -342,7 +357,7 @@ The Swift package version is the release tag.
 Done when: `cargo package --list` and `bun pm pack --dry-run` show 2.1.0; the two READMEs name 2.1.0,
 `threemd-2.1.0.vsix` and `docs/RELEASE-2.1.0.md`; the element bundle check passes.
 
-## WP11. Performance harnesses and workflow (owner: tooling and CI)
+### WP11. Performance harnesses and workflow (owner: tooling and CI)
 
 Files (the two input generators already landed in WP1): `scripts/bench/swift/` (package with `threemd-bench`),
 `js/scripts/bench-storage.ts`, `rust/examples/bench_storage.rs`, `scripts/bench/gate.mjs`, `scripts/bench/gate.json`,
@@ -356,7 +371,7 @@ Done when: the workflow runs on both runners; two calibration runs are committed
 `gate.json`; the macOS gate passes with `--blocking true` and is a required check for release branches and tags; the
 Linux job runs with `--blocking false` (G6 blocking, everything else reported); G6 runs in the unit tests.
 
-## WP12. Verification and release readiness (owner: spec lead)
+### WP12. Verification and release readiness (owner: spec lead)
 
 - Run `fledge lanes run verify`, the Linux workflow, the compatibility job and the perf workflow on the exact tip.
 - Run the release-candidate fuzz volumes and commit their counts and seeds to
@@ -419,3 +434,18 @@ Leif's veto:
    uncompressed container must fit `Emax`.
 7. **Integration.** WP3 to WP5 land together with WP6 in one integration merge.
 8. **CLI tests.** They stay in `Tests/ThreeMDTests`; no test target is added, so `Package.swift` is not touched.
+
+### Risks
+
+- Cross-language byte-exactness: every change is gated by the shared fixtures
+  and all nine interchange pairs; a package that breaks another's tests carries
+  the test changes or waits.
+- Trust gates: pinned Fledge/SpecSync/Trust binaries; no lifecycle, contract,
+  risk or provenance gate weakened at any step.
+
+### Constraints consulted
+
+- SPEC.md 11.3-11.5 (SPEC 1.2) is the format authority; the frozen text grammar
+  and version leniency are preserved.
+- AGENTS.md pins: Fledge 1.7.2, SpecSync 6.0.0, Trust 1.2.2; verify lane green
+  per package; Swift Conventions apply.
