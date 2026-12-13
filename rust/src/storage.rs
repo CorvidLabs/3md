@@ -443,6 +443,25 @@ pub(crate) fn parse_data(
     if data.len() > limits.maximum_decoded_bytes {
         return Err(DocumentStorageError::OversizedOutput);
     }
+    scan_line_record(data, limits, options)?;
+    let source = std::str::from_utf8(data).map_err(|_| DocumentStorageError::InvalidUtf8)?;
+    parse_tail(source, limits, options)
+}
+
+/// The line/record limit scan and its cancellation heartbeat. With unlimited
+/// limits and no token there is nothing to enforce, and the parser re-checks
+/// cancellation per line.
+fn scan_line_record(
+    data: &[u8],
+    limits: &DocumentDecodeLimits,
+    options: &OperationOptions,
+) -> Result<(), DocumentStorageError> {
+    let scan_limits = limits.maximum_lines != usize::MAX
+        || limits.maximum_record_bytes != usize::MAX
+        || options.cancellation.is_some();
+    if !scan_limits {
+        return Ok(());
+    }
     let mut lines = 1;
     let mut record = 0;
     for (index, byte) in data.iter().enumerate() {
@@ -462,8 +481,22 @@ pub(crate) fn parse_data(
             }
         }
     }
-    let source = std::str::from_utf8(data).map_err(|_| DocumentStorageError::InvalidUtf8)?;
-    preflight_planes(source, limits, options)?;
+    Ok(())
+}
+
+/// The tail of [`parse_data`] once the source is known-valid UTF-8 and the
+/// line/record scan has run. The canonical writer produces its text from
+/// already-valid strings, so its round trip enters here and skips a full
+/// revalidation of the buffer it just wrote; the writer's own budget already
+/// enforces the decoded-byte ceiling the scan does not cover.
+fn parse_tail(
+    source: &str,
+    limits: &DocumentDecodeLimits,
+    options: &OperationOptions,
+) -> Result<Document, DocumentStorageError> {
+    if limits.maximum_planes != usize::MAX || limits.maximum_record_bytes != usize::MAX {
+        preflight_planes(source, limits, options)?;
+    }
     let document = crate::parse_with_options(source, options)?;
     validate_records(&document, limits, options)?;
     Ok(document)
@@ -535,42 +568,52 @@ fn validate_records(
         return Err(DocumentStorageError::TooManyPlanes);
     }
     let mut total = 0;
-    let mut charge = |value: &str, scalar: bool| -> Result<(), DocumentStorageError> {
-        options.check()?;
-        if value.len() > limits.maximum_record_bytes {
-            return Err(DocumentStorageError::OversizedRecord);
-        }
-        if scalar && value.contains(['\n', '\r']) {
-            return Err(DocumentStorageError::InvalidDocument(
-                "Scalar fields cannot contain physical line breaks.".into(),
-            ));
-        }
-        if value.len() >= limits.maximum_decoded_bytes - total {
-            return Err(DocumentStorageError::OversizedOutput);
-        }
-        total += value.len() + 1;
-        Ok(())
-    };
-    charge(&document.version, true)?;
-    charge(&document.axis, true)?;
+    // The checks are inlined at every record site. A closure here kept its own
+    // frame and a Result round trip for up to seven calls per plane; the macro
+    // makes each charge straight-line code with the same check order.
+    macro_rules! charge {
+        ($value:expr, $scalar:expr) => {
+            options.check()?;
+            let value = $value;
+            if value.len() > limits.maximum_record_bytes {
+                return Err(DocumentStorageError::OversizedRecord);
+            }
+            if $scalar {
+                // bytes().any beats str::contains([char; 2]): the multi-char
+                // pattern runs a generic per-position search, while this folds
+                // to two byte compares per step with early exit.
+                if value.bytes().any(|byte| byte == b'\n' || byte == b'\r') {
+                    return Err(DocumentStorageError::InvalidDocument(
+                        "Scalar fields cannot contain physical line breaks.".into(),
+                    ));
+                }
+            }
+            if value.len() >= limits.maximum_decoded_bytes - total {
+                return Err(DocumentStorageError::OversizedOutput);
+            }
+            total += value.len() + 1;
+        };
+    }
+    charge!(document.version.as_str(), true);
+    charge!(document.axis.as_str(), true);
     if let Some(title) = &document.title {
-        charge(title, true)?;
+        charge!(title.as_str(), true);
     }
     for (key, value) in &document.metadata {
-        charge(key, true)?;
-        charge(value, true)?;
+        charge!(key.as_str(), true);
+        charge!(value.as_str(), true);
     }
     if let Some(preamble) = &document.preamble {
-        charge(preamble, false)?;
+        charge!(preamble.as_str(), false);
     }
     for plane in &document.planes {
-        charge(&plane.body, false)?;
+        charge!(plane.body.as_str(), false);
         if let Some(label) = &plane.label {
-            charge(label, true)?;
+            charge!(label.as_str(), true);
         }
         for (key, value) in &plane.attributes {
-            charge(key, true)?;
-            charge(value, true)?;
+            charge!(key.as_str(), true);
+            charge!(value.as_str(), true);
         }
     }
     Ok(())
@@ -663,6 +706,33 @@ pub(crate) fn canonical_keys<'a>(
     map: &'a BTreeMap<String, String>,
     options: &OperationOptions,
 ) -> Result<Vec<&'a String>, DocumentStorageError> {
+    let mut keys = Vec::new();
+    canonical_keys_into(map, &mut keys, options)?;
+    Ok(keys)
+}
+
+/// [`canonical_keys`] appending into a caller-reused buffer, so a canonical
+/// encode of a plane-heavy document does not allocate one Vec per plane.
+pub(crate) fn canonical_keys_into<'a>(
+    map: &'a BTreeMap<String, String>,
+    out: &mut Vec<&'a String>,
+    options: &OperationOptions,
+) -> Result<(), DocumentStorageError> {
+    out.clear();
+    // Fast path: pure-ASCII keys are already NFC-identical, so the normalized
+    // order equals the map's byte order and no normalized copy is needed.
+    let mut all_ascii = true;
+    for key in map.keys() {
+        options.check()?;
+        if !key.is_ascii() {
+            all_ascii = false;
+            break;
+        }
+    }
+    if all_ascii {
+        out.extend(map.keys());
+        return Ok(());
+    }
     let mut keys = BTreeMap::new();
     for key in map.keys() {
         options.check()?;
@@ -672,7 +742,8 @@ pub(crate) fn canonical_keys<'a>(
             ));
         }
     }
-    Ok(keys.into_values().collect())
+    out.extend(keys.into_values());
+    Ok(())
 }
 
 /// Storage-only shortest decimal spelling, leaving the legacy serializer unchanged.
@@ -746,6 +817,7 @@ pub(crate) fn canonical_data(
         ));
     }
     let mut seen = BTreeSet::new();
+    let mut writer_hint = 1_024usize;
     for plane in &document.planes {
         options.check()?;
         if !plane.z.is_finite()
@@ -761,8 +833,21 @@ pub(crate) fn canonical_data(
                 "Plane positions must be unique.".into(),
             ));
         }
+        // A capacity hint for the canonical text: bodies plus per-plane
+        // directive overhead. Over-reserving is harmless; doubling is not.
+        writer_hint += plane.body.len() + 128;
+        if let Some(label) = &plane.label {
+            writer_hint += label.len() + 16;
+        }
+        for (key, value) in &plane.attributes {
+            writer_hint += key.len() + value.len() + 16;
+        }
+    }
+    if let Some(preamble) = &document.preamble {
+        writer_hint += preamble.len() + 1;
     }
     let mut writer = BoundedWriter::new(limits.maximum_decoded_bytes, options);
+    writer.data.reserve(writer_hint);
     writer.line("---")?;
     writer.append("3md: ")?;
     writer.quoted(&document.version)?;
@@ -775,10 +860,15 @@ pub(crate) fn canonical_data(
         writer.quoted(title)?;
         writer.line("")?;
     }
-    for key in canonical_keys(&document.metadata, options)? {
+    // One key buffer, reused for the metadata keys and every plane's
+    // attribute keys: a plane-heavy document would otherwise allocate one Vec
+    // per plane.
+    let mut key_buffer: Vec<&String> = Vec::new();
+    canonical_keys_into(&document.metadata, &mut key_buffer, options)?;
+    for key in key_buffer.iter().copied() {
         let value = &document.metadata[key];
-        let lowered = key.to_lowercase();
-        if ["3md", "axis", "title"].contains(&lowered.as_str())
+        let lowered = lowered_key(key);
+        if ["3md", "axis", "title"].contains(&lowered.as_ref())
             || key.contains(':')
             || crate::trim_whitespace(key).starts_with('#')
         {
@@ -799,24 +889,25 @@ pub(crate) fn canonical_data(
     for plane in &document.planes {
         writer.line("")?;
         writer.append("@plane z=")?;
-        writer.append(&canonical_number(plane.z))?;
+        append_canonical_number(&mut writer, plane.z)?;
         if let Some(label) = &plane.label {
             writer.append(" label=")?;
             writer.quoted(label)?;
         }
         if let Some(x) = plane.x {
             writer.append(" x=")?;
-            writer.append(&canonical_number(x))?;
+            append_canonical_number(&mut writer, x)?;
         }
         if let Some(y) = plane.y {
             writer.append(" y=")?;
-            writer.append(&canonical_number(y))?;
+            append_canonical_number(&mut writer, y)?;
         }
-        for key in canonical_keys(&plane.attributes, options)? {
+        canonical_keys_into(&plane.attributes, &mut key_buffer, options)?;
+        for key in key_buffer.iter().copied() {
             let value = &plane.attributes[key];
-            let lowered = key.to_lowercase();
-            if ["z", "x", "y", "label"].contains(&lowered.as_str())
-                || *key != lowered
+            let lowered = lowered_key(key);
+            if ["z", "x", "y", "label"].contains(&lowered.as_ref())
+                || *key != lowered.as_ref()
                 || key.contains('=')
             {
                 return Err(DocumentStorageError::InvalidDocument(
@@ -835,7 +926,8 @@ pub(crate) fn canonical_data(
         }
     }
     let data = writer.data;
-    let restored = parse_data(&data, limits, options).map_err(|error| match error {
+    scan_line_record(data.as_bytes(), limits, options)?;
+    let restored = parse_tail(&data, limits, options).map_err(|error| match error {
         DocumentStorageError::InvalidText(parse_error) => {
             DocumentStorageError::InvalidDocument(parse_error.to_string())
         }
@@ -847,18 +939,67 @@ pub(crate) fn canonical_data(
         ));
     }
     options.check()?;
-    Ok(data)
+    Ok(data.into_bytes())
 }
 
 struct BoundedWriter<'a> {
-    data: Vec<u8>,
+    /// The canonical text. A String, not bytes: every write comes from an
+    /// already-valid &str field or an ASCII literal, so the buffer is valid
+    /// UTF-8 by construction and the round-trip parse needs no revalidation.
+    data: String,
     maximum: usize,
     options: &'a OperationOptions,
+}
+
+/// Lowercases a key, borrowing when the key is already ASCII lowercase (the
+/// common case) so the canonical writer does not allocate per attribute.
+fn lowered_key(key: &str) -> std::borrow::Cow<'_, str> {
+    if key.is_ascii() && !key.bytes().any(|byte| byte.is_ascii_uppercase()) {
+        std::borrow::Cow::Borrowed(key)
+    } else {
+        std::borrow::Cow::Owned(key.to_lowercase())
+    }
+}
+
+/// Writes a canonical coordinate straight into the writer. Integral values,
+/// the common case, are formatted on the stack instead of through a String.
+fn append_canonical_number(
+    writer: &mut BoundedWriter<'_>,
+    value: f64,
+) -> Result<(), DocumentStorageError> {
+    if value == value.round() && value.abs() < 1e15 {
+        let mut buffer = [0u8; 20];
+        let mut end = buffer.len();
+        let mut magnitude = (value as i64).unsigned_abs();
+        loop {
+            end -= 1;
+            buffer[end] = b'0' + (magnitude % 10) as u8;
+            magnitude /= 10;
+            if magnitude == 0 {
+                break;
+            }
+        }
+        // Ordered comparison, not is_sign_negative: -0.0 must spell "0",
+        // exactly like the (value as i64).to_string() path it replaces.
+        if value < 0.0 {
+            end -= 1;
+            buffer[end] = b'-';
+        }
+        // The buffer holds ASCII digits and at most one '-'; the validation
+        // is a cheap proof for the writer's by-construction-UTF-8 contract.
+        let digits = std::str::from_utf8(&buffer[end..]).map_err(|_| {
+            DocumentStorageError::InvalidDocument("Canonical number is not text.".into())
+        })?;
+        writer.append(digits)
+    } else {
+        let text = canonical_number(value);
+        writer.append(&text)
+    }
 }
 impl<'a> BoundedWriter<'a> {
     fn new(maximum: usize, options: &'a OperationOptions) -> Self {
         Self {
-            data: Vec::new(),
+            data: String::new(),
             maximum,
             options,
         }
@@ -868,7 +1009,7 @@ impl<'a> BoundedWriter<'a> {
         if text.len() > self.maximum - self.data.len() {
             return Err(DocumentStorageError::OversizedOutput);
         }
-        self.data.extend_from_slice(text.as_bytes());
+        self.data.push_str(text);
         Ok(())
     }
     fn line(&mut self, text: &str) -> Result<(), DocumentStorageError> {
@@ -877,19 +1018,26 @@ impl<'a> BoundedWriter<'a> {
     }
     fn quoted(&mut self, text: &str) -> Result<(), DocumentStorageError> {
         self.append("\"")?;
+        // Copy the runs between escapes in one piece; only the (rare)
+        // quote/backslash bytes take the per-byte path. Escaping only ever
+        // inserts ASCII before an original byte, so the result stays valid
+        // UTF-8.
+        let mut run_start = 0;
         for (index, byte) in text.bytes().enumerate() {
             if index % 65_536 == 0 {
                 self.options.check()?;
             }
-            let count = if byte == b'"' || byte == b'\\' { 2 } else { 1 };
-            if count > self.maximum - self.data.len() {
-                return Err(DocumentStorageError::OversizedOutput);
+            if byte == b'"' || byte == b'\\' {
+                self.append(&text[run_start..index])?;
+                if 2 > self.maximum - self.data.len() {
+                    return Err(DocumentStorageError::OversizedOutput);
+                }
+                self.data.push('\\');
+                self.data.push(byte as char);
+                run_start = index + 1;
             }
-            if count == 2 {
-                self.data.push(b'\\');
-            }
-            self.data.push(byte);
         }
+        self.append(&text[run_start..])?;
         self.append("\"")
     }
 }

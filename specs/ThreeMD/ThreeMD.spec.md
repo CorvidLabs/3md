@@ -395,6 +395,7 @@ are pure synchronous APIs; they never open paths or resolve URLs.
 | `position_key` | Crate-internal Rust exact finite coordinate set key. |
 | `normalized_key` | Crate-internal Rust bounded NFC key normalization. |
 | `canonical_keys` | Crate-internal Rust normalized scalar key ordering. |
+| `canonical_keys_into` | Crate-internal Rust normalized scalar key ordering into a caller-reused key buffer. |
 | `canonical_number` | Crate-internal Rust Swift-compatible finite decimal spelling; 2.1 emits the shortest round-trip digits, fixing 92 powers of two that 2.0 misspelled. |
 | `swift_double` | Crate-internal Rust shortest decimal formatter with Swift notation threshold and ties-to-even spelling; it uses an explicitly rounded spelling only when that spelling parses back to the same value. |
 | `trimFoundationWhitespace` | Internal TypeScript linear scan using the frozen whitespace set W of SPEC.md 11.3.6. |

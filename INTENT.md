@@ -13,7 +13,7 @@ The title above is the product, not this worktree's directory name.
 - [editing](hi/editing.md): EDITING (10 criteria)
 - [examples](hi/examples.md): EXAMPLES (5 criteria)
 - [gdscript](hi/gdscript.md): GDSCRIPT (8 criteria)
-- [libraries](hi/libraries.md): LIBRARIES (8 criteria)
+- [libraries](hi/libraries.md): LIBRARIES (9 criteria)
 - [reuse](hi/reuse.md): REUSE (11 criteria)
 - [storage](hi/storage.md): STORAGE (9 criteria)
 - [text](hi/text.md): TEXT (10 criteria)

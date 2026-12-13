@@ -232,8 +232,6 @@ impl std::error::Error for ParseError {}
 
 // MARK: - Lexing helpers
 
-const RESERVED_PLANE_KEYS: [&str; 4] = ["z", "x", "y", "label"];
-
 /// Foundation's horizontal whitespace set, including U+200B and excluding
 /// newlines and U+FEFF. Rust's `char::is_whitespace` differs from this set.
 fn is_foundation_whitespace(character: char) -> bool {
@@ -246,6 +244,21 @@ fn is_foundation_whitespace(character: char) -> bool {
 
 /// Mirrors Swift `trimmingCharacters(in: .whitespaces)`.
 fn trim_whitespace(value: &str) -> &str {
+    // Fast path: `\t` and space are the only ASCII members of the foundation
+    // whitespace set, so an ordinary-ASCII first and last byte mean there is
+    // nothing to trim; the multi-byte members cannot hide behind an ASCII byte.
+    let bytes = value.as_bytes();
+    if bytes.len() >= 2 {
+        let first = bytes[0];
+        let last = bytes[bytes.len() - 1];
+        if first.is_ascii()
+            && last.is_ascii()
+            && !matches!(first, b' ' | b'\t')
+            && !matches!(last, b' ' | b'\t')
+        {
+            return value;
+        }
+    }
     value.trim_matches(is_foundation_whitespace)
 }
 
@@ -283,6 +296,13 @@ impl ParseContext<'_> {
         key: String,
         value: String,
     ) -> Result<(), ParseFailure> {
+        if key.is_ascii() {
+            // NFC is the identity on pure-ASCII keys, so the normalized order
+            // equals the key order and the normalization map is redundant:
+            // BTreeMap uniqueness already gives the same last-wins overwrite.
+            values.insert(key, value);
+            return Ok(());
+        }
         let mut normalized = String::new();
         for (index, character) in key.nfc().enumerate() {
             if index.is_multiple_of(4096) {
@@ -296,49 +316,66 @@ impl ParseContext<'_> {
     }
 }
 
-/// Returns the first space/tab-delimited token of a line, or the empty string.
-fn first_token(line: &str) -> &str {
-    line.split([' ', '\t'])
-        .find(|token| !token.is_empty())
-        .unwrap_or("")
+/// True when the line's first space/tab-delimited token is exactly `@plane`,
+/// without allocating the split iterator's scan over the whole rest of line.
+/// The '@' byte gate keeps ordinary body lines to one byte comparison instead
+/// of a prefix memcmp call.
+fn starts_plane_directive(line: &str) -> bool {
+    const DIRECTIVE: &str = "@plane";
+    line.as_bytes().first() == Some(&b'@')
+        && line.starts_with(DIRECTIVE)
+        && line
+            .as_bytes()
+            .get(DIRECTIVE.len())
+            .is_none_or(|byte| *byte == b' ' || *byte == b'\t')
 }
 
 /// Splits a directive remainder into tokens, keeping single- or double-quoted
-/// spans intact. A backslash inside a quoted span escapes the next character, so
-/// `\"` does not close a double-quoted value. Returns an error on an
-/// unterminated quote.
-fn tokenize(
-    input: &str,
+/// spans intact, appending into the caller's reused buffer. A backslash inside a quoted
+/// span escapes the next character, so `\"` does not close a double-quoted value.
+/// Returns an error on an unterminated quote. Tokens borrow from the input: quoting only
+/// decides where tokens end, so no token is copied.
+fn tokenize<'a>(
+    input: &'a str,
     line: usize,
     context: &ParseContext<'_>,
-) -> Result<Vec<String>, ParseFailure> {
-    let mut tokens: Vec<String> = Vec::new();
-    let mut current = String::new();
-    let mut active_quote: Option<char> = None;
+    tokens: &mut Vec<&'a str>,
+) -> Result<(), ParseFailure> {
+    let bytes = input.as_bytes();
+    tokens.clear();
+    let mut start = 0;
+    let mut in_token = false;
+    let mut active_quote: Option<u8> = None;
     let mut escaped = false;
 
-    for (index, character) in input.chars().enumerate() {
+    for (index, &byte) in bytes.iter().enumerate() {
         if index.is_multiple_of(4096) {
             context.check()?;
         }
         if let Some(quote) = active_quote {
-            current.push(character);
             if escaped {
                 escaped = false;
-            } else if character == '\\' {
+            } else if byte == b'\\' {
                 escaped = true;
-            } else if character == quote {
+            } else if byte == quote {
                 active_quote = None;
             }
-        } else if character == '"' || character == '\'' {
-            active_quote = Some(character);
-            current.push(character);
-        } else if character == ' ' || character == '\t' {
-            if !current.is_empty() {
-                tokens.push(std::mem::take(&mut current));
+        } else if byte == b'"' || byte == b'\'' {
+            if !in_token {
+                start = index;
+                in_token = true;
+            }
+            active_quote = Some(byte);
+        } else if byte == b' ' || byte == b'\t' {
+            if in_token {
+                tokens.push(&input[start..index]);
+                in_token = false;
             }
         } else {
-            current.push(character);
+            if !in_token {
+                start = index;
+                in_token = true;
+            }
         }
     }
 
@@ -349,22 +386,23 @@ fn tokenize(
         }
         .into());
     }
-    if !current.is_empty() {
-        tokens.push(current);
+    if in_token {
+        tokens.push(&input[start..]);
     }
-    Ok(tokens)
+    Ok(())
 }
 
 /// Strips a single pair of matching surrounding quotes and reverses backslash
 /// escaping (`\\` and `\"`). Mirrors the Swift `unquote(_:)` helper.
 fn unquote(value: &str) -> String {
-    let characters: Vec<char> = value.chars().collect();
-    if characters.len() >= 2 {
-        let first = characters[0];
-        let last = characters[characters.len() - 1];
-        if (first == '"' && last == '"') || (first == '\'' && last == '\'') {
-            let inner: String = characters[1..characters.len() - 1].iter().collect();
-            return unescape(&inner);
+    let mut characters = value.chars();
+    let first = characters.next();
+    let last = characters.next_back();
+    if let (Some(head), Some(tail)) = (first, last) {
+        // Both quote forms are one byte, so the byte slice is UTF-8 safe.
+        if value.len() >= 2 && ((head == '"' && tail == '"') || (head == '\'' && tail == '\'')) {
+            let inner = &value[1..value.len() - 1];
+            return unescape(inner);
         }
     }
     value.to_string()
@@ -372,8 +410,20 @@ fn unquote(value: &str) -> String {
 
 /// Reverses the serializer's backslash escaping, so `\\` becomes `\` and `\"`
 /// becomes `"`. Any other escaped character yields the character itself.
+/// True when `value` contains a backslash. Directive values are short (labels
+/// and attributes), where `str::contains` pays a `memchr_aligned` call whose
+/// dispatch costs more than the scan; an inlined byte loop vectorizes instead.
+fn contains_backslash(value: &str) -> bool {
+    value.as_bytes().contains(&b'\\')
+}
+
 fn unescape(value: &str) -> String {
-    let mut result = String::new();
+    if !contains_backslash(value) {
+        return value.to_string();
+    }
+    // Unescaping never grows a value, so the input length is an exact upper
+    // bound: one allocation instead of a doubling chain per escaped label.
+    let mut result = String::with_capacity(value.len());
     let mut escaping = false;
     for character in value.chars() {
         if escaping {
@@ -392,11 +442,14 @@ fn unescape(value: &str) -> String {
 }
 
 /// Returns the fence character if a trimmed line opens a fenced code block
-/// (three or more backticks or tildes), otherwise `None`.
+/// (three or more backticks or tildes), otherwise `None`. The first-byte gate
+/// keeps ordinary body lines to one byte comparison instead of prefix memcmp
+/// calls; a line that does not start with the fence character cannot open one.
 fn fence_character(trimmed: &str) -> Option<char> {
-    if trimmed.starts_with("```") {
+    let bytes = trimmed.as_bytes();
+    if bytes.first() == Some(&b'`') && bytes.starts_with(b"```") {
         Some('`')
-    } else if trimmed.starts_with("~~~") {
+    } else if bytes.first() == Some(&b'~') && bytes.starts_with(b"~~~") {
         Some('~')
     } else {
         None
@@ -405,19 +458,33 @@ fn fence_character(trimmed: &str) -> Option<char> {
 
 /// Joins body lines, dropping leading and trailing blank lines. Returns `None`
 /// when nothing but whitespace remains.
-fn collapse(lines: &[String]) -> Option<String> {
+///
+/// `source` is the string the lines were split from, and `lines` a consecutive
+/// run of that one `split('\n')`. Consecutive split spans plus their single
+/// '\n' separators are one contiguous span of `source`, so the selected run
+/// copies in one piece instead of a join's per-line copies.
+fn collapse(source: &str, lines: &[&str]) -> Option<String> {
     let mut start = 0;
     let mut end = lines.len();
-    while start < end && trim_whitespace(&lines[start]).is_empty() {
+    while start < end && trim_whitespace(lines[start]).is_empty() {
         start += 1;
     }
-    while end > start && trim_whitespace(&lines[end - 1]).is_empty() {
+    while end > start && trim_whitespace(lines[end - 1]).is_empty() {
         end -= 1;
     }
     if start >= end {
         return None;
     }
-    Some(lines[start..end].join("\n"))
+    let selected = &lines[start..end];
+    let base = source.as_ptr() as usize;
+    let first = selected[0].as_ptr() as usize;
+    let last = selected[selected.len() - 1];
+    let last_end = last.as_ptr() as usize + last.len();
+    debug_assert!(first >= base && last_end <= base + source.len());
+    debug_assert!(selected
+        .windows(2)
+        .all(|pair| pair[1].as_ptr() as usize == pair[0].as_ptr() as usize + pair[0].len() + 1));
+    Some(String::from(&source[first - base..last_end - base]))
 }
 
 /// Parses a finite decimal number for `z`/`x`/`y`: optional sign, digits with an
@@ -503,22 +570,22 @@ struct ExtractedFrontmatter {
     body_start_line: usize,
 }
 
-struct PendingPlane {
+struct PendingPlane<'a> {
     line_number: usize,
-    attributes: BTreeMap<String, String>,
-    body_lines: Vec<String>,
+    reserved: ReservedAttrs<'a>,
+    extras: BTreeMap<String, String>,
 }
 
 fn extract_frontmatter(
-    lines: &[String],
+    lines: &[&str],
     context: &ParseContext<'_>,
 ) -> Result<ExtractedFrontmatter, ParseFailure> {
     let mut index = 0;
-    while index < lines.len() && trim_whitespace(&lines[index]).is_empty() {
+    while index < lines.len() && trim_whitespace(lines[index]).is_empty() {
         context.check()?;
         index += 1;
     }
-    if index >= lines.len() || trim_whitespace(&lines[index]) != "---" {
+    if index >= lines.len() || trim_whitespace(lines[index]) != "---" {
         return Err(ParseError::MissingFrontmatter.into());
     }
 
@@ -527,7 +594,7 @@ fn extract_frontmatter(
 
     while index < lines.len() {
         context.check()?;
-        let trimmed = trim_whitespace(&lines[index]);
+        let trimmed = trim_whitespace(lines[index]);
         if trimmed == "---" {
             return Ok(ExtractedFrontmatter {
                 fields,
@@ -566,7 +633,7 @@ struct InterpretedFrontmatter {
 }
 
 fn interpret_frontmatter(
-    fields: &[(String, String)],
+    fields: Vec<(String, String)>,
     context: &ParseContext<'_>,
 ) -> Result<InterpretedFrontmatter, ParseFailure> {
     let mut version: Option<String> = None;
@@ -575,19 +642,35 @@ fn interpret_frontmatter(
     let mut metadata: BTreeMap<String, String> = BTreeMap::new();
     let mut metadata_keys = BTreeMap::new();
 
+    // The fields vector is local to one parse: the reserved keys consume the
+    // value and metadata takes key and value by move, so nothing here clones.
+    // The lowercase match key is only allocated when the field key actually
+    // holds an uppercase or non-ASCII byte.
     for (key, value) in fields {
         context.check()?;
-        match key.to_lowercase().as_str() {
-            "3md" => version = Some(value.clone()),
-            "axis" => axis_value = axis(value),
-            "title" => title = Some(value.clone()),
+        let kind = {
+            let lowered = if key.is_ascii() {
+                if key.bytes().any(|byte| byte.is_ascii_uppercase()) {
+                    std::borrow::Cow::Owned(key.to_ascii_lowercase())
+                } else {
+                    std::borrow::Cow::Borrowed(&key[..])
+                }
+            } else {
+                std::borrow::Cow::Owned(key.to_lowercase())
+            };
+            match &lowered[..] {
+                "3md" => 0,
+                "axis" => 1,
+                "title" => 2,
+                _ => 3,
+            }
+        };
+        match kind {
+            0 => version = Some(value),
+            1 => axis_value = axis(&value),
+            2 => title = Some(value),
             _ => {
-                context.insert_source_value(
-                    &mut metadata,
-                    &mut metadata_keys,
-                    key.clone(),
-                    value.clone(),
-                )?;
+                context.insert_source_value(&mut metadata, &mut metadata_keys, key, value)?;
             }
         }
     }
@@ -603,16 +686,42 @@ fn interpret_frontmatter(
     }
 }
 
-fn parse_directive(
-    trimmed: &str,
+/// The four reserved plane attributes, kept out of the extras map so
+/// `make_plane` never rebuilds a BTreeMap it is about to destructure.
+/// Plain (unquoted, unescaped) values borrow from the source line; only
+/// quoted or escaped values allocate.
+#[derive(Default)]
+struct ReservedAttrs<'a> {
+    z: Option<std::borrow::Cow<'a, str>>,
+    x: Option<std::borrow::Cow<'a, str>>,
+    y: Option<std::borrow::Cow<'a, str>>,
+    label: Option<std::borrow::Cow<'a, str>>,
+}
+
+/// [`unquote`] without allocating when the value is provably unchanged: no
+/// surrounding quote pair and no backslash to reverse.
+fn unquote_borrowed(value: &str) -> std::borrow::Cow<'_, str> {
+    if value.starts_with('"') || value.starts_with('\'') || contains_backslash(value) {
+        std::borrow::Cow::Owned(unquote(value))
+    } else {
+        std::borrow::Cow::Borrowed(value)
+    }
+}
+
+fn parse_directive<'a>(
+    trimmed: &'a str,
     line: usize,
     context: &ParseContext<'_>,
-) -> Result<BTreeMap<String, String>, ParseFailure> {
+    tokens: &mut Vec<&'a str>,
+) -> Result<(ReservedAttrs<'a>, BTreeMap<String, String>), ParseFailure> {
     let remainder = trim_whitespace(&trimmed["@plane".len()..]);
-    let mut result: BTreeMap<String, String> = BTreeMap::new();
+    let mut reserved = ReservedAttrs::default();
+    let mut extras: BTreeMap<String, String> = BTreeMap::new();
     let mut keys = BTreeMap::new();
 
-    for token in tokenize(remainder, line, context)? {
+    tokens.clear();
+    tokenize(remainder, line, context, tokens)?;
+    for token in tokens.iter().copied() {
         context.check()?;
         match token.find('=') {
             None => {
@@ -623,8 +732,13 @@ fn parse_directive(
                 .into());
             }
             Some(separator) => {
-                let key = trim_whitespace(&token[..separator]).to_lowercase();
-                let value = unquote(trim_whitespace(&token[separator + 1..]));
+                let key = trim_whitespace(&token[..separator]);
+                let key = if key.is_ascii() && !key.bytes().any(|byte| byte.is_ascii_uppercase()) {
+                    std::borrow::Cow::Borrowed(key)
+                } else {
+                    std::borrow::Cow::Owned(key.to_lowercase())
+                };
+                let value = unquote_borrowed(trim_whitespace(&token[separator + 1..]));
                 if key.is_empty() {
                     return Err(ParseError::InvalidPlaneDirective {
                         line,
@@ -632,19 +746,28 @@ fn parse_directive(
                     }
                     .into());
                 }
-                context.insert_source_value(&mut result, &mut keys, key, value)?;
+                // Reserved keys are ASCII, so the lowercase Cow already holds
+                // the exact key; a repeated reserved key overwrites, matching
+                // the map's last-wins overwrite.
+                match key.as_ref() {
+                    "z" => reserved.z = Some(value),
+                    "x" => reserved.x = Some(value),
+                    "y" => reserved.y = Some(value),
+                    "label" => reserved.label = Some(value),
+                    _ => context.insert_source_value(
+                        &mut extras,
+                        &mut keys,
+                        key.into_owned(),
+                        value.into_owned(),
+                    )?,
+                }
             }
         }
     }
 
-    Ok(result)
+    Ok((reserved, extras))
 }
-
-fn optional_double(
-    value: Option<&String>,
-    key: &str,
-    line: usize,
-) -> Result<Option<f64>, ParseError> {
+fn optional_double(value: Option<&str>, key: &str, line: usize) -> Result<Option<f64>, ParseError> {
     match value {
         None => Ok(None),
         Some(raw) => match parse_finite_decimal(raw) {
@@ -657,33 +780,28 @@ fn optional_double(
     }
 }
 
-fn make_plane(pending: PendingPlane) -> Result<Plane, ParseError> {
-    let attributes = pending.attributes;
-    let line = pending.line_number;
+fn make_plane<'a>(pending: PendingPlane<'a>, body: String) -> Result<Plane, ParseError> {
+    let PendingPlane {
+        line_number: line,
+        reserved,
+        extras,
+    } = pending;
 
-    let z_raw = attributes
-        .get("z")
+    let z_raw = reserved
+        .z
+        .as_deref()
         .ok_or(ParseError::MissingPlanePosition { line })?;
     let z = parse_finite_decimal(z_raw).ok_or_else(|| ParseError::InvalidPlaneDirective {
         line,
         detail: format!("z must be a finite decimal number, found '{z_raw}'"),
     })?;
 
-    let x = optional_double(attributes.get("x"), "x", line)?;
-    let y = optional_double(attributes.get("y"), "y", line)?;
-    let label = attributes.get("label").cloned();
+    let x = optional_double(reserved.x.as_deref(), "x", line)?;
+    let y = optional_double(reserved.y.as_deref(), "y", line)?;
 
-    let mut extras: BTreeMap<String, String> = BTreeMap::new();
-    for (key, value) in &attributes {
-        if !RESERVED_PLANE_KEYS.contains(&key.as_str()) {
-            extras.insert(key.clone(), value.clone());
-        }
-    }
-
-    let body = collapse(&pending.body_lines).unwrap_or_default();
     Ok(Plane {
         z,
-        label,
+        label: reserved.label.map(std::borrow::Cow::into_owned),
         x,
         y,
         attributes: extras,
@@ -696,62 +814,109 @@ struct ParsedBody {
     planes: Vec<Plane>,
 }
 
-fn parse_body(
-    lines: &[String],
+fn parse_body<'a>(
+    source: &str,
+    lines: &[&'a str],
     body_start_line: usize,
     context: &ParseContext<'_>,
 ) -> Result<ParsedBody, ParseFailure> {
     let mut seen_z = HashSet::new();
     let mut planes: Vec<Plane> = Vec::new();
     let mut pending: Option<PendingPlane> = None;
-    let mut preamble_lines: Vec<String> = Vec::new();
+    // One line buffer, reused for the preamble and every plane body: the
+    // collapse at each boundary copies into the plane's owned String anyway.
+    let mut buffer: Vec<&str> = Vec::new();
+    // One token buffer, reused across every directive: quoting only moves the
+    // spans, so nothing here needs to outlive one directive.
+    let mut tokens: Vec<&'a str> = Vec::new();
+    let mut preamble: Option<String> = None;
     let mut fence: Option<char> = None;
 
-    for (offset, raw) in lines.iter().enumerate() {
+    for (offset, &raw) in lines.iter().enumerate() {
         context.check()?;
         let line_number = body_start_line + offset;
-        let trimmed = trim_whitespace(raw);
 
         // A directive must begin at column 0 and sit outside a fenced code
         // block, so a `@plane` line inside ``` or ~~~ (or indented as a code
         // block) is body text, not a new plane.
+        //
+        // Every test below is a prefix test on the leading-trimmed line, and
+        // a line whose first byte is an ASCII non-whitespace byte has an
+        // unchanged leading trim (the only ASCII foundation whitespace
+        // members are space and tab; multibyte members cannot hide behind an
+        // ASCII byte). Ordinary body lines therefore dispatch on one byte and
+        // never pay for a trim; the full trim is computed only where a test
+        // can actually succeed.
         let mut is_directive = false;
-        if let Some(open) = fence {
-            let closing: String = [open, open, open].iter().collect();
-            if trimmed.starts_with(&closing) {
-                fence = None;
+        match raw.as_bytes().first() {
+            None => {} // An empty line fails every test and is body text.
+            Some(&b) if b.is_ascii() && b != b' ' && b != b'\t' => match (fence, b) {
+                (Some(open), b'`') | (Some(open), b'~') => {
+                    // A char array would match any one of its characters (the
+                    // &[char] Pattern semantics), so compare against the
+                    // literal marker.
+                    let closing: &str = if open == '`' { "```" } else { "~~~" };
+                    if raw.starts_with(closing) {
+                        fence = None;
+                    }
+                }
+                (None, b'`') | (None, b'~') => fence = fence_character(raw),
+                (None, b'@') => {
+                    // The directive test requires a leading '@', so the old
+                    // space/tab guards could never reject a line this test
+                    // accepts.
+                    is_directive = starts_plane_directive(raw);
+                }
+                _ => {}
+            },
+            Some(_) => {
+                // The first byte could be leading foundation whitespace
+                // (or hide it as a multibyte member), so trim before testing.
+                let trimmed = trim_whitespace(raw);
+                if let Some(open) = fence {
+                    let closing: &str = if open == '`' { "```" } else { "~~~" };
+                    if trimmed.starts_with(closing) {
+                        fence = None;
+                    }
+                } else if let Some(opened) = fence_character(trimmed) {
+                    fence = Some(opened);
+                }
+                // starts_plane_directive cannot hold: the line does not begin
+                // with '@'.
             }
-        } else if let Some(opened) = fence_character(trimmed) {
-            fence = Some(opened);
-        } else if !raw.starts_with(' ') && !raw.starts_with('\t') && first_token(raw) == "@plane" {
-            is_directive = true;
         }
 
         if !is_directive {
-            match pending.as_mut() {
-                Some(current) => current.body_lines.push(raw.clone()),
-                None => preamble_lines.push(raw.clone()),
-            }
+            buffer.push(raw);
             continue;
         }
+        let trimmed = trim_whitespace(raw);
 
         if let Some(flushed) = pending.take() {
-            flush_pending(flushed, &mut seen_z, &mut planes)?;
+            let body = collapse(source, &buffer).unwrap_or_default();
+            buffer.clear();
+            flush_pending(flushed, body, &mut seen_z, &mut planes)?;
+        } else if preamble.is_none() {
+            // Lines before the first directive are the preamble.
+            preamble = collapse(source, &buffer);
+            buffer.clear();
         }
 
-        let attributes = parse_directive(trimmed, line_number, context)?;
+        let (reserved, extras) = parse_directive(trimmed, line_number, context, &mut tokens)?;
         pending = Some(PendingPlane {
             line_number,
-            attributes,
-            body_lines: Vec::new(),
+            reserved,
+            extras,
         });
     }
 
     if let Some(flushed) = pending.take() {
-        flush_pending(flushed, &mut seen_z, &mut planes)?;
+        let body = collapse(source, &buffer).unwrap_or_default();
+        buffer.clear();
+        flush_pending(flushed, body, &mut seen_z, &mut planes)?;
+    } else if planes.is_empty() && preamble.is_none() {
+        preamble = collapse(source, &buffer);
     }
-
-    let preamble = collapse(&preamble_lines);
 
     if planes.is_empty() {
         return match preamble {
@@ -776,12 +941,13 @@ fn parse_body(
     Ok(ParsedBody { preamble, planes })
 }
 
-fn flush_pending(
-    pending: PendingPlane,
+fn flush_pending<'a>(
+    pending: PendingPlane<'a>,
+    body: String,
     seen_z: &mut HashSet<u64>,
     planes: &mut Vec<Plane>,
 ) -> Result<(), ParseError> {
-    let plane = make_plane(pending)?;
+    let plane = make_plane(pending, body)?;
     if !seen_z.insert(storage::position_key(plane.z)) {
         return Err(ParseError::DuplicatePlane { z: plane.z });
     }
@@ -807,6 +973,118 @@ fn flush_pending(
 /// [`ParseError::code`] to get the canonical case name (`missingFrontmatter`,
 /// `invalidFrontmatter`, `missingVersion`, `missingPlanePosition`,
 /// `invalidPlaneDirective`, or `duplicatePlane`).
+/// Splits `source` at every `'\n'`, producing the same spans as
+/// `source.split('\n')`: consecutive slices of the source, with a final (possibly
+/// empty) span after the last newline. A word-at-a-time scan finds the newline
+/// bytes without one `memchr` call per line, which for short lines is dominated
+/// by per-call setup.
+fn split_lines(source: &str) -> Vec<&str> {
+    const NEWLINE_WORD: usize = 0x0A0A_0A0A_0A0A_0A0A;
+    const LOW_BIT: usize = 0x0101_0101_0101_0101;
+    const HIGH_BIT: usize = 0x8080_8080_8080_8080;
+
+    let bytes = source.as_bytes();
+    // Capacity hint from the source length: bench corpora average 33-55 bytes
+    // per line, so len/32 lands near the line count without a counting pass.
+    // Under-estimates just resume doubling; over-estimates cost one larger
+    // allocation. Counting passes (runs 8, 9) cost more than they saved; this
+    // hint costs nothing.
+    let mut lines: Vec<&str> = Vec::with_capacity(bytes.len() / 32 + 16);
+    let mut start = 0;
+    let mut i = 0;
+    while i + size_of::<usize>() <= bytes.len() {
+        let word = usize::from_ne_bytes(
+            bytes[i..i + size_of::<usize>()]
+                .try_into()
+                .expect("slice of usize width"),
+        );
+        let zeros = word ^ NEWLINE_WORD;
+        // Classic zero-byte detection: a newline byte makes one 0x80 bit set in
+        // (zeros - LOW_BIT) & !zeros & HIGH_BIT, at the byte's own lane.
+        let hits = zeros.wrapping_sub(LOW_BIT) & !zeros & HIGH_BIT;
+        if hits != 0 {
+            let lane = hits.trailing_zeros() as usize / 8;
+            #[cfg(target_endian = "big")]
+            let lane = size_of::<usize>() - 1 - lane;
+            let at = i + lane;
+            // '\n' is ASCII, so `at` is a char boundary; slicing is checked.
+            lines.push(&source[start..at]);
+            start = at + 1;
+            i = start;
+        } else {
+            i += size_of::<usize>();
+        }
+    }
+    while i < bytes.len() {
+        if bytes[i] == b'\n' {
+            lines.push(&source[start..i]);
+            start = i + 1;
+        }
+        i += 1;
+    }
+    lines.push(&source[start..]);
+    lines
+}
+
+/// Like [`split_lines`], but refuses any source whose CRLF normalization would
+/// not be the identity, so the caller can skip the separate
+/// `contains("\r\n")` pre-scan. Only a `'\r'` immediately before a `'\n'`
+/// changes the split (normalization replaces exactly those pairs), so the
+/// carriage check runs only at newline hits instead of a second SWAR chain
+/// over every word; a lone `'\r'` passes through inside its line, exactly as
+/// `split('\n')` keeps it. Returns `None` when the source holds a `"\r\n"`
+/// pair; the caller then takes the normalization path.
+fn split_lines_carriage_free(source: &str) -> Option<Vec<&str>> {
+    const NEWLINE_WORD: usize = 0x0A0A_0A0A_0A0A_0A0A;
+    const LOW_BIT: usize = 0x0101_0101_0101_0101;
+    const HIGH_BIT: usize = 0x8080_8080_8080_8080;
+
+    let bytes = source.as_bytes();
+    // Capacity hint from the source length: bench corpora average 33-55 bytes
+    // per line, so len/32 lands near the line count without a counting pass.
+    // Under-estimates just resume doubling; over-estimates cost one larger
+    // allocation. Counting passes (runs 8, 9) cost more than they saved; this
+    // hint costs nothing.
+    let mut lines: Vec<&str> = Vec::with_capacity(bytes.len() / 32 + 16);
+    let mut start = 0;
+    let mut i = 0;
+    while i + size_of::<usize>() <= bytes.len() {
+        let word = usize::from_ne_bytes(
+            bytes[i..i + size_of::<usize>()]
+                .try_into()
+                .expect("slice of usize width"),
+        );
+        let zeros = word ^ NEWLINE_WORD;
+        let hits = zeros.wrapping_sub(LOW_BIT) & !zeros & HIGH_BIT;
+        if hits != 0 {
+            let lane = hits.trailing_zeros() as usize / 8;
+            #[cfg(target_endian = "big")]
+            let lane = size_of::<usize>() - 1 - lane;
+            let at = i + lane;
+            if at > 0 && bytes[at - 1] == b'\r' {
+                return None;
+            }
+            lines.push(&source[start..at]);
+            start = at + 1;
+            i = start;
+        } else {
+            i += size_of::<usize>();
+        }
+    }
+    while i < bytes.len() {
+        if bytes[i] == b'\n' {
+            if i > 0 && bytes[i - 1] == b'\r' {
+                return None;
+            }
+            lines.push(&source[start..i]);
+            start = i + 1;
+        }
+        i += 1;
+    }
+    lines.push(&source[start..]);
+    Some(lines)
+}
+
 pub fn parse(source: &str) -> Result<Document, ParseError> {
     match parse_internal(source, &ParseContext { cancellation: None }) {
         Ok(document) => Ok(document),
@@ -817,19 +1095,37 @@ pub fn parse(source: &str) -> Result<Document, ParseError> {
 
 fn parse_internal(source: &str, context: &ParseContext<'_>) -> Result<Document, ParseFailure> {
     context.check()?;
-    let mut normalized = source.replace("\r\n", "\n");
-    if let Some(stripped) = normalized.strip_prefix('\u{FEFF}') {
-        normalized = stripped.to_string();
+    // Fused fast path: the line splitter also watches for '\r'. When the source
+    // has no carriage return at all, CRLF normalization is the identity and the
+    // separate contains("\r\n") pre-scan of the whole input is skipped.
+    if !source.starts_with('\u{FEFF}') {
+        if let Some(lines) = split_lines_carriage_free(source) {
+            return finish_parse(source, lines, context);
+        }
     }
-    let mut lines = Vec::new();
-    for line in normalized.split('\n') {
-        context.check()?;
-        lines.push(line.to_string());
-    }
+    // Only copy when the source actually contains CRLF; otherwise borrow.
+    let normalized: std::borrow::Cow<'_, str> = if source.contains("\r\n") {
+        std::borrow::Cow::Owned(source.replace("\r\n", "\n"))
+    } else {
+        std::borrow::Cow::Borrowed(source)
+    };
+    let normalized = match normalized.strip_prefix('\u{FEFF}') {
+        Some(stripped) => std::borrow::Cow::Owned(stripped.to_string()),
+        None => normalized,
+    };
+    let lines = split_lines(&normalized);
+    finish_parse(&normalized, lines, context)
+}
 
+fn finish_parse(
+    normalized: &str,
+    lines: Vec<&str>,
+    context: &ParseContext<'_>,
+) -> Result<Document, ParseFailure> {
     let frontmatter = extract_frontmatter(&lines, context)?;
-    let interpreted = interpret_frontmatter(&frontmatter.fields, context)?;
+    let interpreted = interpret_frontmatter(frontmatter.fields, context)?;
     let parsed_body = parse_body(
+        normalized,
         &lines[frontmatter.body_start_line - 1..],
         frontmatter.body_start_line,
         context,
