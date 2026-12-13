@@ -7,11 +7,11 @@
   "title": "Add GDScript as a fourth supported ThreeMD language: a Godot 4 addon that parses, serializes, stores, composes and edits 3md documents with the same behavior as Swift, TypeScript and Rust, so games can use the format natively",
   "description": "Add GDScript as a fourth supported ThreeMD language: a Godot 4 addon that parses, serializes, stores, composes and edits 3md documents with the same behavior as Swift, TypeScript and Rust, so games can use the format natively",
   "kind": "feature",
-  "state": "implementing",
+  "state": "verifying",
   "canonical_applied": true,
   "base_commit": "773d927edb1e80d0561c4d8a1d155127c7e4d156",
   "created_at": 1791472582,
-  "updated_at": 1797184539,
+  "updated_at": 1797184559,
   "affected_specs": [
     "ThreeMD"
   ],

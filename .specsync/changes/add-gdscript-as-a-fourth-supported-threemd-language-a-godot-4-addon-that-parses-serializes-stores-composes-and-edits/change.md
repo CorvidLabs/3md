@@ -1,6 +1,6 @@
 ---
 id: add-gdscript-as-a-fourth-supported-threemd-language-a-godot-4-addon-that-parses-serializes-stores-composes-and-edits
-state: implementing
+state: verifying
 type: feature
 base_commit: 773d927edb1e80d0561c4d8a1d155127c7e4d156
 ---
