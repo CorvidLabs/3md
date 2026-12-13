@@ -1,0 +1,375 @@
+{
+  "schema_version": 1,
+  "attempts": [
+    {
+      "timestamp": 1797196299,
+      "commit": "40afa6265b77e36098ff98718d9ac0749b6ad397",
+      "contract_digest": "",
+      "workspace_digest": "",
+      "passed": false,
+      "commands": [],
+      "requirement_ids": [],
+      "refusal": "tasks.md contains incomplete tasks: finish the 5 open tasks in `.specsync/changes/port-the-portable-threemd-throughput-wins-to-swift-and-typescript-and-build-their-perf-harnes/tasks.md` (line 9: \"PT-T2. Profile Swift (sampling); identify port candidates in evidence order.\"; line 10: \"PT-T3. Build the TypeScript harness (scripts/bench/ts) and record its baseline.\"; line 11: \"PT-T4. Port the validated Swift wins; same-window A/B each; full swift test.\"; line 12: \"PT-T5. Port the portable TypeScript wins; same-window A/B each; full js test.\"; line 13: \"PT-T6. Final: all language suites, interchange fixtures, perf numbers recorded i...\") and mark each one `[x]`, then re-run `specsync change check port-the-portable-threemd-throughput-wins-to-swift-and-typescript-and-build-their-perf-harnes --commit`"
+    },
+    {
+      "timestamp": 1797200152,
+      "commit": "d62ea64e233a10d7c51d2a3c5b10ec7193050d0d",
+      "contract_digest": "",
+      "workspace_digest": "",
+      "passed": false,
+      "commands": [],
+      "requirement_ids": [],
+      "refusal": "verification cannot start: no requirement evidence for REQ-ThreeMD-050; add a row for it to the `## Requirement evidence` table in .specsync/changes/port-the-portable-threemd-throughput-wins-to-swift-and-typescript-and-build-their-perf-harnes/testing.md"
+    },
+    {
+      "timestamp": 1797200162,
+      "commit": "d62ea64e233a10d7c51d2a3c5b10ec7193050d0d",
+      "contract_digest": "",
+      "workspace_digest": "",
+      "passed": false,
+      "commands": [],
+      "requirement_ids": [],
+      "refusal": "verification cannot start: no requirement evidence for REQ-ThreeMD-050; add a row for it to the `## Requirement evidence` table in .specsync/changes/port-the-portable-threemd-throughput-wins-to-swift-and-typescript-and-build-their-perf-harnes/testing.md"
+    },
+    {
+      "timestamp": 1797200172,
+      "commit": "d62ea64e233a10d7c51d2a3c5b10ec7193050d0d",
+      "contract_digest": "51b784d72d5a02d6aedd54bf8a6920bbb932b697b5ee58cde2f6cbd8d5b03bcc",
+      "execution_digest": "247b23c5b4f75a86fa99bda46e3f004e4f77df9a1815c75ba90167347c745190",
+      "workspace_digest": "ac9b8d796ef7596f0a0ba253b62fd4eb46d9892dc00538fbd728b9955a31c945",
+      "passed": true,
+      "commands": [
+        {
+          "command": "specsync check --spec ThreeMD",
+          "success": true,
+          "exit_code": 0
+        }
+      ],
+      "requirement_ids": [
+        "REQ-ThreeMD-050"
+      ]
+    },
+    {
+      "timestamp": 1797200176,
+      "commit": "4b73fc972db179809e6c3b9552d7e39fd17c03d9",
+      "contract_digest": "51b784d72d5a02d6aedd54bf8a6920bbb932b697b5ee58cde2f6cbd8d5b03bcc",
+      "execution_digest": "247b23c5b4f75a86fa99bda46e3f004e4f77df9a1815c75ba90167347c745190",
+      "workspace_digest": "472552879f08f8a07b55d7049754063035886534e63936cf8cc2f8f37b3429fc",
+      "passed": true,
+      "commands": [
+        {
+          "command": "specsync check --spec ThreeMD",
+          "success": true,
+          "exit_code": 0
+        }
+      ],
+      "requirement_ids": [
+        "REQ-ThreeMD-050"
+      ]
+    },
+    {
+      "timestamp": 1797200176,
+      "commit": "163af091e4272e0ba7894a632a5a9a3e009a5519",
+      "contract_digest": "51b784d72d5a02d6aedd54bf8a6920bbb932b697b5ee58cde2f6cbd8d5b03bcc",
+      "execution_digest": "247b23c5b4f75a86fa99bda46e3f004e4f77df9a1815c75ba90167347c745190",
+      "workspace_digest": "472552879f08f8a07b55d7049754063035886534e63936cf8cc2f8f37b3429fc",
+      "acceptance_input_digest": "5fe9ba46bd46a68db67a0ac988dfbb7f7a595af7d228a0a81a5cbaa42c74bc48",
+      "acceptance_manifest": {
+        "schema_version": 1,
+        "entries": [
+          {
+            "path": "js/src",
+            "kind": "non_file",
+            "mode": 0,
+            "payload_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "entry_digest": "c158ef2f7837dee2f02e9d5f4fda9e275fa8ccb041d89756ba0fb60bd395b1dd",
+            "owners": [
+              "ThreeMD"
+            ]
+          },
+          {
+            "path": "js/src/checksum.ts",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "268f82855c1146fe4ce4c727d46599e6dc29fc3f47ff8c271934c34ea10e787b",
+            "entry_digest": "6650a4f15cf0bbe52f92531f279107e07763cce3e41768db0ea6ba02679f7dd0",
+            "owners": [
+              "ThreeMD"
+            ]
+          },
+          {
+            "path": "js/src/composition.ts",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "30f463d30216c2a1a9c2bbdc107584021c6a6dab0bc8630bcfd652f61b3771e9",
+            "entry_digest": "ed56baf7e53d56259ec03ac36ed2b03104aba51a2395de2242ec6965a3631e5c",
+            "owners": [
+              "ThreeMD"
+            ]
+          },
+          {
+            "path": "js/src/editing.ts",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "e9a1d59127bbeeec7ff193c87ffbe80133d3786ac4c15b449c4914bbc7ac2a3d",
+            "entry_digest": "71f71c6413585cc555a832b11524c458360dbedacde6438cbf03d6c875c70687",
+            "owners": [
+              "ThreeMD"
+            ]
+          },
+          {
+            "path": "js/src/file-composition.ts",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "3942f5bbf2a7483b338a7871eb8bbe69a9f62f06b5f485b4f3bced07d3b3c454",
+            "entry_digest": "e0ea1afcf1ce35a5ed8484e35d5b292cef8252554a04d03c3d6532f83e3faf9d",
+            "owners": [
+              "ThreeMD"
+            ]
+          },
+          {
+            "path": "js/src/index.ts",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "0fa449b0b81044653e98968a0310541a4f9f14c6b2f2b55a879c3b84a66647e0",
+            "entry_digest": "fe70beef507277221f119f18c3cc58714d61c67b30a29121218f88cc1bdf7059",
+            "owners": [
+              "ThreeMD"
+            ]
+          },
+          {
+            "path": "js/src/number.ts",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "c6d8b6598a44a5814108200a6d826a245ccf4fda88de00a1c9ffaeb64eca6f12",
+            "entry_digest": "3ffccc34273ef37c414d4afdef6930d6aa9ac9d2f962cd72c5a8e3e501d80dc2",
+            "owners": [
+              "ThreeMD"
+            ]
+          },
+          {
+            "path": "js/src/portable.ts",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "d001620a9bdb82703c02b6c916de945af70c16caad521914d38924eaeb095b7a",
+            "entry_digest": "c10cfb9fea5cd401e62d7a67bd31a396587772c038a6b4ed454e7054bf419ce5",
+            "owners": [
+              "ThreeMD"
+            ]
+          },
+          {
+            "path": "js/src/storage.ts",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "7d08dd84f3a6740087596c0504a77a549e4b9ac2ae53588b45a7ce9f4166581d",
+            "entry_digest": "d890d9022bbb2249f08df91087cb9ddc9c9812078c180945026002575d093946",
+            "owners": [
+              "ThreeMD"
+            ]
+          },
+          {
+            "path": "js/src/structured.ts",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "e7da96ba835d9d133a1d52514b8317cfb2892822b1770b9abd2f0c4e6eb6d4c3",
+            "entry_digest": "b514ee0d705cd65f8452a9bf5ba02aa960e78d5b31d851bf363762734e909e2e",
+            "owners": [
+              "ThreeMD"
+            ]
+          },
+          {
+            "path": "scripts/bench/swift",
+            "kind": "non_file",
+            "mode": 0,
+            "payload_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "entry_digest": "ded380bdfc73e142974b9eed53d7fbf23a093ab130a41a348ede936190f3d411",
+            "owners": [
+              "ThreeMD"
+            ]
+          },
+          {
+            "path": "scripts/bench/swift/Package.swift",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "d686a435c1009a100a082d4eaecba2124712578dc4b503c8904fbfc302a4e21b",
+            "entry_digest": "1ff62cb78aec10b68c0078e602fffd56c3d169e6d3c91fce41a89942197fbb1f",
+            "owners": [
+              "ThreeMD"
+            ]
+          },
+          {
+            "path": "scripts/bench/swift/Sources/swift-bench/main.swift",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "9573aa77ac5f84c7ae4e27d9e882d07fcdb5d34cfb77802d191dee27bd8f1103",
+            "entry_digest": "cfca3d3e0454d76bc7daade2fb2bece3fd3eda33b4def5a7ef54e358c4d65a32",
+            "owners": [
+              "ThreeMD"
+            ]
+          },
+          {
+            "path": "scripts/bench/ts",
+            "kind": "non_file",
+            "mode": 0,
+            "payload_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "entry_digest": "eaa79f3a85c890ac0e846d5f7ad1faa13d76783c4162ed196370e4ef78255c73",
+            "owners": [
+              "ThreeMD"
+            ]
+          },
+          {
+            "path": "scripts/bench/ts/bench.ts",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "98ce3d74a99894e6dd4cb3e7589e75767ce26d28cb0cd32af7514abc0caa2769",
+            "entry_digest": "365fc86b544326eadb888b975f5b8332714faf51c7d1c5c3382d84c56b2e7157",
+            "owners": [
+              "ThreeMD"
+            ]
+          },
+          {
+            "path": "specs/ThreeMD/ThreeMD.spec.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "eb8a8969a252d9a0e6f01c9ad9ced97aee379db00023019b3c67baf3fde63595",
+            "entry_digest": "90dcc78653299306f63d5f24fe1cf351b055a7fefc62ce55f8a84d183ba72244",
+            "owners": [
+              "ThreeMD"
+            ]
+          },
+          {
+            "path": "specs/ThreeMD/context.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "89a4cb002c0f601568612ddacb6063565a30e8e1dd988475d046a7898876cd90",
+            "entry_digest": "2fd0439972aab29a4af392dd8f99075edebe56154605318d9c4b21250c7fa1ce",
+            "owners": [
+              "ThreeMD"
+            ]
+          },
+          {
+            "path": "specs/ThreeMD/history/add-a-structured-binary-document-payload-kind-2-to-threemd-2-1-in-swift-typescript-and-rust-with-fast-checksums-cli.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "76eeba46e880b866d3346eebaf8751c887666685863f8784f89e8ab2b89265b7",
+            "entry_digest": "141804b4f4986b37b96406ca6adb507ece40ef6f9d33e185b9bcf464beb80755",
+            "owners": [
+              "ThreeMD"
+            ]
+          },
+          {
+            "path": "specs/ThreeMD/history/add-gdscript-as-a-fourth-supported-threemd-language-a-godot-4-addon-that-parses-serializes-stores-composes-and-edits.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "807f708b1ec1b3c1810626685284b5865b750521cfcb4b7f5a1ad06cc16e0b4d",
+            "entry_digest": "6a5bf9d22619930d8476982c0f34d1050bf8a218b0d6ae753ec16dcb1995b2dd",
+            "owners": [
+              "ThreeMD"
+            ]
+          },
+          {
+            "path": "specs/ThreeMD/history/make-3md-the-agent-ready-superset-of-markdown-with-public-benchmarks-and-a-rendering-safe-guarantee.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "6947dc35e8b8e7c19f8d6a5e0c93ec577ee6e0508858b81c1d9350dcbe784d23",
+            "entry_digest": "f591fd9192c58e4e7c17345c1e4c6d0f38ba6176894a2304d9ab737c3be1bce1",
+            "owners": [
+              "ThreeMD"
+            ]
+          },
+          {
+            "path": "specs/ThreeMD/history/port-the-portable-threemd-throughput-wins-to-swift-and-typescript-and-build-their-perf-harnes.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "10acd1bcf0ed6c8b89ca3b92aca23f0deff23918b0b95facf23eccd4e34c46b9",
+            "entry_digest": "a0af8c27531b7016ada09ed2f55a24c0d71d85b97df6d8655280859a9c1859a6",
+            "owners": [
+              "ThreeMD"
+            ]
+          },
+          {
+            "path": "specs/ThreeMD/history/remove-the-absolute-storage-size-ceilings-so-a-1-gb-5-gb-or-any-document-the-process-can-hold-is-parsed-and-saved-in.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "968268aecca8d55d2cb2809b2c59ef77480396a7df747938292d4eb21b6fc22f",
+            "entry_digest": "352670073979949e75629e61382d7f3cdd1ddd26e49a11bcf79ac39a8e295835",
+            "owners": [
+              "ThreeMD"
+            ]
+          },
+          {
+            "path": "specs/ThreeMD/history/speed-up-rust-threemd-parse-and-serialize-throughput-under-an-autoresearch-benchmark-loop-libraries-9-faster-legacy.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "2f51f1adfcfcd5cd50455870cc4e3724f6fe3ead0cbd74059f03ef7bb1da2c67",
+            "entry_digest": "8c4d9d69df0b97af2c145358022903508c5661ff11d54e0ad3c409b4638b1930",
+            "owners": [
+              "ThreeMD"
+            ]
+          },
+          {
+            "path": "specs/ThreeMD/history/update-the-public-docs-for-the-published-2-2-2-release-and-evolve-req-three-md-044-to-the-shipped-state.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "de1abd034a854b26a39031e408f5a5b882e933cb84ae068b0b1811e5e8d881ea",
+            "entry_digest": "0060da843d67fcbc283a8787b187c6e9edc10c74c3ce6ce9b155006d0d4d0a0a",
+            "owners": [
+              "ThreeMD"
+            ]
+          },
+          {
+            "path": "specs/ThreeMD/requirements.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "734925782b04ae349e795691eeabbba280dfb0b129ed91a8b5b88f2baa686b98",
+            "entry_digest": "826e65ab99ac5d182fbf2d7582bf076b7beb1989abd23db57365072bcc22d4e3",
+            "owners": [
+              "ThreeMD"
+            ]
+          },
+          {
+            "path": "specs/ThreeMD/tasks.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "25527cfc8e6aa4a564ca4181acef649ba2b2de243c75d0c25eee3c6450abcd23",
+            "entry_digest": "cc511b6615d6e97cb3ca70b30f3ddc803bda4a01bba073f4f59c4bc3f9cabfa9",
+            "owners": [
+              "ThreeMD"
+            ]
+          },
+          {
+            "path": "specs/ThreeMD/testing.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "63a3951a304717f46d6b949a18223980dfbb8e78f224712cf92275128f318419",
+            "entry_digest": "7acf3d036f02669b344bd8da900e602514a99e776d82e5228db9557dda2e889a",
+            "owners": [
+              "ThreeMD"
+            ]
+          },
+          {
+            "path": "yes — Sources/ThreeMD",
+            "kind": "missing",
+            "mode": 0,
+            "payload_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "entry_digest": "98f5861ef1b99c3c62a80526629f861861a77c23dbc05d67b201ceaebe270000",
+            "owners": [
+              "@exact:delivery"
+            ]
+          }
+        ]
+      },
+      "passed": true,
+      "commands": [
+        {
+          "command": "specsync check --spec ThreeMD",
+          "success": true,
+          "exit_code": 0
+        }
+      ],
+      "requirement_ids": [
+        "REQ-ThreeMD-050"
+      ]
+    }
+  ]
+}

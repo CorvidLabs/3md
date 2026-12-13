@@ -44,6 +44,13 @@
         "where": "pi chat, 2026-12-13 MST, answering 'Want me to scope it as a LIBRARIES-8 change and start with profiling the Swift parser?'",
         "recorded_by": "Qwen4-35B-A3B-oQ6e-mtp via pi"
       }
+    },
+    {
+      "gate": "finalization",
+      "actor": "specsync:finalization",
+      "timestamp": 1797200212,
+      "digest": "94eaef5e8910f2accb84a1aeeaf974ad98539b5826c8fe4984c71f0757af5eea",
+      "note": "Same-PR finalization closing digest"
     }
   ],
   "reopenings": []
