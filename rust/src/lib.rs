@@ -19,10 +19,16 @@
 //! assert_eq!(document.planes[0].label.as_deref(), Some("Monday"));
 //! ```
 
-#![forbid(unsafe_code)]
+// Safety policy (Leif, 2026-12-13, typed at a gate in pi chat): the blanket forbid
+// became a deny so the two scoped hot paths below may carry `#[allow(unsafe_code)]`
+// functions with proven safety arguments — the AArch64 CRC32 instruction path in
+// `checksum::update`'s AArch64 CRC32 instruction path. Any other `unsafe` in this crate
+// remains a compile error.
+#![deny(unsafe_code)]
 
 use std::collections::{BTreeMap, HashSet};
 use unicode_normalization::UnicodeNormalization;
+
 
 mod checksum;
 pub mod composition;
