@@ -1,6 +1,6 @@
 ---
 id: update-the-public-docs-for-the-published-2-2-2-release-and-evolve-req-three-md-044-to-the-shipped-state
-state: verifying
+state: archived
 type: feature
 base_commit: 33f04d007e3f6fd39beb48f0917913ba2b1f9a23
 ---

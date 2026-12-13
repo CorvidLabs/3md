@@ -1,0 +1,12 @@
+{
+  "schema_version": 2,
+  "change_id": "update-the-public-docs-for-the-published-2-2-2-release-and-evolve-req-three-md-044-to-the-shipped-state",
+  "implementation_commit": "70b85f5ceabe3f1c32024de3d8ca5fda8d889799",
+  "implementation_tree": "0f8f63ae57fce0062e080d4afc30c270d0380ed0",
+  "contract_digest": "66acf3857db48698bc4fe61df562ab88fe4688e4af9dc99c80e6017288b943c1",
+  "workspace_digest": "bb96df157c438e32591bedccd1bef71b7967bce0622226544147c2f8b2f8de50",
+  "closing_digest": "2f35ad54db258aa189e069b63281782d02936663ffa34f00bd81a43cb955f53b",
+  "review_digest": "d8e9908c07ee570bb7f1e41cad81e181ac6f8bf9543eb4be7ed170c07a5497c7",
+  "finalization_digest": "5ebc93a62bfc07440411c09df17b62847176c16c1ef1ae0b03aa40b0f45ecc35",
+  "timestamp": 1797192728
+}
