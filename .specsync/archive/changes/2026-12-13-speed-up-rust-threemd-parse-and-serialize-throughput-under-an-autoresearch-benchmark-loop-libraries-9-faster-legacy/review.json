@@ -1,0 +1,16 @@
+{
+  "schema_version": 2,
+  "change_id": "speed-up-rust-threemd-parse-and-serialize-throughput-under-an-autoresearch-benchmark-loop-libraries-9-faster-legacy",
+  "reviewer": "0xLeif",
+  "provenance": {
+    "schema_version": 1,
+    "provider": "github_actions_check",
+    "required_check": "SpecSync scoped review"
+  },
+  "verdict": "pass",
+  "implementation_commit": "c2a5120a86339e4a2e5469df276be563c7703e24",
+  "contract_digest": "bcec3ef35c696821fae4d3e9dcb43892545397eaaf152305498eb4903db6468f",
+  "execution_digest": "5acaa6b77423b3b70b4b5700a7e248f795d9e7d560d6a8a9f1fec0397eac9804",
+  "workspace_digest": "d601912e6258fdfe6c3642391d22c9f249a126917902345153626e918dcf5bbd",
+  "timestamp": 1797184919
+}

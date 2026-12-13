@@ -1,0 +1,274 @@
+{
+  "timestamp": 1797184910,
+  "commit": "c2a5120a86339e4a2e5469df276be563c7703e24",
+  "contract_digest": "bcec3ef35c696821fae4d3e9dcb43892545397eaaf152305498eb4903db6468f",
+  "execution_digest": "5acaa6b77423b3b70b4b5700a7e248f795d9e7d560d6a8a9f1fec0397eac9804",
+  "workspace_digest": "d601912e6258fdfe6c3642391d22c9f249a126917902345153626e918dcf5bbd",
+  "acceptance_input_digest": "1a3b882dd02e79bb41118bd2fd6a462f7e8d30cd00f76e6e4e400194bcf9d792",
+  "acceptance_manifest": {
+    "schema_version": 1,
+    "entries": [
+      {
+        "path": "scripts/bench/generate-agent-corpus.mjs",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "63b98db7b42084cec4d3a1d4a172ebdcf042a080daad0da1ecd4e747d26e6405",
+        "entry_digest": "cb50cae05f28b74c4ce5b70b8de0fb8645e5a433534fd9f2d61ceca81d34bd63",
+        "owners": [
+          "ThreeMD"
+        ]
+      },
+      {
+        "path": "scripts/bench/generate-sculpt.mjs",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "269c7d3ab11281044008decd716d49fbc395a5fe75286190657cc7c8c69e970a",
+        "entry_digest": "77217f21aedaa30d1c6e860e268af351381053bd1e80010ab7f69c791a8673c5",
+        "owners": [
+          "ThreeMD"
+        ]
+      },
+      {
+        "path": "scripts/bench/generate-synthetic.mjs",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "215bda5551cc90efc086a965cd1b47d294e19924d7a81a3fa0ca2eb46747f508",
+        "entry_digest": "af597a63d7af36cc032d96d84905f80d06601f2f8558c569ad8bd47619b75ee0",
+        "owners": [
+          "ThreeMD"
+        ]
+      },
+      {
+        "path": "scripts/bench/public/README.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "0ecf01befe0e0d1121e6d2047b53297bb47a3a95dc2b61b1d63af96f68dd0770",
+        "entry_digest": "a324e4d9650d8a96d992b956d6ea2246fb0479433a860c95da0792b6c7a694d0",
+        "owners": [
+          "ThreeMD"
+        ]
+      },
+      {
+        "path": "scripts/bench/public/agent-bench-rust/Cargo.lock",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "9f9969d0dbacea970cea76a23b8b9d35244aa835448e6ec92b778555a37c857f",
+        "entry_digest": "ae4cb2349cbed33664f2a50c76b721387dd9e5c1811fb79d55607f8206cadab5",
+        "owners": [
+          "ThreeMD"
+        ]
+      },
+      {
+        "path": "scripts/bench/public/agent-bench-rust/Cargo.toml",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "c58a3548913cd4c0f1e91569b9fbb75419702765dbe70da6ed47fc34911069b6",
+        "entry_digest": "c7d0221cd62dade66187fbbc1afc132850919ff229fa5f24763f58c379084e5b",
+        "owners": [
+          "ThreeMD"
+        ]
+      },
+      {
+        "path": "scripts/bench/public/agent-bench-rust/src/main.rs",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "00531a223151d6e87ed67b2d7878134292f2fe6afb6985accb4b3ad433fbad1a",
+        "entry_digest": "07a95cc01c123ee5c7d58355897c4f953fd969cf26992bab383e3a886eb57090",
+        "owners": [
+          "ThreeMD"
+        ]
+      },
+      {
+        "path": "scripts/bench/public/agent-bench-swift/Package.swift",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "bf4c17169426f50ae6480501feb3fa56a7e2162dd961c666df397f252507e209",
+        "entry_digest": "3d5e11f79d9f6acc56052121fdb1c5d5e895b2a5b58cc4a45244c17d6665c97f",
+        "owners": [
+          "ThreeMD"
+        ]
+      },
+      {
+        "path": "scripts/bench/public/agent-bench-swift/Sources/agent-bench-swift/main.swift",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "0ed7f8aefe632c1f9c487d6d7feeb46d2cf74de6311cdb6c8f1955968c6737ed",
+        "entry_digest": "4f7fd577cd2c9c5729838180058014eef1becfba79ba32f05ed441cbb00f15a7",
+        "owners": [
+          "ThreeMD"
+        ]
+      },
+      {
+        "path": "scripts/bench/public/agent-bench-ts.mjs",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "c02e1625abec8b9e173b9c4d1fc74340fcad9743cef0a6745541f156be4869c0",
+        "entry_digest": "54a6419d2843f3e4ddf75a88f793d95afbb8b26d6da43851ff07f5d3c5cbd553",
+        "owners": [
+          "ThreeMD"
+        ]
+      },
+      {
+        "path": "scripts/bench/public/render_safety.py",
+        "kind": "file",
+        "mode": 33261,
+        "payload_digest": "79a0de1bce11ea57a388f362f15a6dae42ebe89ccbf10b5eb9a7edc996aff31b",
+        "entry_digest": "49354b3c2b6cc90c7755edb66c4726f6244b821b17d2fe90638c256368d6faa3",
+        "owners": [
+          "ThreeMD"
+        ]
+      },
+      {
+        "path": "scripts/bench/public/run-all.sh",
+        "kind": "file",
+        "mode": 33261,
+        "payload_digest": "abd59d35d2703ff774679fa4f641c6372e3fc4ec28ec0ce1884146fef085ac74",
+        "entry_digest": "e09af5d294d95db8d9848faff3f239bf06dc55201bb9c11f8d27bcf43ec57b6f",
+        "owners": [
+          "ThreeMD"
+        ]
+      },
+      {
+        "path": "scripts/bench/rust-bench/Cargo.lock",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "1b2a3ea478ee832f9f35ed9c62a39408d25dc27645d3e6fe84fdd98185984b5a",
+        "entry_digest": "f0f93f2c2bf87828c8903231e3bcff65b16225a03ca317ef83775a19fbe48259",
+        "owners": [
+          "ThreeMD"
+        ]
+      },
+      {
+        "path": "scripts/bench/rust-bench/Cargo.toml",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "14f1f0075d89a652445e401f3e0841dcc207ffdcb81d12491031ddf9016a4401",
+        "entry_digest": "46327636c89b65fdc12d6f914c840f76eaa6a14a43c8887f7380347196bce62c",
+        "owners": [
+          "ThreeMD"
+        ]
+      },
+      {
+        "path": "scripts/bench/rust-bench/src/main.rs",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "80fd4eefc9d801767372b9edd8310c4b12e7b7f14cc567c83808ef4a639605b7",
+        "entry_digest": "4b28ce4f4c347cfb2992992aca40df23aa03a8d9181136a7435c33fed573bb9b",
+        "owners": [
+          "ThreeMD"
+        ]
+      },
+      {
+        "path": "specs/ThreeMD/ThreeMD.spec.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "25c38c32074cb4617a7a085bfcb2df14cbff6d25c399e131a13438abc424e980",
+        "entry_digest": "1d6d2c6036a316537b17269dd395365280bd5f67cc42f43110079c059f45cebd",
+        "owners": [
+          "ThreeMD"
+        ]
+      },
+      {
+        "path": "specs/ThreeMD/context.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "89a4cb002c0f601568612ddacb6063565a30e8e1dd988475d046a7898876cd90",
+        "entry_digest": "2fd0439972aab29a4af392dd8f99075edebe56154605318d9c4b21250c7fa1ce",
+        "owners": [
+          "ThreeMD"
+        ]
+      },
+      {
+        "path": "specs/ThreeMD/history/add-a-structured-binary-document-payload-kind-2-to-threemd-2-1-in-swift-typescript-and-rust-with-fast-checksums-cli.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "76eeba46e880b866d3346eebaf8751c887666685863f8784f89e8ab2b89265b7",
+        "entry_digest": "141804b4f4986b37b96406ca6adb507ece40ef6f9d33e185b9bcf464beb80755",
+        "owners": [
+          "ThreeMD"
+        ]
+      },
+      {
+        "path": "specs/ThreeMD/history/add-gdscript-as-a-fourth-supported-threemd-language-a-godot-4-addon-that-parses-serializes-stores-composes-and-edits.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "807f708b1ec1b3c1810626685284b5865b750521cfcb4b7f5a1ad06cc16e0b4d",
+        "entry_digest": "6a5bf9d22619930d8476982c0f34d1050bf8a218b0d6ae753ec16dcb1995b2dd",
+        "owners": [
+          "ThreeMD"
+        ]
+      },
+      {
+        "path": "specs/ThreeMD/history/make-3md-the-agent-ready-superset-of-markdown-with-public-benchmarks-and-a-rendering-safe-guarantee.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "6947dc35e8b8e7c19f8d6a5e0c93ec577ee6e0508858b81c1d9350dcbe784d23",
+        "entry_digest": "f591fd9192c58e4e7c17345c1e4c6d0f38ba6176894a2304d9ab737c3be1bce1",
+        "owners": [
+          "ThreeMD"
+        ]
+      },
+      {
+        "path": "specs/ThreeMD/history/remove-the-absolute-storage-size-ceilings-so-a-1-gb-5-gb-or-any-document-the-process-can-hold-is-parsed-and-saved-in.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "968268aecca8d55d2cb2809b2c59ef77480396a7df747938292d4eb21b6fc22f",
+        "entry_digest": "352670073979949e75629e61382d7f3cdd1ddd26e49a11bcf79ac39a8e295835",
+        "owners": [
+          "ThreeMD"
+        ]
+      },
+      {
+        "path": "specs/ThreeMD/history/speed-up-rust-threemd-parse-and-serialize-throughput-under-an-autoresearch-benchmark-loop-libraries-9-faster-legacy.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "2f51f1adfcfcd5cd50455870cc4e3724f6fe3ead0cbd74059f03ef7bb1da2c67",
+        "entry_digest": "8c4d9d69df0b97af2c145358022903508c5661ff11d54e0ad3c409b4638b1930",
+        "owners": [
+          "ThreeMD"
+        ]
+      },
+      {
+        "path": "specs/ThreeMD/requirements.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "0fb93bc5ba23ceac033b0b3ec623e13b37bd071f6a14094cdb1c45f7f434ee9a",
+        "entry_digest": "e0e3a47e40058388d712d299effd9ddb739595d2c415298484475b9ffdce8bf4",
+        "owners": [
+          "ThreeMD"
+        ]
+      },
+      {
+        "path": "specs/ThreeMD/tasks.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "25527cfc8e6aa4a564ca4181acef649ba2b2de243c75d0c25eee3c6450abcd23",
+        "entry_digest": "cc511b6615d6e97cb3ca70b30f3ddc803bda4a01bba073f4f59c4bc3f9cabfa9",
+        "owners": [
+          "ThreeMD"
+        ]
+      },
+      {
+        "path": "specs/ThreeMD/testing.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "63a3951a304717f46d6b949a18223980dfbb8e78f224712cf92275128f318419",
+        "entry_digest": "7acf3d036f02669b344bd8da900e602514a99e776d82e5228db9557dda2e889a",
+        "owners": [
+          "ThreeMD"
+        ]
+      }
+    ]
+  },
+  "passed": true,
+  "commands": [
+    {
+      "command": "specsync check --spec ThreeMD",
+      "success": true,
+      "exit_code": 0
+    }
+  ],
+  "requirement_ids": [
+    "REQ-ThreeMD-046"
+  ]
+}

@@ -43,6 +43,13 @@
         "where": "pi chat 01a26b65-77ba-7294-bee8-bbb1fe537106, 2026-12-13T17:42 MST",
         "recorded_by": "Qwen4-35B-A3B-oQ6e-mtp via pi"
       }
+    },
+    {
+      "gate": "finalization",
+      "actor": "specsync:finalization",
+      "timestamp": 1797184940,
+      "digest": "b83ff416e9f54ee712424044b283d3568a93a64e8419c5ede686231bb0e1af50",
+      "note": "Same-PR finalization closing digest"
     }
   ],
   "reopenings": []

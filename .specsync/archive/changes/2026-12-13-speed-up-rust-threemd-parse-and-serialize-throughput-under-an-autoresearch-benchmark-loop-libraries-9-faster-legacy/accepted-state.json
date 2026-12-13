@@ -7,11 +7,11 @@
   "title": "Speed up Rust threemd parse and serialize throughput under an autoresearch benchmark loop (LIBRARIES-9): faster legacy parse, kind-2 decode, text and kind-2 encode with byte-identical conformance",
   "description": "Speed up Rust threemd parse and serialize throughput under an autoresearch benchmark loop (LIBRARIES-9): faster legacy parse, kind-2 decode, text and kind-2 encode with byte-identical conformance",
   "kind": "feature",
-  "state": "verifying",
+  "state": "accepted",
   "canonical_applied": true,
   "base_commit": "77e70957474d38803cee688a7031e3515e4a44de",
   "created_at": 1797101809,
-  "updated_at": 1797184915,
+  "updated_at": 1797184940,
   "affected_specs": [
     "ThreeMD"
   ],
