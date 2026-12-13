@@ -11,15 +11,17 @@ one free axis: stack your content into **planes** and tell the reader what the
 depth means. Time for a daily planner. Frames for an animation. Layers for
 annotations. Space for a scene.
 
-ThreeMD 2.2.1 is the current library. Tag `v2.2.1` is `5411a9a`, and the
-GitHub release was published on 2026-10-08. The text file is the `.3md` you
+ThreeMD 2.2.2 is the current library. Tag `v2.2.2` is `33f04d0`, and the
+GitHub release was published on 2026-12-13. The text file is the `.3md` you
 edit. Binary stores those same frames as fields (`.binary`, payload kind 2).
 Kind 1 is deprecated. A file is parsed and saved at whatever size the process
-can hold. Linked file composition from 2.0.0 remains. npm serves 2.2.1.
-crates.io still serves `threemd` 2.1.0. The Homebrew formula `threemd` is
-2.2.1. See
+can hold. Linked file composition from 2.0.0 remains. The 2.2.2 release speeds
+up the Rust library about threefold (116.5 MiB/s parse, 104.8 MiB/s encode on
+the committed performance-gate workloads) with no format, API, or behavior
+change. npm and crates.io serve 2.2.2; the Homebrew formula update awaits its
+tap secret. See
 [Text file and binary](#text-file-and-binary), the
-[2.2.1 release notes](docs/RELEASE-2.2.1.md), and
+[2.2.2 release notes](docs/RELEASE-2.2.2.md), and
 [linked file composition](docs/FILE-COMPOSITION.md).
 
 ## Browser viewer
@@ -352,7 +354,7 @@ A one-plane body of 64 letters `a` is the tiny file that grows: text 106 bytes, 
 Add the package to your `Package.swift`:
 
 ```swift
-.package(url: "https://github.com/CorvidLabs/3md", from: "2.2.1")
+.package(url: "https://github.com/CorvidLabs/3md", from: "2.2.2")
 ```
 
 Then depend on the `ThreeMD` library product:
@@ -361,14 +363,15 @@ Then depend on the `ThreeMD` library product:
 .product(name: "ThreeMD", package: "3md")
 ```
 
-`from: "2.2.1"` resolves from tag `v2.2.1`. npm serves 2.2.1. crates.io still
-serves `threemd` 2.1.0. The Homebrew formula `threemd` is 2.2.1. Read the
+`from: "2.2.2"` resolves from tag `v2.2.2`. npm and crates.io serve 2.2.2.
+The Homebrew formula update awaits its tap secret. Read the
 [2.1 migration notes](docs/MIGRATION-2.1.md) before upgrading: a 2.0 reader
 rejects kind 2, and Rust's canonical number spelling changes for 92 powers of
 two. The [2.0 migration guide](docs/RELEASE-2.0.0.md#migrating-an-existing-host)
 still covers the earlier lossy-serialization change. The
-[2.2.1 release notes](docs/RELEASE-2.2.1.md) cover the Godot load fix. The
-[2.2.0 release notes](docs/RELEASE-2.2.0.md) cover the Godot addon.
+[2.2.2 release notes](docs/RELEASE-2.2.2.md) cover the Rust throughput
+release. The [2.2.1 release notes](docs/RELEASE-2.2.1.md) cover the Godot load
+fix. The [2.2.0 release notes](docs/RELEASE-2.2.0.md) cover the Godot addon.
 
 ### JavaScript / TypeScript
 
@@ -384,8 +387,8 @@ public npm registry. Install with:
 bun add @corvidlabs/threemd
 ```
 
-npm serves `@corvidlabs/threemd` 2.2.1 and `@corvidlabs/three-md-element`
-2.2.1. If an older installation maps
+npm serves `@corvidlabs/threemd` 2.2.2 and `@corvidlabs/three-md-element`
+2.2.2. If an older installation maps
 `@corvidlabs` to GitHub Packages, point that scope at the public npm registry.
 The web component keeps text rendering; the library exports the storage,
 composition, linked-file and editing APIs.
@@ -415,9 +418,10 @@ targets crates.io. Install an available published version with:
 cargo add threemd
 ```
 
-crates.io serves `threemd` 2.1.0. The 2.2.1 crate publish failed because
-`CRATES_IO_TOKEN` is not configured. The crate manifest in this repository
-reads 2.2.1. The crate still pins
+crates.io serves `threemd` 2.2.2, published from the maintainer's machine
+because the `CRATES_IO_TOKEN` repository secret is not configured; the
+cargo-publish workflow takes over once the secret exists. The crate manifest in
+this repository reads 2.2.2. The crate still pins
 `unicode-normalization =0.1.25`. Its serde/serde_json dependencies are
 development-only.
 
@@ -691,8 +695,9 @@ storage has no fixed size stop. ThreeMD 2.1.0 is tag `v2.1.0`, published on
 2026-10-08. Sculpt.3md was nested on main after that tag. ThreeMD 2.2.0 is tag
 `v2.2.0` at `54a6f30` and adds the Godot 4.7 addon. ThreeMD 2.2.1 is tag
 `v2.2.1` at `5411a9a`. A Godot 4.7 game can `load()` an imported `.3md` or
-`.3mdb`. npm serves 2.2.1. crates.io still serves `threemd` 2.1.0. The
-Homebrew formula `threemd` is 2.2.1. Older `3md: 0.1` documents remain valid:
+.3mdb. ThreeMD 2.2.2 is tag `v2.2.2` at `33f04d0` and speeds up the Rust
+library about threefold with no format, API, or behavior change. npm and
+crates.io serve 2.2.2. The Homebrew formula update awaits its tap secret. Older `3md: 0.1` documents remain valid:
 the parser is version-lenient
 and never rejects a document by its version string. See the
 [2.2.1 release notes](docs/RELEASE-2.2.1.md).

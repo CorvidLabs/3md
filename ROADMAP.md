@@ -3,11 +3,10 @@
 Where the format and its tooling are headed. Confidence is a rough 0 to 100 read
 on how sure we are a step is the right next move and will land cleanly.
 
-## Next (after the 2.2.1 release)
+## Next (after the 2.2.2 release)
 
-ThreeMD 2.2.1 is published. Tag `v2.2.1` is `5411a9a`. npm serves 2.2.1.
-crates.io still serves `threemd` 2.1.0. The Homebrew formula `threemd` is
-2.2.1.
+ThreeMD 2.2.2 is published. Tag `v2.2.2` is `33f04d0`. npm and crates.io
+serve 2.2.2. The Homebrew formula update awaits its tap secret.
 Kind 1 stays readable. Follow-ups: CLI binary commands, interchange protocol 2,
 the 2.0 reader compatibility job, the CI performance gate, and hosted Godot CI.
 Sculpt.3md is nested at `apps/sculpt` and is not one of those format follow-ups.
@@ -88,10 +87,10 @@ Two independent numbers, kept distinct on purpose:
   The grammar proposals in [docs/PROPOSALS.md](docs/PROPOSALS.md) (per-plane
   timing hints, `@asset`, `@include`) remain unimplemented, so the format is 1.0.
 - Each implementation is its own package with its own semver. The published
-  Swift tag is `v2.2.1`. npm serves `@corvidlabs/threemd` and
-  `@corvidlabs/three-md-element` at **2.2.1**. crates.io still serves
-  `threemd` at **2.1.0**. Manifests in this repository read **2.2.1**. The
-  Homebrew formula `threemd` is **2.2.1**.
+  Swift tag is `v2.2.2`. npm serves `@corvidlabs/threemd` and
+  `@corvidlabs/three-md-element` at **2.2.2**. crates.io serves `threemd` at
+  **2.2.2**. Manifests in this repository read **2.2.2**. The Homebrew formula
+  update awaits its tap secret.
   The VS Code extension is a
   local VSIX and is not in a marketplace. The Godot addon is copied from
   `gdscript/addons/threemd`. Sculpt.3md is an app in this repository, not a
