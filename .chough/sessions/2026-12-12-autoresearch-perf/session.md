@@ -5,7 +5,7 @@ aliases: [autoresearch-perf]
 objective: "Autoresearch: optimize parse/serialize throughput of the Rust threemd library, measured by a local benchmark harness against the perf-gate inputs (synthetic-2000, sculpt-4096, Examples corpus). Criteria: faster kind2/legacy parse and text/kind2 encode without changing format behavior."
 intent_scope: ""
 modules: []
-stage: accept
+stage: done
 stage_status: active
 iteration: 1
 callers: []
@@ -21,7 +21,7 @@ bugs: []
 blockers: []
 waiting_on_human: []
 run_consents: []
-next: Continue accept
+next: Continue done
 ---
 # Autoresearch: optimize parse/serialize throughput of the Rust threemd library, measured by a local benchmark harness against the perf-gate inputs (synthetic-2000, sculpt-4096, Examples corpus). Criteria: faster kind2/legacy parse and text/kind2 encode without changing format behavior.
 
@@ -105,4 +105,23 @@ Autoresearch: optimize parse/serialize throughput of the Rust threemd library, m
   - native_change: remove-the-absolute-storage-size-ceilings-so-a-1-gb-5-gb-or-any-document-the-process-can-hold-is-parsed-and-saved-in
   - gate: native:approved
   - revision: cf57b580199dbe9dbb0ec61813f5874c200a8b89
+  - by: unknown agent (hc t1vm)
+- 2026-12-13T17:59:56Z · direct-native-write · accept → accept · remove-the-absolute-storage-size-ceilings-so-a-1-gb-5-gb-or-any-document-the-process-can-hold-is-parsed-and-saved-in's lifecycle records changed outside Chough: state.json changed, review.json added, review-attempts.json added, verification.json added, verification-attempts.json added; state approved → verifying ^t-51c481
+  - native_change: remove-the-absolute-storage-size-ceilings-so-a-1-gb-5-gb-or-any-document-the-process-can-hold-is-parsed-and-saved-in
+  - revision: e6407bd8ea9c6aeb81dd21ff15e017705d9cde4a
+  - direct_write:
+    - change: remove-the-absolute-storage-size-ceilings-so-a-1-gb-5-gb-or-any-document-the-process-can-hold-is-parsed-and-saved-in
+    - files:
+      - state.json: changed
+      - review.json: added
+      - review-attempts.json: added
+      - verification.json: added
+      - verification-attempts.json: added
+    - before_state: approved
+    - after_state: verifying
+  - by: unknown agent (hc t1vm)
+- 2026-12-13T17:59:56Z · advance · accept → done · native:archived ^t-8ba922
+  - native_change: remove-the-absolute-storage-size-ceilings-so-a-1-gb-5-gb-or-any-document-the-process-can-hold-is-parsed-and-saved-in
+  - gate: native:archived
+  - revision: e6407bd8ea9c6aeb81dd21ff15e017705d9cde4a
   - by: unknown agent (hc t1vm)
