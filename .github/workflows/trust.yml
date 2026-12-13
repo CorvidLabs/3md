@@ -30,10 +30,13 @@ jobs:
       - name: Install swift-format
         run: brew install swift-format
 
-      # The verify lane also runs the TypeScript suite via bun.
+      # The verify lane also runs the TypeScript suite via bun. Pinned, not
+      # floating: the element-bundle step compares web/assets/three-md.js
+      # byte-for-byte against a fresh `bun build --minify`, so the runner's Bun
+      # must be the version that built the committed asset (1.3.14).
       - uses: oven-sh/setup-bun@v2
         with:
-          bun-version: latest
+          bun-version: 1.3.14
 
       # Strict SpecSync contract uses the same 6.0.0 binary Trust 1.2.2
       # defaults to. 6.x check is spec validation plus coverage only;

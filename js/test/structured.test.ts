@@ -687,16 +687,21 @@ describe("structured unit checklist (test-plan section 3)", () => {
     expect(sameDocument(decoded, text)).toBe(true);
   });
 
-  test("Unicode skew vectors outside Unicode 13.0 (recorded for the runtime's Unicode data)", () => {
-    const major = Number((process.versions.unicode ?? "0").split(".")[0]);
+  test("Unicode skew vectors assert the pinned normalization data, not the runtime version", () => {
+    // The NFC behavior here comes from the pinned unicode-normalization dependency
+    // (Unicode 16 data), which is identical on every machine; the runtime's own
+    // Unicode version (process.versions.unicode) does not govern it. An earlier
+    // revision branched on that runtime version and failed deterministically on
+    // runtimes whose reported version disagrees with the dependency's data (for
+    // example Bun 1.3.14, which reports 15.1).
     // U+0897 (ccc 230 since Unicode 16) after U+0316 (ccc 220) is canonically equivalent to its reordered form.
     const low = "a\u0316\u0897";
     const high = "a\u0897\u0316";
     const keys = seal([0x00, ...str("1"), 0x00, 0x02, ...str(low), ...str("1"), ...str(high), ...str("2"), 0x00]);
-    expect(codeOf(() => decode(keys))).toBe(major >= 16 ? "invalidDocument" : "ok");
+    expect(codeOf(() => decode(keys))).toBe("invalidDocument");
     // The Garay case pair (Unicode 16): an uppercase attribute key fails R9.
     const garay = (key: string): Uint8Array => seal([0x00, ...str("1"), 0x00, 0x00, 0x01, 0x01, 0x00, 0x01, ...str(key), ...str("v"), 0x00]);
-    expect(codeOf(() => decode(garay("\u{10d50}")))).toBe(major >= 16 ? "invalidDocument" : "ok");
+    expect(codeOf(() => decode(garay("\u{10d50}")))).toBe("invalidDocument");
     expect(codeOf(() => decode(garay("\u{10d70}")))).toBe("ok");
   });
 
