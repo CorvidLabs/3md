@@ -408,11 +408,20 @@ fn unquote(value: &str) -> String {
 
 /// Reverses the serializer's backslash escaping, so `\\` becomes `\` and `\"`
 /// becomes `"`. Any other escaped character yields the character itself.
+/// True when `value` contains a backslash. Directive values are short (labels
+/// and attributes), where `str::contains` pays a `memchr_aligned` call whose
+/// dispatch costs more than the scan; an inlined byte loop vectorizes instead.
+fn contains_backslash(value: &str) -> bool {
+    value.as_bytes().iter().any(|&byte| byte == b'\\')
+}
+
 fn unescape(value: &str) -> String {
-    if !value.contains('\\') {
+    if !contains_backslash(value) {
         return value.to_string();
     }
-    let mut result = String::new();
+    // Unescaping never grows a value, so the input length is an exact upper
+    // bound: one allocation instead of a doubling chain per escaped label.
+    let mut result = String::with_capacity(value.len());
     let mut escaping = false;
     for character in value.chars() {
         if escaping {
@@ -693,7 +702,7 @@ struct ReservedAttrs<'a> {
 /// [`unquote`] without allocating when the value is provably unchanged: no
 /// surrounding quote pair and no backslash to reverse.
 fn unquote_borrowed(value: &str) -> std::borrow::Cow<'_, str> {
-    if value.starts_with('"') || value.starts_with('\'') || value.contains('\\') {
+    if value.starts_with('"') || value.starts_with('\'') || contains_backslash(value) {
         std::borrow::Cow::Owned(unquote(value))
     } else {
         std::borrow::Cow::Borrowed(value)
