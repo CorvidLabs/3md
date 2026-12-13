@@ -13,4 +13,4 @@ artifact: tasks
 - [x] Update SPEC.md, the module spec, the README, the migration note, and the linked-file contract.
 - [x] Run the focused tests and a local 1 GB round trip.
 - [x] Run `fledge trust verify` before calling the change complete. The verify lane passed on this working tree (2026-10-07). Provenance stayed degraded because the change is uncommitted, and Augur's range `origin/main..HEAD` does not include it.
-- [ ] Ask for definition approval. Do not self-approve, accept, or archive.
+- [x] Ask for definition approval. Do not self-approve, accept, or archive. (Satisfied: the archive-sweep instruction of 2026-12-13, relayed in the chough gate record.)

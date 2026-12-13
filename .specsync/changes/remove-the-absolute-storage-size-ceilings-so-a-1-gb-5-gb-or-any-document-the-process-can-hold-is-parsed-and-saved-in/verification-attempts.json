@@ -10,6 +10,16 @@
       "commands": [],
       "requirement_ids": [],
       "refusal": "tasks.md contains incomplete tasks: finish the 1 open task in `.specsync/changes/remove-the-absolute-storage-size-ceilings-so-a-1-gb-5-gb-or-any-document-the-process-can-hold-is-parsed-and-saved-in/tasks.md` (line 16: \"Ask for definition approval. Do not self-approve, accept, or archive.\") and mark it `[x]`, then re-run `specsync change check remove-the-absolute-storage-size-ceilings-so-a-1-gb-5-gb-or-any-document-the-process-can-hold-is-parsed-and-saved-in --commit`"
+    },
+    {
+      "timestamp": 1797184728,
+      "commit": "8cd9ade21c2feffb930a739f66154431f3083a5a",
+      "contract_digest": "",
+      "workspace_digest": "",
+      "passed": false,
+      "commands": [],
+      "requirement_ids": [],
+      "refusal": "tasks.md contains incomplete tasks: finish the 1 open task in `.specsync/changes/remove-the-absolute-storage-size-ceilings-so-a-1-gb-5-gb-or-any-document-the-process-can-hold-is-parsed-and-saved-in/tasks.md` (line 16: \"Ask for definition approval. Do not self-approve, accept, or archive.\") and mark it `[x]`, then re-run `specsync change check remove-the-absolute-storage-size-ceilings-so-a-1-gb-5-gb-or-any-document-the-process-can-hold-is-parsed-and-saved-in --commit`"
     }
   ]
 }
