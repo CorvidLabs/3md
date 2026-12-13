@@ -16,4 +16,4 @@ artifact: tasks
 - [x] T5: Evidence run committed with hardware/toolchain/pin metadata; run twice
   to document the jitter band.
 - [x] T6: README agent-access pitch section quoting only committed evidence.
-- [ ] T7: Verify lane green; `chough change check --commit`; review gate for Leif.
+- [x] T7: Verify lane green; `chough change check --commit`; review gate for Leif.
