@@ -1,16 +1,17 @@
 {
   "schema_version": 1,
-  "workflow_version": 2,
+  "workflow_version": 3,
   "workflow_origin_version": 2,
   "id": "speed-up-rust-threemd-parse-and-serialize-throughput-under-an-autoresearch-benchmark-loop-libraries-9-faster-legacy",
   "slug": "speed-up-rust-threemd-parse-and-serialize-throughput-under-an-autoresearch-benchmark-loop-libraries-9-faster-legacy",
   "title": "Speed up Rust threemd parse and serialize throughput under an autoresearch benchmark loop (LIBRARIES-9): faster legacy parse, kind-2 decode, text and kind-2 encode with byte-identical conformance",
   "description": "Speed up Rust threemd parse and serialize throughput under an autoresearch benchmark loop (LIBRARIES-9): faster legacy parse, kind-2 decode, text and kind-2 encode with byte-identical conformance",
   "kind": "feature",
-  "state": "draft",
+  "state": "implementing",
+  "canonical_applied": true,
   "base_commit": "77e70957474d38803cee688a7031e3515e4a44de",
   "created_at": 1797101809,
-  "updated_at": 1797101837,
+  "updated_at": 1797184883,
   "affected_specs": [
     "ThreeMD"
   ],

@@ -15,3 +15,9 @@ artifact: testing
   `Examples/*.3md` file before and after and comparing the serialized
   canonical text byte-for-byte (covered by the existing suite, restated here
   as the acceptance shape for R3).
+
+## Requirement evidence
+
+| Requirement | Canonical requirement | Planned tests | Evidence |
+|---|---|---|---|
+| Rust parse/serialize throughput | REQ-ThreeMD-046 | The committed harness (scripts/bench/rust-bench) over pinned SHA-256 inputs; the full Rust suite (conformance, interchange, structured, editing, extensions, file-composition) on every kept optimization | Done — merged as PR #102: 37 experiment runs (17 kept), parse 37.1 -> 101.0 MiB/s (~2.5x), encode 22.1 -> 94.2 (~3.4x), parity 100%, zero behavior deltas (`cargo test` green on every keep); `fledge trust verify` exit 0 on the merge tree |

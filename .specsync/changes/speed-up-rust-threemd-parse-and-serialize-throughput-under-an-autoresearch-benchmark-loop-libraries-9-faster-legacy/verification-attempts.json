@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "attempts": [
+    {
+      "timestamp": 1797184884,
+      "commit": "1df8dece0899902352a43edec4de03c12fda3b27",
+      "contract_digest": "",
+      "workspace_digest": "",
+      "passed": false,
+      "commands": [],
+      "requirement_ids": [],
+      "refusal": "verification cannot start: no requirement evidence for REQ-ThreeMD-046; add a row for it to the `## Requirement evidence` table in .specsync/changes/speed-up-rust-threemd-parse-and-serialize-throughput-under-an-autoresearch-benchmark-loop-libraries-9-faster-legacy/testing.md"
+    }
+  ]
+}

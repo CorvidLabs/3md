@@ -1,6 +1,6 @@
 ---
 id: speed-up-rust-threemd-parse-and-serialize-throughput-under-an-autoresearch-benchmark-loop-libraries-9-faster-legacy
-state: draft
+state: implementing
 type: feature
 base_commit: 77e70957474d38803cee688a7031e3515e4a44de
 ---
