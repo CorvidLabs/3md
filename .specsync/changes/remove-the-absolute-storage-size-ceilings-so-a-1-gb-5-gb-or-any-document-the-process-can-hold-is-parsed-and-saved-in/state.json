@@ -10,7 +10,7 @@
   "state": "draft",
   "base_commit": "d5f0730696b5da6da8f4e6181b1c4f24485cfcf4",
   "created_at": 1791388600,
-  "updated_at": 1791388625,
+  "updated_at": 1797184657,
   "affected_specs": [
     "ThreeMD"
   ],
@@ -50,6 +50,7 @@
   "dependencies": [],
   "answers": {
     "architecture_risk": "yes",
+    "constraints": "none — archive sweep of merged work (PR #73); no lessons or principles constrain the record",
     "public_contract": "yes"
   }
 }

@@ -2,7 +2,7 @@
 
 ## ADDED
 
-### REQUIREMENT REQ-ThreeMD-043
+### REQUIREMENT REQ-ThreeMD-049
 
 The Swift, TypeScript, and Rust libraries SHALL parse and save a document of any size the process can hold, including a document larger than 64 MiB, as text and as payload kind 2. `DocumentDecodeLimits` SHALL keep its five fields and SHALL default each of them to the largest positive integer the host can use. A caller SHALL be able to set a lower positive limit. A non-positive limit SHALL be `invalidLimits`. A length or count integer SHALL use a minimal unsigned LEB128 of 1 to 10 bytes. A coordinate integer SHALL stay a 1 to 4 byte Var. Small kind-2 files SHALL stay byte-identical. Composition profile ceilings and edit budgets SHALL stay as already specified. (Change requirements UC-01 to UC-06.)
 
