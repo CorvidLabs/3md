@@ -1,0 +1,675 @@
+{
+  "schema_version": 1,
+  "attempts": [
+    {
+      "timestamp": 1797184404,
+      "commit": "55023106adf4b17fab98860efb6208c4c76a6a1a",
+      "contract_digest": "",
+      "workspace_digest": "",
+      "passed": false,
+      "commands": [],
+      "requirement_ids": [],
+      "refusal": "tasks.md contains incomplete tasks: finish the 1 open task in `.specsync/changes/add-gdscript-as-a-fourth-supported-threemd-language-a-godot-4-addon-that-parses-serializes-stores-composes-and-edits/tasks.md` (line 15: \"GD-08. 'fledge trust verify' on the finished tree. Do not approve this definitio...\") and mark it `[x]`, then re-run `specsync change check add-gdscript-as-a-fourth-supported-threemd-language-a-godot-4-addon-that-parses-serializes-stores-composes-and-edits --commit`"
+    },
+    {
+      "timestamp": 1797184541,
+      "commit": "801fee440afdae252fa263dedffb1ce9ed5ae33a",
+      "contract_digest": "",
+      "workspace_digest": "",
+      "passed": false,
+      "commands": [],
+      "requirement_ids": [],
+      "refusal": "verification cannot start: no requirement evidence for REQ-ThreeMD-043; add a row for it to the `## Requirement evidence` table in .specsync/changes/add-gdscript-as-a-fourth-supported-threemd-language-a-godot-4-addon-that-parses-serializes-stores-composes-and-edits/testing.md"
+    },
+    {
+      "timestamp": 1797184557,
+      "commit": "2f87ee171ae24ec3723ab6fb7a9130ef59458b53",
+      "contract_digest": "ed0d6c20aa97f9ac863a37f1fcc49aa0606f5c094c7c5e753f3361e73a8e6347",
+      "execution_digest": "8a6668a127d5205daf7d242e1b7d156db39e6c34695663894d1e7a494845810d",
+      "workspace_digest": "4e1f5ddea9513005feac6d6d054b119508254a987f417204206304b71c0e549e",
+      "passed": true,
+      "commands": [
+        {
+          "command": "specsync check --spec ThreeMD",
+          "success": true,
+          "exit_code": 0
+        }
+      ],
+      "requirement_ids": [
+        "REQ-ThreeMD-043"
+      ]
+    },
+    {
+      "timestamp": 1797184561,
+      "commit": "6f0d69060314dbc2eb3a4a4140cfb5181a65c5d1",
+      "contract_digest": "ed0d6c20aa97f9ac863a37f1fcc49aa0606f5c094c7c5e753f3361e73a8e6347",
+      "execution_digest": "8a6668a127d5205daf7d242e1b7d156db39e6c34695663894d1e7a494845810d",
+      "workspace_digest": "f523a46e1e59fb8b864bdb5e6436118495fa93e095ef714888173fd399dd6e96",
+      "passed": true,
+      "commands": [
+        {
+          "command": "specsync check --spec ThreeMD",
+          "success": true,
+          "exit_code": 0
+        }
+      ],
+      "requirement_ids": [
+        "REQ-ThreeMD-043"
+      ]
+    },
+    {
+      "timestamp": 1797184561,
+      "commit": "f4e3c744866ddd924ba9c5666d2103b2c634603e",
+      "contract_digest": "ed0d6c20aa97f9ac863a37f1fcc49aa0606f5c094c7c5e753f3361e73a8e6347",
+      "execution_digest": "8a6668a127d5205daf7d242e1b7d156db39e6c34695663894d1e7a494845810d",
+      "workspace_digest": "f523a46e1e59fb8b864bdb5e6436118495fa93e095ef714888173fd399dd6e96",
+      "acceptance_input_digest": "d0efdb25c1c26cf60c101617f95e7eb8b0fb12977a9184c9683e9f56abb9a174",
+      "acceptance_manifest": {
+        "schema_version": 1,
+        "entries": [
+          {
+            "path": "CONTRIBUTING.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "0d2a8e80ac4e49dd48c1df76338b6c464d03dcf9e3b4131fd547f272a730fc68",
+            "entry_digest": "8d2e96a1c9963e5ed4a341060f5aa5939a6b43e78001c46f2eae1c63b84fb0a8",
+            "owners": [
+              "@exact:delivery"
+            ]
+          },
+          {
+            "path": "README.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "34d3edd96ccfc28c5ccb14c2367d0815e6a0f98615fb10b9755bff6057fdc23a",
+            "entry_digest": "bdfa27cdcae1c0d6539321290c001be79e2ed33800859055565fb20de406d3cc",
+            "owners": [
+              "ThreeMD"
+            ]
+          },
+          {
+            "path": "fledge.toml",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "1b32986ed27a2dfbacec8d5ad3e538969423dc320e9a1c10a1d5983447173847",
+            "entry_digest": "7b6cff26dfdcb608ba28e676fa5f5ca337428e2d67f9331f702d578732da7620",
+            "owners": [
+              "ThreeMD"
+            ]
+          },
+          {
+            "path": "gdscript",
+            "kind": "non_file",
+            "mode": 0,
+            "payload_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "entry_digest": "7865403caef560d7b3840bd0fe6ca39c9785c7a6d42b00b19ee9061afa1549f6",
+            "owners": [
+              "@exact:delivery"
+            ]
+          },
+          {
+            "path": "gdscript/addons/threemd/big.gd",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "ff06aecf4a7892db177287ff6696b4f88078454a584fccdea2e247125a91c2ab",
+            "entry_digest": "188bbe4e99bb4969242b88e42436205755d851cecb36efdb874ef076dc007a02",
+            "owners": [
+              "@exact:delivery"
+            ]
+          },
+          {
+            "path": "gdscript/addons/threemd/checksum.gd",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "b12be46c94b6f4a22181b707a1dc24c16adc578260ee59620521cee0c02642f3",
+            "entry_digest": "258a56cf928fae1cd137b12bf23cf6dac428f4eff25e7041fafaca9271b2598c",
+            "owners": [
+              "@exact:delivery"
+            ]
+          },
+          {
+            "path": "gdscript/addons/threemd/composition.gd",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "b8a01e74589df0591ee3b1d95a0ce3e368737da938500e61bb1fec80de7d8a25",
+            "entry_digest": "e78c7a886ac4a519be7f8c7524d4c6305d164369b369c3e8c1600b6e8f4b5e12",
+            "owners": [
+              "@exact:delivery"
+            ]
+          },
+          {
+            "path": "gdscript/addons/threemd/document.gd",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "e650412970de61aae34556d40624e3664e335570ffe022953046b9847d858978",
+            "entry_digest": "3dcc023ac669d1b4b847b3a219628caa2a2e3d69358c0e0dacf9802c9bb0e595",
+            "owners": [
+              "@exact:delivery"
+            ]
+          },
+          {
+            "path": "gdscript/addons/threemd/document_asset.gd",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "2848e6153008a2e0e3795aec9ccb9469cc9e5aa4f6a03fa09c963888661195f0",
+            "entry_digest": "95cee128ca6bba9d05db843b89c7ba7aeb6118907e64e970428a1568ded7e727",
+            "owners": [
+              "@exact:delivery"
+            ]
+          },
+          {
+            "path": "gdscript/addons/threemd/document_format_loader.gd",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "d2ff3b8b22e9de0f5451c9b9e6e2a53ec8368cdbc095f241222598254df4bc0f",
+            "entry_digest": "459e6b319c7dcea44dc2c0a0c6a76690869e2c5c7f310a3da7bc3a322e3dccd2",
+            "owners": [
+              "@exact:delivery"
+            ]
+          },
+          {
+            "path": "gdscript/addons/threemd/editing.gd",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "f64124c2edf763febd52d45e6635ce1e0ef71bfb86847dea89f61f2f554bd77f",
+            "entry_digest": "075bec82584eef2045146ef4c06994eae9fbea42f65fb25a50f80704b0829e28",
+            "owners": [
+              "@exact:delivery"
+            ]
+          },
+          {
+            "path": "gdscript/addons/threemd/error.gd",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "f485eff15b67573c8ddc897145218b2821fa8affc13702278ae7f5a8e78dcc22",
+            "entry_digest": "cbca7e34d57cb9f83e9a2a101b0066d9de03275c1eb0d09c76fa5e8734fe541e",
+            "owners": [
+              "@exact:delivery"
+            ]
+          },
+          {
+            "path": "gdscript/addons/threemd/file_composition.gd",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "471ba21bc03e53c0fe5ab35c393ed83ecdd7261cfad62fb70916c0f2a6761177",
+            "entry_digest": "9f33563d26b4b5bf7e3db4cf5c9180366a217fd752906f5304aa0612c71656ba",
+            "owners": [
+              "@exact:delivery"
+            ]
+          },
+          {
+            "path": "gdscript/addons/threemd/files.gd",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "680bac8d2e4d57e6295e4bc2137a35a1a07d332100b5ace2545561d2115a67a6",
+            "entry_digest": "636ce2ec0919145e1dc5132b1ff67a16cb8b32c645bc5c648f2acc18eaeed015",
+            "owners": [
+              "@exact:delivery"
+            ]
+          },
+          {
+            "path": "gdscript/addons/threemd/import_info.gd",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "cfb548f8bf34a2838cc78091f2847cec6b152d6412658ef9142c3cc90c28af7b",
+            "entry_digest": "84e0963a6be8e8e6424fd24ec54adb2f92bb072f7813f7742b94443c023db087",
+            "owners": [
+              "@exact:delivery"
+            ]
+          },
+          {
+            "path": "gdscript/addons/threemd/import_plugin.gd",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "17b8f75570259588bb98a6f84a9128d0b3d4dc9708a03ceaab1980695339638f",
+            "entry_digest": "fa87a88e604a3a47f10b94973b48b448e1769c3178477c811af07f691781ae59",
+            "owners": [
+              "@exact:delivery"
+            ]
+          },
+          {
+            "path": "gdscript/addons/threemd/link.gd",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "e5025e9cfa04b588399ad9a8ba448d121df4c26844bb6db9c95c71641cf27c47",
+            "entry_digest": "fb41259ce2857b7944ba72cd2aafdc4c6921c0a181ceaeff799c86c270f47203",
+            "owners": [
+              "@exact:delivery"
+            ]
+          },
+          {
+            "path": "gdscript/addons/threemd/link_edge.gd",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "a0d85ecb50eb66bd3574e6320195c491d44acc63d9869aa6edd1b0c14dcf59b0",
+            "entry_digest": "e88e5dedb95e3ab48219a9741761b5780555e56336e4a8d7c89759d3ca28a5c1",
+            "owners": [
+              "@exact:delivery"
+            ]
+          },
+          {
+            "path": "gdscript/addons/threemd/nfc.gd",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "40369f78877bcafbc6648fa8488bca5818faed93e127984a7187f2fcc7cf66ee",
+            "entry_digest": "4ca33cd9401ca117de38265e64b8894b98ed4b7011f0fc4cb98e4ba8a86a8cbd",
+            "owners": [
+              "@exact:delivery"
+            ]
+          },
+          {
+            "path": "gdscript/addons/threemd/nfc_data.gd",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "bd9f551bf7a56b17e7ff47e7128c49c1f47d623fc13f18911e8bb12212f4c7e9",
+            "entry_digest": "9a2d1e5dc3f332d7c3920feec06316013545baf1d0edcebf01efb1dc4f6852df",
+            "owners": [
+              "@exact:delivery"
+            ]
+          },
+          {
+            "path": "gdscript/addons/threemd/number.gd",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "157496d559bfafb38be66c12b64df728a3494f0c5ea04a3658a42e42379a24a1",
+            "entry_digest": "8a48a0ee3e5f7ebd8f393736157bf8c34df05303ba5e17103198801e992c8f53",
+            "owners": [
+              "@exact:delivery"
+            ]
+          },
+          {
+            "path": "gdscript/addons/threemd/parser.gd",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "2769ffa2914aba038e357300ed769b8a07d3f3fdbb0136c3d6961934f364c0e1",
+            "entry_digest": "f3fd622c2836db2f1ea7b083dd5d1bb9b65c59c279c63b2dd29a5de83bc8cf3f",
+            "owners": [
+              "@exact:delivery"
+            ]
+          },
+          {
+            "path": "gdscript/addons/threemd/plane.gd",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "fab9593c89ae6992d7c49818cbe1944c1c998303891c6d3942ee1d762c865bbf",
+            "entry_digest": "02459dfc111b87576c4e120e39b7eb2f8f9677c0342de9e0f31eb7814bbd1202",
+            "owners": [
+              "@exact:delivery"
+            ]
+          },
+          {
+            "path": "gdscript/addons/threemd/plugin.cfg",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "dead94ef442a2428de00974e23bf5921cd725fdc06ae01eb3ada2f8912f89f51",
+            "entry_digest": "321b2bbb8deb5c2f06dbca8c0d457b6c0272c08450b8094edd0e417013805b91",
+            "owners": [
+              "@exact:delivery"
+            ]
+          },
+          {
+            "path": "gdscript/addons/threemd/plugin.gd",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "1e254c0c6eddf772261a8c2308bcd03bb026ee5c89be1c021210eca057044280",
+            "entry_digest": "d4795f406324555daa734652f6e99f60855ca3ae0385d47e09587ba41dd2068c",
+            "owners": [
+              "@exact:delivery"
+            ]
+          },
+          {
+            "path": "gdscript/addons/threemd/portable.gd",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "517a7428e216fc14fec805f68c1e9d4ee590ade23a30fa1d89dc1f0854862dcd",
+            "entry_digest": "b54192848f502225bece8ed36a1bae0c07f1e54393803d1739c70b26c8366e8b",
+            "owners": [
+              "@exact:delivery"
+            ]
+          },
+          {
+            "path": "gdscript/addons/threemd/storage.gd",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "5cb4cf3cf29fdab5f539c03deef627052fa486e599967ae06cb880feb65f516f",
+            "entry_digest": "b507371bbb7e65be1e1c13e84727800c8cd00c4980a1060180c4533ce357b704",
+            "owners": [
+              "@exact:delivery"
+            ]
+          },
+          {
+            "path": "gdscript/addons/threemd/structured.gd",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "44c1a5e015adf04982e7f76ea328ca82d4f88fa4d0e599edd477aa05dcd30a28",
+            "entry_digest": "9ed5a409469368f32a0929c18f4ba4c662edb01b3c2fc75d1ee183e31a69d8b1",
+            "owners": [
+              "@exact:delivery"
+            ]
+          },
+          {
+            "path": "gdscript/examples/README.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "c2efaf900355c8a17c2717b4faf1ddc1e0b4a3280ddbfcfdbbdd60f0eb991fa2",
+            "entry_digest": "13e51d014ddc2491deacbf92881d9f9646a256858104c7bccee19df011fe18e4",
+            "owners": [
+              "@exact:delivery"
+            ]
+          },
+          {
+            "path": "gdscript/examples/grove/props/lantern.3md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "caa37991cf564bd5b4e904a31467d761c1200c97dbe4215d7a16f00db45dac09",
+            "entry_digest": "6794d0259ea344bef5a998742fe10afea82b56357febcde7a960256be46bccba",
+            "owners": [
+              "@exact:delivery"
+            ]
+          },
+          {
+            "path": "gdscript/examples/grove/scene.3md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "994654407e56d6baaee7e4e7dfde13da5b21d9fc068f4440d7c6b91d6eece285",
+            "entry_digest": "616e0ff247534bf0973893cf2e2c99a6a414c404d04391edc58a08b32f7b7a83",
+            "owners": [
+              "@exact:delivery"
+            ]
+          },
+          {
+            "path": "gdscript/examples/layer_map.gd",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "dcc21fb4825588c6defe3d1a95fadbf30cee22aebc74ce85a3bdc1612e937f0a",
+            "entry_digest": "dbb06a24ae820139f35d15a04ed43620a8440f377d0016645f44e3b913a98ecf",
+            "owners": [
+              "@exact:delivery"
+            ]
+          },
+          {
+            "path": "gdscript/examples/layers.3md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "c662103856b01fb7e20e0af3a5299586117568f55b1d8a0a6465841aded701b3",
+            "entry_digest": "65570f27adb0f4b69d2ef9959fcf64ff1dae0060e8d703bec73ec333a51fe089",
+            "owners": [
+              "@exact:delivery"
+            ]
+          },
+          {
+            "path": "gdscript/examples/load_imported.gd",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "4a398138f9dbc8affddeea8ff351ed9e828bf90a586841b419a01bcd752fee39",
+            "entry_digest": "dc5ec56f7b5ccdd6ee0fd206581668e852400656a471d9cd0daf839bc7a90bfe",
+            "owners": [
+              "@exact:delivery"
+            ]
+          },
+          {
+            "path": "gdscript/examples/play_layers.gd",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "5e6ae212bcd7ff70a4bb5ead0db167a77ac7a12a6dede69df39ab6a883f804df",
+            "entry_digest": "310c6e6dfa131631056c6cfeec74ef9c6891f7389ed82577fffa17c5115dfed7",
+            "owners": [
+              "@exact:delivery"
+            ]
+          },
+          {
+            "path": "gdscript/examples/showcase.gd",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "74a25694c11c5389105340cc566fe69921f3b3345f4e1eb7c32af19125baee26",
+            "entry_digest": "457cc6306a1cd211d5cb14dc8e054246270e3bc9ea8795a622189771ae9e6115",
+            "owners": [
+              "@exact:delivery"
+            ]
+          },
+          {
+            "path": "gdscript/examples/write_grove_kind2.gd",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "9c1808fbb4559c45ec55b01c62499c2654ce023d3f5217f0c8ac2621b72c82f5",
+            "entry_digest": "52cdf674a8802b1cb3473f69d7e58f46c74fe5f76f236b220b58e9af516781f1",
+            "owners": [
+              "@exact:delivery"
+            ]
+          },
+          {
+            "path": "gdscript/project.godot",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "2c77cc7c2bdcd22d7cfc72af5cb3bbe6ba712985952ef73e4a75673d4cddb41b",
+            "entry_digest": "341fe5412f1830c72c05bf7bbc349161e9806c50d3cd9eb776b0a223e1260cbe",
+            "owners": [
+              "@exact:delivery"
+            ]
+          },
+          {
+            "path": "gdscript/tests/binary_check.gd",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "157af8b945581bef1a4350d79d50f69e93d1216b9dbf7621d4db06338228b31a",
+            "entry_digest": "f52e25604e838ec941f8625939e80d79dee5a7a10c9f690a738e15c709b7b4af",
+            "owners": [
+              "@exact:test"
+            ]
+          },
+          {
+            "path": "gdscript/tests/composition_check.gd",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "1b3b3c04e09122b5324129c6d0f34d0e213ae0cc875408a56183ac455124454e",
+            "entry_digest": "550bfc955a3c14d8ceb844b4d7aeaef2f789d3b8a49da6225264a75289be386b",
+            "owners": [
+              "@exact:test"
+            ]
+          },
+          {
+            "path": "gdscript/tests/edit_check.gd",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "ecd3cf2deea5bccf3873a848c0914177fe3d5d306cd058113ea5c8740118ee3e",
+            "entry_digest": "18868bf37099fdfb13f8c4fa695076e25faa9f0a13da54bf27162e9290d2ed1d",
+            "owners": [
+              "@exact:test"
+            ]
+          },
+          {
+            "path": "gdscript/tests/file_check.gd",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "675d675e882ccec03159fcdfd043eb84388b30177aaab61b3bddd3dfb688b795",
+            "entry_digest": "9d0e4611da8f3a68c4e54bbc90513e8cc4fc4eea16455f87dc0520524ceec174",
+            "owners": [
+              "@exact:test"
+            ]
+          },
+          {
+            "path": "gdscript/tests/nfc_check.gd",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "4b7d888122420eec0b3407365a10b6143a46f344b369fd92dd158bb1ffdc1d57",
+            "entry_digest": "2de33a2838b8fd830fbb91819dbb414d451501e83add312d041133a44698a621",
+            "owners": [
+              "@exact:test"
+            ]
+          },
+          {
+            "path": "gdscript/tests/nfc_vectors.bin",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "0652bafd7da3e6fb327a289e15274cbc37cb4bb45452795b9a4c96d7f68bc023",
+            "entry_digest": "34c3027c9d93787282001fefb2e0ea77592532d3a6c682ee9c3ecbcfe9f63455",
+            "owners": [
+              "@exact:test"
+            ]
+          },
+          {
+            "path": "gdscript/tests/number_check.gd",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "812810b8c34608d1fb7fa8fa873bd49cb5f192f58b96a3408d79bce00ea8d111",
+            "entry_digest": "852d387af0121a7390361c12ebf9005ef0a0d682a9a5b852f53525d6bcb4dc14",
+            "owners": [
+              "@exact:test"
+            ]
+          },
+          {
+            "path": "gdscript/tests/text_check.gd",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "a996261b117567b58e44330a1b0991e1d6f87075657544d5563a82e0da046996",
+            "entry_digest": "d5054c9abb98bf06d704968ec5520f41074c907e36f4e03ab53cb67971675037",
+            "owners": [
+              "@exact:test"
+            ]
+          },
+          {
+            "path": "gdscript/tools/check.sh",
+            "kind": "file",
+            "mode": 33261,
+            "payload_digest": "830d4d02486f5c9ee314071dce6d4768c9ae73c2db774cadfcca0071a19a319a",
+            "entry_digest": "3bdfdb716dfa98818bec0abbfcbd7d5a88c58c3117189a54c72fdcd874a4bd6e",
+            "owners": [
+              "@exact:delivery"
+            ]
+          },
+          {
+            "path": "gdscript/tools/generate_nfc.py",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "52efbcfc46629953d31481fb80607b6c2be57f5e4223ed8fb8b2930f40d9e97f",
+            "entry_digest": "4cad9d2257e4f49acfb19a0337085bc171926967839c97effa4086946c686ac8",
+            "owners": [
+              "@exact:delivery"
+            ]
+          },
+          {
+            "path": "gdscript/tools/interchange.sh",
+            "kind": "file",
+            "mode": 33261,
+            "payload_digest": "daac231cf6d4e0f423f6eb4cead514bb7b6ef2179f50e5f6cc0b3d82bf5d3fbe",
+            "entry_digest": "7c82f260816c2953711f8d109ca65529dc57fb1fc60c0a788ede1398c4f839e5",
+            "owners": [
+              "@exact:delivery"
+            ]
+          },
+          {
+            "path": "gdscript/tools/interchange_adapter.gd",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "b334a0f107335853ab2331a9ea25bfa355eac5357a340606ca60508ab9021ce9",
+            "entry_digest": "b819a64af3ce28574b83cca8a29b40f042de9956b18c6d3f18fd0fc710e4fd60",
+            "owners": [
+              "@exact:delivery"
+            ]
+          },
+          {
+            "path": "specs/ThreeMD",
+            "kind": "non_file",
+            "mode": 0,
+            "payload_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "entry_digest": "df4c1499e2bb2044a5e5c5a69e0dbb8f5035091cb3f9fb05c42deccd82b52746",
+            "owners": [
+              "ThreeMD"
+            ]
+          },
+          {
+            "path": "specs/ThreeMD/ThreeMD.spec.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "25c38c32074cb4617a7a085bfcb2df14cbff6d25c399e131a13438abc424e980",
+            "entry_digest": "1d6d2c6036a316537b17269dd395365280bd5f67cc42f43110079c059f45cebd",
+            "owners": [
+              "ThreeMD"
+            ]
+          },
+          {
+            "path": "specs/ThreeMD/context.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "89a4cb002c0f601568612ddacb6063565a30e8e1dd988475d046a7898876cd90",
+            "entry_digest": "2fd0439972aab29a4af392dd8f99075edebe56154605318d9c4b21250c7fa1ce",
+            "owners": [
+              "ThreeMD"
+            ]
+          },
+          {
+            "path": "specs/ThreeMD/history/add-a-structured-binary-document-payload-kind-2-to-threemd-2-1-in-swift-typescript-and-rust-with-fast-checksums-cli.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "76eeba46e880b866d3346eebaf8751c887666685863f8784f89e8ab2b89265b7",
+            "entry_digest": "141804b4f4986b37b96406ca6adb507ece40ef6f9d33e185b9bcf464beb80755",
+            "owners": [
+              "ThreeMD"
+            ]
+          },
+          {
+            "path": "specs/ThreeMD/history/add-gdscript-as-a-fourth-supported-threemd-language-a-godot-4-addon-that-parses-serializes-stores-composes-and-edits.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "807f708b1ec1b3c1810626685284b5865b750521cfcb4b7f5a1ad06cc16e0b4d",
+            "entry_digest": "6a5bf9d22619930d8476982c0f34d1050bf8a218b0d6ae753ec16dcb1995b2dd",
+            "owners": [
+              "ThreeMD"
+            ]
+          },
+          {
+            "path": "specs/ThreeMD/history/make-3md-the-agent-ready-superset-of-markdown-with-public-benchmarks-and-a-rendering-safe-guarantee.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "6947dc35e8b8e7c19f8d6a5e0c93ec577ee6e0508858b81c1d9350dcbe784d23",
+            "entry_digest": "f591fd9192c58e4e7c17345c1e4c6d0f38ba6176894a2304d9ab737c3be1bce1",
+            "owners": [
+              "ThreeMD"
+            ]
+          },
+          {
+            "path": "specs/ThreeMD/requirements.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "394bc44652a41d61933c293bc3c438f08a86f8d1edac42620da9a44ff687321b",
+            "entry_digest": "5da03716a4ddf4521eb220f6116fdc8b49d1030849384fbdd619570879291d67",
+            "owners": [
+              "ThreeMD"
+            ]
+          },
+          {
+            "path": "specs/ThreeMD/tasks.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "25527cfc8e6aa4a564ca4181acef649ba2b2de243c75d0c25eee3c6450abcd23",
+            "entry_digest": "cc511b6615d6e97cb3ca70b30f3ddc803bda4a01bba073f4f59c4bc3f9cabfa9",
+            "owners": [
+              "ThreeMD"
+            ]
+          },
+          {
+            "path": "specs/ThreeMD/testing.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "63a3951a304717f46d6b949a18223980dfbb8e78f224712cf92275128f318419",
+            "entry_digest": "7acf3d036f02669b344bd8da900e602514a99e776d82e5228db9557dda2e889a",
+            "owners": [
+              "ThreeMD"
+            ]
+          }
+        ]
+      },
+      "passed": true,
+      "commands": [
+        {
+          "command": "specsync check --spec ThreeMD",
+          "success": true,
+          "exit_code": 0
+        }
+      ],
+      "requirement_ids": [
+        "REQ-ThreeMD-043"
+      ]
+    }
+  ]
+}

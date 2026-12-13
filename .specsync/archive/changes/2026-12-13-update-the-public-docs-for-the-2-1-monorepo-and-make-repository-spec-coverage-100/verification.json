@@ -1,0 +1,354 @@
+{
+  "timestamp": 1797184114,
+  "commit": "15fd950bd254013eacc0a81625a628d0417fb4ba",
+  "contract_digest": "9b4b06a3e7fba5520cac1ac207d4a18d303c68b9088d664d3bcb241dc9d1701b",
+  "execution_digest": "f49f2867521291f50654670c6852d465d87183ea56fba69b0c06b0aa530a5964",
+  "workspace_digest": "c81b8c71eff4ed6cd156c91e8e9a0b66833ff7759bc4d2550d131c62a35304b7",
+  "acceptance_input_digest": "39ecf76e972308d3486f761e73fa252149a2dd1069f4fbe38d1930b34c25e8a6",
+  "acceptance_manifest": {
+    "schema_version": 1,
+    "entries": [
+      {
+        "path": ".atlasignore",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "9df9e8e23d58f88d50b6f91d0c3984e04c44517acf602127b43a454909a3d052",
+        "entry_digest": "c8403e64d52c29fa1f6f886f32c838f51006f5a770bf0932a749befe4ac66041",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": ".github/workflows/pages.yml",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "95c4610271d559afcecfa4e0da171d0870be900fd4db29656838d73aad85074b",
+        "entry_digest": "a57502955d437c4fe7ba7347e58345950a205a5af58cd343e093bf287c64cdd7",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "AGENTS.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "4e4d104471eaac57e9b697ce1baf7e9efdd694ed8096aeb6d09ec215f10ec06c",
+        "entry_digest": "91bef8cdbeec6f220ce29abdaf6978781c90da00aa1cb47b59a1dddd25a516a8",
+        "owners": [
+          "ThreeMD"
+        ]
+      },
+      {
+        "path": "CHANGELOG.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "f1ed4327a0c36f7363cdd16446910b222fa19cd7df131c6af7e5c604b9c5457b",
+        "entry_digest": "0950484be598ccf3ff8ea977776277373777ffbc3d0333eb72a582efccacdba1",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "CONTRIBUTING.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "0d2a8e80ac4e49dd48c1df76338b6c464d03dcf9e3b4131fd547f272a730fc68",
+        "entry_digest": "8d2e96a1c9963e5ed4a341060f5aa5939a6b43e78001c46f2eae1c63b84fb0a8",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "INTENT.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "c98c6760ac74222bcb866f15334045469814e8e16883afb557ba3e44ab7c4192",
+        "entry_digest": "229db78a9b245507d0a319dbef9a3c3d41bbf0b7595ea0b8363f0d6c602c9a04",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "README.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "34d3edd96ccfc28c5ccb14c2367d0815e6a0f98615fb10b9755bff6057fdc23a",
+        "entry_digest": "bdfa27cdcae1c0d6539321290c001be79e2ed33800859055565fb20de406d3cc",
+        "owners": [
+          "ThreeMD"
+        ]
+      },
+      {
+        "path": "ROADMAP.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "4d8e1508606e9d9f9c85913a0966222dba77f9c9f1115e145ea0067f2661e16b",
+        "entry_digest": "584a84847c28cf31232876c7e11074e76b4a00dd1708b0311ea491e9d52cff10",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "apps/sculpt/pathmap/SculptSources.spec.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "7ad653c1465764f5aa33f5a5d7d2b80d5bf4e7845a004ca4f75ea1435e01c934",
+        "entry_digest": "9656929906d7403b815b920faa0c7980a590594439f62383cbfade20969a6ea3",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "apps/sculpt/specs/RookSculpture/RookSculpture.spec.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "a89be62701494e3b6c7ffbde27888091fe3c0d7d81fb91813fe697686d0381ae",
+        "entry_digest": "33ea611aec1446b7377f396832436a2f23db9075d8466462a978d6b04554d412",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "docs.3md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "44ef2f8032b350ac01be85140bf75396d7de96f89624530baea47d79b6955b04",
+        "entry_digest": "e373232ec1f2ab2457bf9433432231330aa7be5c3010a7a18384fa39325cc842",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "docs/RELEASE-2.1.0.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "185faed36d6ea7309bd986fdf169722e8547c4dac3a467742c4aaec74bd88117",
+        "entry_digest": "8183a12ca2a6c4797ce37867e2aa1e5df27b535f6aadb207b1d97274515ecaa4",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "element/README.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "f84595eb5582b5539b4447567d3a9e1dbdf4d8af24c5cc3e54464b7e14714dbc",
+        "entry_digest": "7d4b12d5f21ebb142267db27f95b34fe862891b83951ea1d4d776483ccb106d0",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "hi/AGENTS.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "47d814098350959a88d360eabc9881b92c5f3197b5cd79e04657a3f8f53fe4cb",
+        "entry_digest": "b8606f805356713aeb09fe682b184c7b38962d505603f5c184f85e91227b176c",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "hi/CLAUDE.md",
+        "kind": "symlink",
+        "mode": 40960,
+        "payload_digest": "a54ff182c7e8acf56acfd6e4b9c3ff41e2c41a31c9b211b2deb9df75d9a478f9",
+        "entry_digest": "6bac39e51004c5be485ded7a7ff03e4b93c05e727c7f86944c27b3ea4dd9672f",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "hi/coverage.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "3945596ffc2d4db2cf43655a6592660b455505d5fcc70af23c172f2dd2f8f3e0",
+        "entry_digest": "7f40848180f67dde59c190aea6466a32c82839f9247fa4b7e5dff0ac81f9641f",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "hi/docs.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "517885ede6e6d0dd45be6b39fea9ad4eba00134a3d3e16a7e92a5833481e7ab1",
+        "entry_digest": "ec46d599ec8ccfdd491bb81ae0c93478849c8251e350b5f094eece228b06fa90",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "hi/editing.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "864c96d9c12cb79453e28e736a428f9f9527119aa28961cfdf1d9c2a5b3f731b",
+        "entry_digest": "10605dbbffa123e23e0cfa9f70d2349d8fe788d4fc18ab5dd2633565a19646de",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "hi/examples.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "bc9a9dfcdf7a0696c571cf19d6649e85bf277f3eefe93ae65b062a811de64d4c",
+        "entry_digest": "d6a7b5beca51e3b487d61cdafcb8f2ce07efec382f8f6040f432a696e08f4e17",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "hi/gdscript.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "778c71814237a51267f2307a493e9a71bc39de792767337c3b14862bdaa69b0a",
+        "entry_digest": "d7b0c29084ba32ca5c2872b8e0496467f87c87a4a4ea74cefc34099a30a24c41",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "hi/libraries.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "27aa89716a058604d8be5564ef286ab93d5639c1062ebea9e012c044a5f276a0",
+        "entry_digest": "f02fc0e3d379049cd19a0242888bdcc716e6ae95bb80bcddd900f4620ab03718",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "hi/reuse.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "ddefcc965039b138dd3fe83b8c60abac0fb598af78ea28f2f7968cbf380fbb8f",
+        "entry_digest": "a7c85a2a7f97912e44284ed7bf23a81a9d2ff6bba015ae835cca10b0115a8ff8",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "hi/storage.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "6c98c593cb4abb59aea01b640d2494b8c12822346aa2f6666e7635a5d4a275cb",
+        "entry_digest": "b56bdc5e94a5facdc04a4ab39bce6847afc4f4b4f2c9fa5771082616c37fe402",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "hi/text.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "d294d4d9f386e620e9496db2a2c0beeb92f2d4537336a83df5986247096b467e",
+        "entry_digest": "cf97e2f1586b1e6124eff985003124ceedb85fb0ca7956d90960666dbe777e1b",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "hi/tools.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "cd530f076ed449b2dcd994f9178fcb104f4460e44a12042200b42bf6ca6d6306",
+        "entry_digest": "a13f216eb32a3671d7563024082ab76eb471bdd7a2ddb3c3398b672b05354a70",
+        "owners": [
+          "@exact:delivery"
+        ]
+      },
+      {
+        "path": "js/README.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "506d891cbe5cffdae195140c709e0f5f372dba7f8057108a683ff12c95e497dd",
+        "entry_digest": "f1cb38ca108a6f2efa181d3f252421d268e4e3b93cf1f83c7fd1053821a6ada2",
+        "owners": [
+          "ThreeMD"
+        ]
+      },
+      {
+        "path": "specs/ThreeMD/ThreeMD.spec.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "25c38c32074cb4617a7a085bfcb2df14cbff6d25c399e131a13438abc424e980",
+        "entry_digest": "1d6d2c6036a316537b17269dd395365280bd5f67cc42f43110079c059f45cebd",
+        "owners": [
+          "ThreeMD"
+        ]
+      },
+      {
+        "path": "specs/ThreeMD/context.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "89a4cb002c0f601568612ddacb6063565a30e8e1dd988475d046a7898876cd90",
+        "entry_digest": "2fd0439972aab29a4af392dd8f99075edebe56154605318d9c4b21250c7fa1ce",
+        "owners": [
+          "ThreeMD"
+        ]
+      },
+      {
+        "path": "specs/ThreeMD/history/make-3md-the-agent-ready-superset-of-markdown-with-public-benchmarks-and-a-rendering-safe-guarantee.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "6947dc35e8b8e7c19f8d6a5e0c93ec577ee6e0508858b81c1d9350dcbe784d23",
+        "entry_digest": "f591fd9192c58e4e7c17345c1e4c6d0f38ba6176894a2304d9ab737c3be1bce1",
+        "owners": [
+          "ThreeMD"
+        ]
+      },
+      {
+        "path": "specs/ThreeMD/requirements.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "1f9b506fc7f26eb8854f1c041e1c9beaa30a4d5b1fbf4b901c6c9cc126b5e044",
+        "entry_digest": "e63a4e921d18a5d51c8c9a1e16a046ad4ca6ce8f279cecf8d32b1bcace6ec5d6",
+        "owners": [
+          "ThreeMD"
+        ]
+      },
+      {
+        "path": "specs/ThreeMD/tasks.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "25527cfc8e6aa4a564ca4181acef649ba2b2de243c75d0c25eee3c6450abcd23",
+        "entry_digest": "cc511b6615d6e97cb3ca70b30f3ddc803bda4a01bba073f4f59c4bc3f9cabfa9",
+        "owners": [
+          "ThreeMD"
+        ]
+      },
+      {
+        "path": "specs/ThreeMD/testing.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "63a3951a304717f46d6b949a18223980dfbb8e78f224712cf92275128f318419",
+        "entry_digest": "7acf3d036f02669b344bd8da900e602514a99e776d82e5228db9557dda2e889a",
+        "owners": [
+          "ThreeMD"
+        ]
+      },
+      {
+        "path": "web/docs.3md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "44ef2f8032b350ac01be85140bf75396d7de96f89624530baea47d79b6955b04",
+        "entry_digest": "d52b4e2293169bd993f575063c28ad33b5826668f3d97d9f11546cc3aec74543",
+        "owners": [
+          "@exact:delivery"
+        ]
+      }
+    ]
+  },
+  "passed": true,
+  "commands": [
+    {
+      "command": "specsync check --spec ThreeMD",
+      "success": true,
+      "exit_code": 0
+    }
+  ],
+  "requirement_ids": [
+    "REQ-ThreeMD-044"
+  ]
+}

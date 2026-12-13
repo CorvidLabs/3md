@@ -1,0 +1,835 @@
+{
+  "schema_version": 1,
+  "attempts": [
+    {
+      "timestamp": 1797184711,
+      "commit": "cf57b580199dbe9dbb0ec61813f5874c200a8b89",
+      "contract_digest": "",
+      "workspace_digest": "",
+      "passed": false,
+      "commands": [],
+      "requirement_ids": [],
+      "refusal": "tasks.md contains incomplete tasks: finish the 1 open task in `.specsync/changes/remove-the-absolute-storage-size-ceilings-so-a-1-gb-5-gb-or-any-document-the-process-can-hold-is-parsed-and-saved-in/tasks.md` (line 16: \"Ask for definition approval. Do not self-approve, accept, or archive.\") and mark it `[x]`, then re-run `specsync change check remove-the-absolute-storage-size-ceilings-so-a-1-gb-5-gb-or-any-document-the-process-can-hold-is-parsed-and-saved-in --commit`"
+    },
+    {
+      "timestamp": 1797184728,
+      "commit": "8cd9ade21c2feffb930a739f66154431f3083a5a",
+      "contract_digest": "",
+      "workspace_digest": "",
+      "passed": false,
+      "commands": [],
+      "requirement_ids": [],
+      "refusal": "tasks.md contains incomplete tasks: finish the 1 open task in `.specsync/changes/remove-the-absolute-storage-size-ceilings-so-a-1-gb-5-gb-or-any-document-the-process-can-hold-is-parsed-and-saved-in/tasks.md` (line 16: \"Ask for definition approval. Do not self-approve, accept, or archive.\") and mark it `[x]`, then re-run `specsync change check remove-the-absolute-storage-size-ceilings-so-a-1-gb-5-gb-or-any-document-the-process-can-hold-is-parsed-and-saved-in --commit`"
+    },
+    {
+      "timestamp": 1797184738,
+      "commit": "a32ace84f8a9e6eb8b06f7e9aa175d818576eab4",
+      "contract_digest": "",
+      "workspace_digest": "",
+      "passed": false,
+      "commands": [],
+      "requirement_ids": [],
+      "refusal": "verification cannot start: no requirement evidence for REQ-ThreeMD-049; add a row for it to the `## Requirement evidence` table in .specsync/changes/remove-the-absolute-storage-size-ceilings-so-a-1-gb-5-gb-or-any-document-the-process-can-hold-is-parsed-and-saved-in/testing.md"
+    },
+    {
+      "timestamp": 1797184749,
+      "commit": "4e7d4c7c0bebd031e29136d7aaa184e1ab9cd4da",
+      "contract_digest": "d63076f9859f67afa18b72abe64dcca7ff3bbb0fc17731e1226caafaad2cb78b",
+      "execution_digest": "8742beede788d7789b0b4a80b7e1805db306f064e2607beb71781489f7fa5ae0",
+      "workspace_digest": "977f1aed6c48b608a7fa6de849852f1cad719eb4b4e28027b79b7a9aaab4d784",
+      "passed": true,
+      "commands": [
+        {
+          "command": "specsync check --spec ThreeMD",
+          "success": true,
+          "exit_code": 0
+        }
+      ],
+      "requirement_ids": [
+        "REQ-ThreeMD-049"
+      ]
+    },
+    {
+      "timestamp": 1797184753,
+      "commit": "9f14fbf010a06478047b654a77c22938808004f5",
+      "contract_digest": "d63076f9859f67afa18b72abe64dcca7ff3bbb0fc17731e1226caafaad2cb78b",
+      "execution_digest": "8742beede788d7789b0b4a80b7e1805db306f064e2607beb71781489f7fa5ae0",
+      "workspace_digest": "3fdef10665130699d5e42cf37bcd11eadf868048368874bbcf433a2466dfb614",
+      "passed": true,
+      "commands": [
+        {
+          "command": "specsync check --spec ThreeMD",
+          "success": true,
+          "exit_code": 0
+        }
+      ],
+      "requirement_ids": [
+        "REQ-ThreeMD-049"
+      ]
+    },
+    {
+      "timestamp": 1797184753,
+      "commit": "dcc89929b1fec46bb9f4cd40bbb0a2294912acd4",
+      "contract_digest": "d63076f9859f67afa18b72abe64dcca7ff3bbb0fc17731e1226caafaad2cb78b",
+      "execution_digest": "8742beede788d7789b0b4a80b7e1805db306f064e2607beb71781489f7fa5ae0",
+      "workspace_digest": "3fdef10665130699d5e42cf37bcd11eadf868048368874bbcf433a2466dfb614",
+      "acceptance_input_digest": "4479585983ec91f6b71459b27bc0b07381f9286d169f583adf0e6c9a285b8906",
+      "acceptance_manifest": {
+        "schema_version": 1,
+        "entries": [
+          {
+            "path": "README.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "34d3edd96ccfc28c5ccb14c2367d0815e6a0f98615fb10b9755bff6057fdc23a",
+            "entry_digest": "bdfa27cdcae1c0d6539321290c001be79e2ed33800859055565fb20de406d3cc",
+            "owners": [
+              "ThreeMD"
+            ]
+          },
+          {
+            "path": "SPEC.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "fbdb164a796058fb4c097b20fa5bb3250e23a509ff7731a9e18b317ca276ad40",
+            "entry_digest": "7a4268bf2403d57ec5f140be14ce1c920daa8a5bba773215730cfa9f3650d58e",
+            "owners": [
+              "ThreeMD"
+            ]
+          },
+          {
+            "path": "Sources/ThreeMD/DocumentStorage.swift",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "c750ca457791e31127d8f5961e599ba9535b4bc31bda98441530d8637990a563",
+            "entry_digest": "cf1437e8b5ea399572fcdafd2572393ef648e53d6e2dd0def55226ce15d391a8",
+            "owners": [
+              "ThreeMD"
+            ]
+          },
+          {
+            "path": "Sources/ThreeMD/DocumentStorageCodec.swift",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "4d5f63a0914dfffee5cda7204d0d5ff5a6a09514c927c4844fd71ee88e4bde9f",
+            "entry_digest": "dcb827a98d81d81617cd4f3ed1522607e3ea38a85d89f37f2167dd85bc089b67",
+            "owners": [
+              "ThreeMD"
+            ]
+          },
+          {
+            "path": "Sources/ThreeMD/DocumentStorageStructured.swift",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "6721b36154697afd01e336668c1a24ad3e55b0d41c006963ea7ba347bac16f32",
+            "entry_digest": "90195cd061958271cb32ac336c32a9803dcc4693973b23bf63fc555fc9c720f4",
+            "owners": [
+              "ThreeMD"
+            ]
+          },
+          {
+            "path": "Tests/ThreeMDTests",
+            "kind": "non_file",
+            "mode": 0,
+            "payload_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "entry_digest": "4385a48b0586fff888d12717840b8c2397b4dfa4efe180d06e8f18388d7fa00b",
+            "owners": [
+              "ThreeMD"
+            ]
+          },
+          {
+            "path": "Tests/ThreeMDTests/CompositionEditingTests.swift",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "61aae60e1e335916acfb6a98bdb12064809858207ad3a3e4b048a20ec90fe0d1",
+            "entry_digest": "1cb4f2b2e509f7e8ebb5b1499d14fa7bff875bd2e2dade526ac628c6c8fbad5b",
+            "owners": [
+              "ThreeMD"
+            ]
+          },
+          {
+            "path": "Tests/ThreeMDTests/ConformanceTests.swift",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "e1f8345a4ebd56428834c20bd78eb6b059930566c0e07fc746b47b497a01e29e",
+            "entry_digest": "2cd123ae022e0b384fb2fb14d6f4a32ca2847779c3fc8ac4277e830d59fe0220",
+            "owners": [
+              "ThreeMD"
+            ]
+          },
+          {
+            "path": "Tests/ThreeMDTests/CrossPlaneLinkHTMLTests.swift",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "2e4876d672a2112483aac8d05b28a3f803dd136b91a6563fe6526e6d509a05c4",
+            "entry_digest": "7d0649973c8ee1e2f5c0d3b04e5d66631e92c94cf307fc4ac06ae1ef30e6c5f4",
+            "owners": [
+              "ThreeMD"
+            ]
+          },
+          {
+            "path": "Tests/ThreeMDTests/CrossPlaneLinkTests.swift",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "ee9ba8e83b1257159ed5f06e4500a1c6618db666737c4d0496dd0c28b7950549",
+            "entry_digest": "5f4ee13c677f6d214db54890c9ad50dc50268502ca4c1a123eebce9e9e188eb1",
+            "owners": [
+              "ThreeMD"
+            ]
+          },
+          {
+            "path": "Tests/ThreeMDTests/DocumentCompositionCodecTests.swift",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "a55fb0585d610c95d55c54fa7ded942083499cc107013e86514380ec0415e24e",
+            "entry_digest": "3f37e533a95a27bc4a107e4411c48bcf9f148b9bfcc965c624b6adcfd49323cd",
+            "owners": [
+              "ThreeMD"
+            ]
+          },
+          {
+            "path": "Tests/ThreeMDTests/DocumentCompositionTests.swift",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "78e8366f9c0f0bd540d021473fde07f1955015fde7b6eb34c30eefcfeb23ec4f",
+            "entry_digest": "71c222123246caec25bb2a8c70be9cbfdf9ab82b4f58f19411d46a95061ac9ea",
+            "owners": [
+              "ThreeMD"
+            ]
+          },
+          {
+            "path": "Tests/ThreeMDTests/DocumentDiagnosticTests.swift",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "2e695116d38bf6e2c6d035424497b11d39ac5019e30586c3f2db70043a192b27",
+            "entry_digest": "7a98c9e689e0e91d8376eef74a390811bc72db4e7d9ccff7d70c5ccf73e62b3b",
+            "owners": [
+              "ThreeMD"
+            ]
+          },
+          {
+            "path": "Tests/ThreeMDTests/DocumentEditingTests.swift",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "3feb80399acb689bc2e562e59a4147962c51bf9e292e9b5722011f3b6bfd58d1",
+            "entry_digest": "f7a550b37865b4a6f24eaf65b58f0316e8376a5241cf891c741b550c2791249e",
+            "owners": [
+              "ThreeMD"
+            ]
+          },
+          {
+            "path": "Tests/ThreeMDTests/DocumentFileCompositionTests.swift",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "88150d6de9b0b22addee0f2c9a29375712fa39d0237cb7abdc4bc08c09385ec0",
+            "entry_digest": "3512e42a4af2f41e977e3e0b769114773725b74ed9a608216b451b7612004305",
+            "owners": [
+              "ThreeMD"
+            ]
+          },
+          {
+            "path": "Tests/ThreeMDTests/DocumentIdentityTests.swift",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "f76d629b48272c12ca6ae0dd8c6e29b21e8f130fc2d0209161987e46dcb5aa72",
+            "entry_digest": "f0a72732942686227aea4475e263ea718c90287a11ea7212445739cd96615f93",
+            "owners": [
+              "ThreeMD"
+            ]
+          },
+          {
+            "path": "Tests/ThreeMDTests/DocumentStorageBoundsTests.swift",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "7f570e2bbb3a8f37105d83aa832138504e6c70d51d07ebf21d5c4edef431081a",
+            "entry_digest": "9242a7eed5a426f1221c6982aabfb127323500b7329e9acf5cedf0a56154a65e",
+            "owners": [
+              "ThreeMD"
+            ]
+          },
+          {
+            "path": "Tests/ThreeMDTests/DocumentStorageCompressionTests.swift",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "4247522c40389e1bb3037ac3518d281cc73f870e4735672d97e9f04fdf643f3f",
+            "entry_digest": "e31a6429d08a88ab810f3cd5b8cac6960bcf594ce2335eb22666c875eb6efe49",
+            "owners": [
+              "ThreeMD"
+            ]
+          },
+          {
+            "path": "Tests/ThreeMDTests/DocumentStorageDecimalTests.swift",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "a3810f620aa9194fc7cb92cc35682201477c0e61473b1a1921926450a046ac2c",
+            "entry_digest": "4be86843630e55d7f37bc792929d17718a346932a28dff6a1fb9fe4435e3d63e",
+            "owners": [
+              "ThreeMD"
+            ]
+          },
+          {
+            "path": "Tests/ThreeMDTests/DocumentStorageStructuredTests.swift",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "ae9d9d644c2296ab3785372b2bfed20a7b93980f900683f3d5e434b744467785",
+            "entry_digest": "34dcba291ba19de2d45e3e00facef80b90572fca5d077bc259bb01c7cce747ac",
+            "owners": [
+              "ThreeMD"
+            ]
+          },
+          {
+            "path": "Tests/ThreeMDTests/DocumentStorageTests.swift",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "24176ac7f7a51f8435310ee665c7597171d913c8b9785df355eb1b07efd2cf16",
+            "entry_digest": "f764abc2344dc3b1079390c4eb4c8e239b088dbd94eaef704fd21f36e8808bc3",
+            "owners": [
+              "ThreeMD"
+            ]
+          },
+          {
+            "path": "Tests/ThreeMDTests/ExtensionConformanceTests.swift",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "7ad45c6f47f6839313b191211b6ca9aeaf68a09e8b385e0bc42948c8ff4747fc",
+            "entry_digest": "c0b058448e53dec680e2eac8d854d0e24a7ef8c3feff45aa64a1585457e59840",
+            "owners": [
+              "ThreeMD"
+            ]
+          },
+          {
+            "path": "Tests/ThreeMDTests/HTMLRendererTests.swift",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "f8349f3d6aba96fac430ad03d035060123170c9265eb721e907fe5d53e41022d",
+            "entry_digest": "7eda0d6c49c14cb49b4006615fe1670cd0fb250edaa54e69a8ae422656103b22",
+            "owners": [
+              "ThreeMD"
+            ]
+          },
+          {
+            "path": "Tests/ThreeMDTests/InterchangeConformanceTests.swift",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "018806afc7c608c2e339661fef46e1cfefae718faabc122bc946bb539e31c221",
+            "entry_digest": "a1d1b5c6f4ba111fae7844aeff49b7c8a11c35bdeeb9bb3e92f41a4e196c839f",
+            "owners": [
+              "ThreeMD"
+            ]
+          },
+          {
+            "path": "Tests/ThreeMDTests/MarkdownRendererTests.swift",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "837dd57237f2b24dd4bc9d56f3dc8d20dee00c424b2d12be5b022edfe3e1975e",
+            "entry_digest": "cad06c00c2ee3b3752f5e9189f214e093e4e559cded8725309c55054f84f231c",
+            "owners": [
+              "ThreeMD"
+            ]
+          },
+          {
+            "path": "Tests/ThreeMDTests/ParseErrorMetadataTests.swift",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "7bc3af503e42fd99427b3c233b4efda47b2f5216985df5a3a7b389c3ac05fcba",
+            "entry_digest": "2c473a332b4700b651e16151f9b42340751941faf049eab53b9730fb2f7e22c4",
+            "owners": [
+              "ThreeMD"
+            ]
+          },
+          {
+            "path": "Tests/ThreeMDTests/ParserNumericTests.swift",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "2612d5c6db206bd10237afc2cfd51dc3804befa94db20d99cdfd20d44788ccbf",
+            "entry_digest": "a1df3cf9fa980b8c1faeffc0b870e22fd6c228787ab776690a31cb9749b5ffdf",
+            "owners": [
+              "ThreeMD"
+            ]
+          },
+          {
+            "path": "Tests/ThreeMDTests/ParserTests.swift",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "a51c22360464b1e7faddb9aecec5ef445e97a830853a17f6e026fe9ad6fc437d",
+            "entry_digest": "56954447c373b7606676da2ac2039631b1b6cff85229478238fea65c4ad2d18b",
+            "owners": [
+              "ThreeMD"
+            ]
+          },
+          {
+            "path": "docs/MIGRATION-2.1.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "51ec546dcc4052beeef0b1ee8a44ba080e078acf7ef16fb3719af84f267ffc2e",
+            "entry_digest": "41178fad3e4b4c8b421dbfb4022c77e1d0a6dc7475a8b97ce8113dc3a21a948c",
+            "owners": [
+              "@exact:delivery"
+            ]
+          },
+          {
+            "path": "docs/readme",
+            "kind": "non_file",
+            "mode": 0,
+            "payload_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "entry_digest": "f19a24b925ed0a87d27eb2cd4ad7ce05abae55c5f55ae384f171326ee71a6fd6",
+            "owners": [
+              "@exact:delivery"
+            ]
+          },
+          {
+            "path": "docs/readme/container-header.png",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "1588330aeaee994a9aac4e42cfe76870478f18b525fd015c2e18d5b59762bf72",
+            "entry_digest": "47c9f3824f72a93f9f9fe4bbf4fca18a31486831565344c0683ca4a5f9cb3856",
+            "owners": [
+              "@exact:delivery"
+            ]
+          },
+          {
+            "path": "docs/readme/corpus-bytes.png",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "b6bb9b0de7c54dff97171be7bc6ba05862882fa5cec67e61f9296fd7869c37a5",
+            "entry_digest": "5c331bc60ddd4ba7b362a31ed85af056e20e44706a84c00584bd225c85aac505",
+            "owners": [
+              "@exact:delivery"
+            ]
+          },
+          {
+            "path": "docs/readme/decode-time.png",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "ddc6377d3bf2a54e213bfd5b563aa1bd3566248841a5a79c553d19a70e1c6d3a",
+            "entry_digest": "6dd3461e365761d4de9ee2622659a606136705bb8d886b71ca8a5af0c008cbb6",
+            "owners": [
+              "@exact:delivery"
+            ]
+          },
+          {
+            "path": "docs/readme/examples.gif",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "1fea071951bac2badeab4d5b0f7e1e1c9dadb20ffa9fede8ebee32a6524478a4",
+            "entry_digest": "53d909a201fde71e558bc07ff286c6b12e573b00cc1470e41cf80b5364a62e4b",
+            "owners": [
+              "@exact:delivery"
+            ]
+          },
+          {
+            "path": "docs/readme/harbor.3md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "0ff9d0abcf4b4aad508ed4fbd066aca71b713faa7fe8242c10a446007d034da8",
+            "entry_digest": "07ba9ab296f8e6bf887899831ce494eb2df935d4c44fed5c60aa4395831fa04e",
+            "owners": [
+              "@exact:delivery"
+            ]
+          },
+          {
+            "path": "docs/readme/same-document.png",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "ea954aaf2637175695cf8c5bb2e48cef040f60796a4eaef8a697348912abc5d5",
+            "entry_digest": "35b062da99171c524fa57e44432e56ccf115a3cdb8bde1ea5576fd7e1cad49b2",
+            "owners": [
+              "@exact:delivery"
+            ]
+          },
+          {
+            "path": "docs/readme/size-ladder.png",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "3f9323959be6a63c6f02b7cefcbddd316ac31f83a2ad6f11d0cb462ca235908f",
+            "entry_digest": "114595039ba6664eb6da30e2c1c73e3a88cfa2c319c9f88288be39c9dcf9ab6f",
+            "owners": [
+              "@exact:delivery"
+            ]
+          },
+          {
+            "path": "docs/readme/size-ratio.png",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "b1733e001e09ca854447447c5fc2e0694260764d58008b763bd316b7e919b6bf",
+            "entry_digest": "10cc547c5cf60b9574988879412ac52b232baa7c9aef344a76fb72a5f39fa2e5",
+            "owners": [
+              "@exact:delivery"
+            ]
+          },
+          {
+            "path": "docs/readme/sizes.gif",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "43dbc78d787a8fc9d9515b7308ab08bf7b390e64d8a1111df4d54eaef81a278c",
+            "entry_digest": "9dd57df8a6bb65faecbe8906c4a9b7c8ac776f9eb95ecb473453a9946609b3d2",
+            "owners": [
+              "@exact:delivery"
+            ]
+          },
+          {
+            "path": "docs/readme/small-documents.png",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "f67312b3ceef4f4b610f652d9d43b792bc767e4d9d0ac9d9084ed0f5070fed2e",
+            "entry_digest": "801137686076431da90dd039d3c23821d38f38448b54dc5dc22aa82ae429709d",
+            "owners": [
+              "@exact:delivery"
+            ]
+          },
+          {
+            "path": "docs/readme/z-axis.gif",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "236e5ef5207f5ee574e65e8b9e96dd687a27b374885fd32a82cd800b5c9a011d",
+            "entry_digest": "72d4a1d39cbcf6b05c47602a5c564ac5353b30d182aa26e865f43d89a736fa7d",
+            "owners": [
+              "@exact:delivery"
+            ]
+          },
+          {
+            "path": "js/src/storage.ts",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "b469dd465d2d1dc07043f48cdd70ed8356e1b217f5c725e3d05d0da2364f5e97",
+            "entry_digest": "56f80a2f684462c452181c8565b38805c4f092add9b8dbc87a19c166a7cd2e56",
+            "owners": [
+              "ThreeMD"
+            ]
+          },
+          {
+            "path": "js/src/structured.ts",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "e7da96ba835d9d133a1d52514b8317cfb2892822b1770b9abd2f0c4e6eb6d4c3",
+            "entry_digest": "b514ee0d705cd65f8452a9bf5ba02aa960e78d5b31d851bf363762734e909e2e",
+            "owners": [
+              "ThreeMD"
+            ]
+          },
+          {
+            "path": "js/test",
+            "kind": "non_file",
+            "mode": 0,
+            "payload_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "entry_digest": "c3bfb8688e03109f290dbe233378d8a546414b494f9a10df238eb2235f7fface",
+            "owners": [
+              "ThreeMD"
+            ]
+          },
+          {
+            "path": "js/test/composition.test.ts",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "754419346c59ab2dc8eae77d51442758f96d6d36db8d3d9268a8d319f611b393",
+            "entry_digest": "6496288d3108b66bedaab7c168c2abc4e2005b9822bd18d8ecc89767c8401a2c",
+            "owners": [
+              "ThreeMD"
+            ]
+          },
+          {
+            "path": "js/test/conformance.test.ts",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "be6c2b29058074ff02ec173c8e0eb6e4d4dc2a68980c2a18de98d13496ccd6f5",
+            "entry_digest": "171f491a7502b3063ff5fd264c97314804e1b2155cbc12f92641902b96a6f5d6",
+            "owners": [
+              "ThreeMD"
+            ]
+          },
+          {
+            "path": "js/test/editing.test.ts",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "683cb0f100b2805f5ab8ff69691e66b06f8be05d01b37a2415f9f77e459cd486",
+            "entry_digest": "c5674f9d19f63deb0be6ba8970e20b7d4beb356e78d7c3c739d51dc65a3f5bf2",
+            "owners": [
+              "ThreeMD"
+            ]
+          },
+          {
+            "path": "js/test/extensions.test.ts",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "f69ad3c22698713d5368a166fc0946f45aac7e93e9fcbcd9edc65a6e742374aa",
+            "entry_digest": "a8ce7aba345b65991bd5d713272b00734a5ba9cb3468f80d5ded9b262e5828bf",
+            "owners": [
+              "ThreeMD"
+            ]
+          },
+          {
+            "path": "js/test/file-composition.test.ts",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "81152001733bf20d9d1e1df7d8c4b93e80032db473d6adbef41548da78911fe7",
+            "entry_digest": "8d792dd35267560b672193de6ac862e93d749d182addf47a5b1c01d3858b9adb",
+            "owners": [
+              "ThreeMD"
+            ]
+          },
+          {
+            "path": "js/test/interchange-adapter.test.ts",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "dd258bc67ea3e78d654021179e94e20ac94a851cd8d3a0be11a6065f73d6b195",
+            "entry_digest": "d6d129271ae3b0b7098df36f4f3c8a4e27796347b1a9f66b39a9c2b93f4750c5",
+            "owners": [
+              "ThreeMD"
+            ]
+          },
+          {
+            "path": "js/test/interchange.test.ts",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "8eeb7378e6fc77a7c277be3f1094294724470cf4d88906534bd05fe03c3429e2",
+            "entry_digest": "6cd4fb876f214566c6ca1fdca51e6d7d11eeb178f1dca53f4e0bdea3ae3d4d8a",
+            "owners": [
+              "ThreeMD"
+            ]
+          },
+          {
+            "path": "js/test/links.test.ts",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "35f9743413b196e6d78e5d66e7e112588a49dc93f8507ec57f1526bf4f0e89d1",
+            "entry_digest": "047e372f273975ba4613783be53d920c0af0d26002640106b874a5b4aeadfaab",
+            "owners": [
+              "ThreeMD"
+            ]
+          },
+          {
+            "path": "js/test/storage.test.ts",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "03cd80d80d85701d985c169ca78a88cf4b69984a92962d4ce90fe9b3c47b6c88",
+            "entry_digest": "83f2cb976cfa13b446aa064b8a246a56b8050e864f30af512e22546575f22b22",
+            "owners": [
+              "ThreeMD"
+            ]
+          },
+          {
+            "path": "js/test/structured.test.ts",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "45dacdc36809bdafa22083ab27426cf73881dcfd6c0efbbb37c9d5da76861ca9",
+            "entry_digest": "05832a2116962adc610cb22c60ba5fec24819e56065c7e2be096841ffe63a297",
+            "owners": [
+              "ThreeMD"
+            ]
+          },
+          {
+            "path": "rust/src/storage.rs",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "6a546bb27a197d4762bbe914b68904d44664d0aa4c46d1c97a8b5e52676f367a",
+            "entry_digest": "045a2d76ede69eea6fb2c413876a6ffff3513e8b82fc89c3cbaf307af94a731b",
+            "owners": [
+              "ThreeMD"
+            ]
+          },
+          {
+            "path": "rust/src/structured.rs",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "de2c828eda9db79cbcc807e5160f3bbf6a511094313bcfcc55f04a2ad5d9ab13",
+            "entry_digest": "69d0688a27086710745f23193333a13b027a6c8de5721b82e07b2f6d6c28df2a",
+            "owners": [
+              "ThreeMD"
+            ]
+          },
+          {
+            "path": "rust/tests",
+            "kind": "non_file",
+            "mode": 0,
+            "payload_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "entry_digest": "6947244dd20500b006e0a45c696cf90c793544a599ee44d7d0f05a6dca87cbc5",
+            "owners": [
+              "ThreeMD"
+            ]
+          },
+          {
+            "path": "rust/tests/conformance.rs",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "badc2b2b515b6839bb00581d55c56c68f14fa0733d508ee5f00516daf590adea",
+            "entry_digest": "76b4de45340dd828c8132c863f0181cd4d89ead28028e53e1573da94758e10e6",
+            "owners": [
+              "ThreeMD"
+            ]
+          },
+          {
+            "path": "rust/tests/editing.rs",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "a528bec09714489be7abf993d083f309cd20acd38245a9062146d6706ba1cc38",
+            "entry_digest": "4183c118dc2ef5177eff1d68b26fd1e9bd389ec61aa1bae6b43fc61c42e04eaa",
+            "owners": [
+              "ThreeMD"
+            ]
+          },
+          {
+            "path": "rust/tests/extensions.rs",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "babbe84d039bc097356a339f0e7b3ee3ca86286f5a0db7846ed74bf8a11ebd5d",
+            "entry_digest": "fd118de516f4ecbf47e868195e11b5f206fc391dfc46d4ff65c82e586e3d653b",
+            "owners": [
+              "ThreeMD"
+            ]
+          },
+          {
+            "path": "rust/tests/file_composition.rs",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "1b6d48b06da33feec061437a5f2b1297b627c9ebb228b62888df96cf10ad98db",
+            "entry_digest": "f8771d78eac3751548892c83c8583623194fc8dbe1b1832fc1d12ce7f4bb8e53",
+            "owners": [
+              "ThreeMD"
+            ]
+          },
+          {
+            "path": "rust/tests/interchange.rs",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "621de9c595854a353379986531b36904c0be7b35dc9d4f48f346cd298669621a",
+            "entry_digest": "3649f2faae2285f92e6ac15d23045816558b4f2b5e78e38f35a1cb7c16075537",
+            "owners": [
+              "ThreeMD"
+            ]
+          },
+          {
+            "path": "rust/tests/structured.rs",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "fb7f53c2263579b5486d7243c148040447fe2e01b306a7fb506a5c66d0e3c739",
+            "entry_digest": "c16b27bf2b78e0c98afaaf1fb08589a7e1b9239214bbc185cb12a1d9f4eb2626",
+            "owners": [
+              "ThreeMD"
+            ]
+          },
+          {
+            "path": "rust/tests/structured_memory.rs",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "37be07943bfd111dc3f964ecb9633e87d9851f04ea3576ae5940f4f49fc2ab02",
+            "entry_digest": "6f05c0999dfddb229ac9e3a351f577a406a13a0dc585975a6379125b815406ac",
+            "owners": [
+              "ThreeMD"
+            ]
+          },
+          {
+            "path": "specs/ThreeMD",
+            "kind": "non_file",
+            "mode": 0,
+            "payload_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "entry_digest": "df4c1499e2bb2044a5e5c5a69e0dbb8f5035091cb3f9fb05c42deccd82b52746",
+            "owners": [
+              "ThreeMD"
+            ]
+          },
+          {
+            "path": "specs/ThreeMD/ThreeMD.spec.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "25c38c32074cb4617a7a085bfcb2df14cbff6d25c399e131a13438abc424e980",
+            "entry_digest": "1d6d2c6036a316537b17269dd395365280bd5f67cc42f43110079c059f45cebd",
+            "owners": [
+              "ThreeMD"
+            ]
+          },
+          {
+            "path": "specs/ThreeMD/context.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "89a4cb002c0f601568612ddacb6063565a30e8e1dd988475d046a7898876cd90",
+            "entry_digest": "2fd0439972aab29a4af392dd8f99075edebe56154605318d9c4b21250c7fa1ce",
+            "owners": [
+              "ThreeMD"
+            ]
+          },
+          {
+            "path": "specs/ThreeMD/history/add-a-structured-binary-document-payload-kind-2-to-threemd-2-1-in-swift-typescript-and-rust-with-fast-checksums-cli.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "76eeba46e880b866d3346eebaf8751c887666685863f8784f89e8ab2b89265b7",
+            "entry_digest": "141804b4f4986b37b96406ca6adb507ece40ef6f9d33e185b9bcf464beb80755",
+            "owners": [
+              "ThreeMD"
+            ]
+          },
+          {
+            "path": "specs/ThreeMD/history/add-gdscript-as-a-fourth-supported-threemd-language-a-godot-4-addon-that-parses-serializes-stores-composes-and-edits.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "807f708b1ec1b3c1810626685284b5865b750521cfcb4b7f5a1ad06cc16e0b4d",
+            "entry_digest": "6a5bf9d22619930d8476982c0f34d1050bf8a218b0d6ae753ec16dcb1995b2dd",
+            "owners": [
+              "ThreeMD"
+            ]
+          },
+          {
+            "path": "specs/ThreeMD/history/make-3md-the-agent-ready-superset-of-markdown-with-public-benchmarks-and-a-rendering-safe-guarantee.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "6947dc35e8b8e7c19f8d6a5e0c93ec577ee6e0508858b81c1d9350dcbe784d23",
+            "entry_digest": "f591fd9192c58e4e7c17345c1e4c6d0f38ba6176894a2304d9ab737c3be1bce1",
+            "owners": [
+              "ThreeMD"
+            ]
+          },
+          {
+            "path": "specs/ThreeMD/history/remove-the-absolute-storage-size-ceilings-so-a-1-gb-5-gb-or-any-document-the-process-can-hold-is-parsed-and-saved-in.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "968268aecca8d55d2cb2809b2c59ef77480396a7df747938292d4eb21b6fc22f",
+            "entry_digest": "352670073979949e75629e61382d7f3cdd1ddd26e49a11bcf79ac39a8e295835",
+            "owners": [
+              "ThreeMD"
+            ]
+          },
+          {
+            "path": "specs/ThreeMD/requirements.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "0fb93bc5ba23ceac033b0b3ec623e13b37bd071f6a14094cdb1c45f7f434ee9a",
+            "entry_digest": "e0e3a47e40058388d712d299effd9ddb739595d2c415298484475b9ffdce8bf4",
+            "owners": [
+              "ThreeMD"
+            ]
+          },
+          {
+            "path": "specs/ThreeMD/tasks.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "25527cfc8e6aa4a564ca4181acef649ba2b2de243c75d0c25eee3c6450abcd23",
+            "entry_digest": "cc511b6615d6e97cb3ca70b30f3ddc803bda4a01bba073f4f59c4bc3f9cabfa9",
+            "owners": [
+              "ThreeMD"
+            ]
+          },
+          {
+            "path": "specs/ThreeMD/testing.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "63a3951a304717f46d6b949a18223980dfbb8e78f224712cf92275128f318419",
+            "entry_digest": "7acf3d036f02669b344bd8da900e602514a99e776d82e5228db9557dda2e889a",
+            "owners": [
+              "ThreeMD"
+            ]
+          }
+        ]
+      },
+      "passed": true,
+      "commands": [
+        {
+          "command": "specsync check --spec ThreeMD",
+          "success": true,
+          "exit_code": 0
+        }
+      ],
+      "requirement_ids": [
+        "REQ-ThreeMD-049"
+      ]
+    }
+  ]
+}

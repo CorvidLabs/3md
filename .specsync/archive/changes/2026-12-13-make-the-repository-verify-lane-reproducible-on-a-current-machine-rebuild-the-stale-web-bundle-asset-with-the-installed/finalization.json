@@ -1,0 +1,12 @@
+{
+  "schema_version": 2,
+  "change_id": "make-the-repository-verify-lane-reproducible-on-a-current-machine-rebuild-the-stale-web-bundle-asset-with-the-installed",
+  "implementation_commit": "6a434a235f61e80dc305a4f9c0a94afa1c4e290c",
+  "implementation_tree": "98009fd016d34c97709d6928112f763ea95cbf39",
+  "contract_digest": "96b5817007b2bfbbd1ef2e957c1cfbca5f899113051c6820f21697f3c2825e73",
+  "workspace_digest": "4a8d5415e883add5963cb01708429d9c24827a95c7822b689fd6913c3d00c61a",
+  "closing_digest": "aa37167a3af2d3aca8d6d65e4d1bc90d9db5ac04875e4dfdf255587f4c683584",
+  "review_digest": "43b99ddeae6897f835ef7c8e85c3dcf88412ef80948b5313f6c91a918d26ab23",
+  "finalization_digest": "579f3eba4aa83eca99a4746fdf2f8b7d6bc71f4d80acc08a5a6d1fc69c8ded7c",
+  "timestamp": 1797183940
+}

@@ -1,0 +1,12 @@
+{
+  "schema_version": 2,
+  "change_id": "document-viewer-examples-and-supported-file-folder-and-github-opening-workflows",
+  "implementation_commit": "2f51069c139efa204ad83fde15ff5f1795c25540",
+  "implementation_tree": "90b7a9d48260e3517f56a09fffde17b687163adb",
+  "contract_digest": "15696a49a060f43344e43fcc830ce7413d265cda61d9031e33750ef073f6d590",
+  "workspace_digest": "de7291ca2b0609662d935de727cb5c9fac93b1c739e91ef7576aa9d790f4a0c4",
+  "closing_digest": "8714ff4410e07bfe0690c91a504955484fae35356754fccaef1ec603e04ad614",
+  "review_digest": "3facfa8e526208af7dda5a814981e57a999e6bf483ad0b2a9beb2ed3381f402f",
+  "finalization_digest": "02fea67b80b70ad98cf48ea0f453b034222c77ad83e2771da0067de0adb5abaf",
+  "timestamp": 1797183763
+}

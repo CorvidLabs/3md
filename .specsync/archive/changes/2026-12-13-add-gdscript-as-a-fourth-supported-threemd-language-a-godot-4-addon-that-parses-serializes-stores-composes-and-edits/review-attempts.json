@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "reviews": [
+    {
+      "schema_version": 2,
+      "change_id": "add-gdscript-as-a-fourth-supported-threemd-language-a-godot-4-addon-that-parses-serializes-stores-composes-and-edits",
+      "reviewer": "0xLeif",
+      "provenance": {
+        "schema_version": 1,
+        "provider": "github_actions_check",
+        "required_check": "SpecSync scoped review"
+      },
+      "verdict": "pass",
+      "implementation_commit": "f4e3c744866ddd924ba9c5666d2103b2c634603e",
+      "contract_digest": "ed0d6c20aa97f9ac863a37f1fcc49aa0606f5c094c7c5e753f3361e73a8e6347",
+      "execution_digest": "8a6668a127d5205daf7d242e1b7d156db39e6c34695663894d1e7a494845810d",
+      "workspace_digest": "f523a46e1e59fb8b864bdb5e6436118495fa93e095ef714888173fd399dd6e96",
+      "timestamp": 1797184568
+    }
+  ]
+}

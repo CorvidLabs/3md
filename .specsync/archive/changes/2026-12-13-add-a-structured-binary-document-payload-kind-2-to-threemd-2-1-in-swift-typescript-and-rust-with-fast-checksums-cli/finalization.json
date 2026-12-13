@@ -1,0 +1,12 @@
+{
+  "schema_version": 2,
+  "change_id": "add-a-structured-binary-document-payload-kind-2-to-threemd-2-1-in-swift-typescript-and-rust-with-fast-checksums-cli",
+  "implementation_commit": "c2ce25676169ed2de0eeb68282adcf99ea0c518a",
+  "implementation_tree": "55e5ff272b34d1a14fe4686afa155c1bc3cb1a55",
+  "contract_digest": "36c824610038a91bec1a82682d8679bb9ce2f2a677494de36d3b068d729a0363",
+  "workspace_digest": "34332cff1617f680a4324071e7a0447065e581c24e2204fc0c28d2a4799c965d",
+  "closing_digest": "4ae24227e7f05146dbdc89adada5d006459a6e58ccbf276a021bd748e578aaf2",
+  "review_digest": "eafdd5eea4308932f0428c13cf191ffe41d8fe82af4575acc8c730180897975c",
+  "finalization_digest": "6737165ae8c507230da67f1e95c83ea59cdfb0d93ea36e8987c554549cda15a9",
+  "timestamp": 1797184292
+}

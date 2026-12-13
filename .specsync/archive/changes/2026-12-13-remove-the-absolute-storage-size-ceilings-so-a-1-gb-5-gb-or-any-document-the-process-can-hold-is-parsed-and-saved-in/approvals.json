@@ -1,0 +1,69 @@
+{
+  "approvals": [
+    {
+      "gate": "definition",
+      "actor": "0xLeif",
+      "timestamp": 1797184706,
+      "digest": "d63076f9859f67afa18b72abe64dcca7ff3bbb0fc17731e1226caafaad2cb78b",
+      "note": "Approved by 0xLeif at the Chough gate \"Scope approval (archive sweep) of the merged ceilings change remove-the-absolute-storage-size-ceilings-so-a-1-gb-5-gb-or-any-document-the-process-can-hold-is-parsed-and-saved-in (PR #73)\": \"you need to finish the chough stages and archive it and also archive the spec-sync changes too\" (pi chat 01a26b65-77ba-7294-bee8-bbb1fe537106, 2026-12-13T17:42 MST). Relayed and recorded by Qwen4-35B-A3B-oQ6e-mtp via pi at 2026-12-13T17:58:25Z through chough gate record 0f2c4cd2c605; a relayed claim, not authenticated.",
+      "approved_scope": {
+        "schema_version": 1,
+        "change_id": "remove-the-absolute-storage-size-ceilings-so-a-1-gb-5-gb-or-any-document-the-process-can-hold-is-parsed-and-saved-in",
+        "title": "Remove the absolute storage size ceilings so a 1 GB, 5 GB, or any document the process can hold is parsed and saved in Swift, TypeScript, and Rust. Callers may still set a lower limit. Length and count integers grow past 256 MB. Coordinate integers stay at 4 bytes.",
+        "description": "Remove the absolute storage size ceilings so a 1 GB, 5 GB, or any document the process can hold is parsed and saved in Swift, TypeScript, and Rust. Callers may still set a lower limit. Length and count integers grow past 256 MB. Coordinate integers stay at 4 bytes.",
+        "kind": "feature",
+        "affected_specs": [
+          "ThreeMD"
+        ],
+        "affected_paths": [
+          "README.md",
+          "SPEC.md",
+          "Sources/ThreeMD/DocumentStorage.swift",
+          "Sources/ThreeMD/DocumentStorageCodec.swift",
+          "Sources/ThreeMD/DocumentStorageStructured.swift",
+          "Tests/ThreeMDTests",
+          "docs/MIGRATION-2.1.md",
+          "docs/readme",
+          "js/src/storage.ts",
+          "js/src/structured.ts",
+          "js/test",
+          "rust/src/storage.rs",
+          "rust/src/structured.rs",
+          "rust/src/structured.rs",
+          "rust/tests",
+          "specs/ThreeMD"
+        ],
+        "no_spec_change": false,
+        "no_spec_change_rationale": null,
+        "acceptance_criteria": [
+          "Default limits parse and save a document larger than 64 MiB, including a real 1 GB round trip and a 5 GB limit value, as text and as kind 2. Non-positive limits are still rejected. Callers can still set a lower limit. Small kind-2 files stay byte-identical. Coordinate integers stay 4 bytes. A length above 256 MB uses a longer integer. CI does not allocate 1 GB or 5 GB."
+        ],
+        "dependencies": [],
+        "supersedes": [],
+        "answers": {
+          "architecture_risk": "yes",
+          "constraints": "none — archive sweep of merged work (PR #73)",
+          "public_contract": "yes"
+        }
+      },
+      "approved_delta_digests": {
+        "ThreeMD": "a4678c2eef5391f040cf905e547d74bfbd3a119222a6ab652465ad1ad9942cc1"
+      },
+      "approved_delta_bases": {},
+      "relayed_by": {
+        "decided_by": "0xLeif",
+        "words": "you need to finish the chough stages and archive it and also archive the spec-sync changes too",
+        "where": "pi chat 01a26b65-77ba-7294-bee8-bbb1fe537106, 2026-12-13T17:42 MST",
+        "recorded_by": "Qwen4-35B-A3B-oQ6e-mtp via pi"
+      }
+    },
+    {
+      "gate": "finalization",
+      "actor": "specsync:finalization",
+      "timestamp": 1797184786,
+      "digest": "0ecf05ff8589ddd79daba980e4cd1b3499217bb58f31d71eb915d382c0f7d4f0",
+      "note": "Same-PR finalization closing digest"
+    }
+  ],
+  "reopenings": []
+}

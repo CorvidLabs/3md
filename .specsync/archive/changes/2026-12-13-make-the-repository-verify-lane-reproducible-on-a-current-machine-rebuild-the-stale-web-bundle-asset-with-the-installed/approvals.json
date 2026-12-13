@@ -1,0 +1,44 @@
+{
+  "approvals": [
+    {
+      "gate": "definition",
+      "actor": "leif",
+      "timestamp": 1797176404,
+      "digest": "96b5817007b2bfbbd1ef2e957c1cfbca5f899113051c6820f21697f3c2825e73",
+      "note": "relayed=pi chat; decided-by=leif; words=Yes — both, separate PR (Recommended); where=pi chat 01a26b65-77ba-7294-bee8-bbb1fe537106, message 66f14ec8 (toolResult of ask_user_question), 2026-12-13T15:37:32Z; recorded-by=pi agent, model Qwen4-35B-A3B-oQ6e-mtp; note=Approves the change definition: rebuild the stale web bundle asset with the installed Bun and commit it (explicit override of the do-not-commit-bundle note for this artifact), and correct the js Unicode-skew test's runtime-conditional premise. Delivered as a separate PR, not mixed into perf PR #102.",
+      "approved_scope": {
+        "schema_version": 1,
+        "change_id": "make-the-repository-verify-lane-reproducible-on-a-current-machine-rebuild-the-stale-web-bundle-asset-with-the-installed",
+        "title": "Make the repository verify lane reproducible on a current machine: rebuild the stale web bundle asset with the installed Bun (Leif approved committing this bundle artifact) and correct the js Unicode-skew test's runtime-conditional premise so it asserts the library's pinned unicode-normalization behavior instead of branching on the runtime's Unicode version",
+        "description": "Make the repository verify lane reproducible on a current machine: rebuild the stale web bundle asset with the installed Bun (Leif approved committing this bundle artifact) and correct the js Unicode-skew test's runtime-conditional premise so it asserts the library's pinned unicode-normalization behavior instead of branching on the runtime's Unicode version",
+        "kind": "bug_fix",
+        "affected_specs": [],
+        "affected_paths": [
+          "js/test/structured.test.ts",
+          "web/assets/three-md.js"
+        ],
+        "no_spec_change": true,
+        "no_spec_change_rationale": "The fix changes no format behavior, public API, or library contract: it refreshes a generated bundle artifact to match its unchanged source and corrects a test expectation whose runtime-version conditional mis-models where the NFC behavior comes from (the pinned dependency, not the runtime). Both failures are environment drift documented in PR #102; js/, web/ and element/ are otherwise untouched.",
+        "acceptance_criteria": [
+          "On a machine with the installed Bun 1.3.14, the full verify lane (lint, build, Swift tests, js, rust, interchange, element-bundle, editor) completes green: the js suite passes with the Unicode-skew test asserting the pinned dependency's behavior, and the element-bundle drift check passes against the refreshed committed asset. No conformance fixture, library behavior, or API changes."
+        ],
+        "dependencies": [],
+        "supersedes": [],
+        "answers": {
+          "architecture_risk": "no",
+          "public_contract": "no"
+        }
+      },
+      "approved_delta_digests": {},
+      "approved_delta_bases": {}
+    },
+    {
+      "gate": "finalization",
+      "actor": "specsync:finalization",
+      "timestamp": 1797183940,
+      "digest": "aa37167a3af2d3aca8d6d65e4d1bc90d9db5ac04875e4dfdf255587f4c683584",
+      "note": "Same-PR finalization closing digest"
+    }
+  ],
+  "reopenings": []
+}

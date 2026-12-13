@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "reviews": [
+    {
+      "schema_version": 2,
+      "change_id": "stabilize-viewer-canvas-resizing-and-webgl-context-recovery",
+      "reviewer": "0xLeif",
+      "provenance": {
+        "schema_version": 1,
+        "provider": "github_actions_check",
+        "required_check": "SpecSync scoped review"
+      },
+      "verdict": "pass",
+      "implementation_commit": "cba5a2894cd038c74110bc59a347dfa9cc5e9879",
+      "contract_digest": "5a8d804bd8dfc53eff71bfb3730f3f1d2d69f478fa86df116d24bb2ba58727d4",
+      "execution_digest": "9d6a2ac852399164fcdc72a7c05cf63b98d7ad19da8a301afbab616d1bf11d0e",
+      "workspace_digest": "de7291ca2b0609662d935de727cb5c9fac93b1c739e91ef7576aa9d790f4a0c4",
+      "timestamp": 1797183516
+    },
+    {
+      "schema_version": 2,
+      "change_id": "stabilize-viewer-canvas-resizing-and-webgl-context-recovery",
+      "reviewer": "0xLeif",
+      "provenance": {
+        "schema_version": 1,
+        "provider": "github_actions_check",
+        "required_check": "SpecSync scoped review"
+      },
+      "verdict": "pass",
+      "implementation_commit": "dd71cf800f47e91e1c613e21a0660a45471741e7",
+      "contract_digest": "5a8d804bd8dfc53eff71bfb3730f3f1d2d69f478fa86df116d24bb2ba58727d4",
+      "execution_digest": "9d6a2ac852399164fcdc72a7c05cf63b98d7ad19da8a301afbab616d1bf11d0e",
+      "workspace_digest": "c81b8c71eff4ed6cd156c91e8e9a0b66833ff7759bc4d2550d131c62a35304b7",
+      "timestamp": 1797183995
+    }
+  ]
+}

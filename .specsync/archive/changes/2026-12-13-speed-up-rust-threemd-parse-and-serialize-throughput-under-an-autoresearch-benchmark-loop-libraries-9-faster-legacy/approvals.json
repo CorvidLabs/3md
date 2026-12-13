@@ -1,0 +1,56 @@
+{
+  "approvals": [
+    {
+      "gate": "definition",
+      "actor": "0xLeif",
+      "timestamp": 1797184881,
+      "digest": "bcec3ef35c696821fae4d3e9dcb43892545397eaaf152305498eb4903db6468f",
+      "note": "Approved by 0xLeif at the Chough gate \"Scope approval (archive sweep) of the merged perf change (PR #102, LIBRARIES-9)\": \"you need to finish the chough stages and archive it and also archive the spec-sync changes too\" (pi chat 01a26b65-77ba-7294-bee8-bbb1fe537106, 2026-12-13T17:42 MST). Relayed and recorded by Qwen4-35B-A3B-oQ6e-mtp via pi at 2026-12-13T18:01:20Z through chough gate record 9979955be30d; a relayed claim, not authenticated.",
+      "approved_scope": {
+        "schema_version": 1,
+        "change_id": "speed-up-rust-threemd-parse-and-serialize-throughput-under-an-autoresearch-benchmark-loop-libraries-9-faster-legacy",
+        "title": "Speed up Rust threemd parse and serialize throughput under an autoresearch benchmark loop (LIBRARIES-9): faster legacy parse, kind-2 decode, text and kind-2 encode with byte-identical conformance",
+        "description": "Speed up Rust threemd parse and serialize throughput under an autoresearch benchmark loop (LIBRARIES-9): faster legacy parse, kind-2 decode, text and kind-2 encode with byte-identical conformance",
+        "kind": "feature",
+        "affected_specs": [
+          "ThreeMD"
+        ],
+        "affected_paths": [
+          "scripts/bench/"
+        ],
+        "no_spec_change": false,
+        "no_spec_change_rationale": null,
+        "acceptance_criteria": [
+          "A local Rust benchmark harness measures legacy parse, kind-2 decode, text encode and kind-2 encode throughput over the performance-gate inputs (synthetic-2000, sculpt-4096, Examples corpus). Kept runs show sustained throughput improvement over the recorded baseline, and the full Rust conformance and interchange test suites pass unchanged, proving conformance output stays byte-identical."
+        ],
+        "dependencies": [],
+        "supersedes": [],
+        "answers": {
+          "architecture_risk": "no",
+          "constraints": "Public API and frozen 1.0 text grammar stay unchanged. Conformance and interchange fixtures must stay byte-identical. No benchmark overfitting: the benchmark inputs are the committed perf-gate generators. Each kept change must be a principled optimization, not input-specific shortcuts.",
+          "public_contract": "no"
+        }
+      },
+      "approved_delta_digests": {
+        "ThreeMD": "b72607245038da538484eba6b8e096320232f8ef362515d02c23199aca56e78d"
+      },
+      "approved_delta_bases": {
+        "ThreeMD: REQUIREMENT REQ-ThreeMD-046": "49a774f1f2da8f62603e7086c4f4ae462afeebbc7d9f39bb33539a2674a4d6d8"
+      },
+      "relayed_by": {
+        "decided_by": "0xLeif",
+        "words": "you need to finish the chough stages and archive it and also archive the spec-sync changes too",
+        "where": "pi chat 01a26b65-77ba-7294-bee8-bbb1fe537106, 2026-12-13T17:42 MST",
+        "recorded_by": "Qwen4-35B-A3B-oQ6e-mtp via pi"
+      }
+    },
+    {
+      "gate": "finalization",
+      "actor": "specsync:finalization",
+      "timestamp": 1797184940,
+      "digest": "b83ff416e9f54ee712424044b283d3568a93a64e8419c5ede686231bb0e1af50",
+      "note": "Same-PR finalization closing digest"
+    }
+  ],
+  "reopenings": []
+}
