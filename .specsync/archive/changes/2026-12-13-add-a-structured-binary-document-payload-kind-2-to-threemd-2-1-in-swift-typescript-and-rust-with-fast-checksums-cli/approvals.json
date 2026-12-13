@@ -64,6 +64,13 @@
         "ThreeMDCLI": "24bab84792ebd38e5e2eeb5fc4649d0629b4305cb3624addff4ed421a78ae3a1",
         "ThreeMDElement": "30a3dca42281afe9f62550f7e638bd737a3b410e27f47e2783cecb10b55cc849"
       }
+    },
+    {
+      "gate": "finalization",
+      "actor": "specsync:finalization",
+      "timestamp": 1797184291,
+      "digest": "4ae24227e7f05146dbdc89adada5d006459a6e58ccbf276a021bd748e578aaf2",
+      "note": "Same-PR finalization closing digest"
     }
   ],
   "reopenings": []
