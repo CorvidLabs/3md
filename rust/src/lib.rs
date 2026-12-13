@@ -826,31 +826,62 @@ fn parse_body<'a>(
     for (offset, &raw) in lines.iter().enumerate() {
         context.check()?;
         let line_number = body_start_line + offset;
-        let trimmed = trim_whitespace(raw);
 
         // A directive must begin at column 0 and sit outside a fenced code
         // block, so a `@plane` line inside ``` or ~~~ (or indented as a code
         // block) is body text, not a new plane.
+        //
+        // Every test below is a prefix test on the leading-trimmed line, and
+        // a line whose first byte is an ASCII non-whitespace byte has an
+        // unchanged leading trim (the only ASCII foundation whitespace
+        // members are space and tab; multibyte members cannot hide behind an
+        // ASCII byte). Ordinary body lines therefore dispatch on one byte and
+        // never pay for a trim; the full trim is computed only where a test
+        // can actually succeed.
         let mut is_directive = false;
-        if let Some(open) = fence {
-            // A char array would match any one of its characters (the &[char]
-            // Pattern semantics), so compare against the literal marker.
-            let closing: &str = if open == '`' { "```" } else { "~~~" };
-            if trimmed.starts_with(closing) {
-                fence = None;
+        match raw.as_bytes().first() {
+            None => {} // An empty line fails every test and is body text.
+            Some(&b) if b.is_ascii() && b != b' ' && b != b'\t' => match (fence, b) {
+                (Some(open), b'`') | (Some(open), b'~') => {
+                    // A char array would match any one of its characters (the
+                    // &[char] Pattern semantics), so compare against the
+                    // literal marker.
+                    let closing: &str = if open == '`' { "```" } else { "~~~" };
+                    if raw.starts_with(closing) {
+                        fence = None;
+                    }
+                }
+                (None, b'`') | (None, b'~') => fence = fence_character(raw),
+                (None, b'@') => {
+                    // The directive test requires a leading '@', so the old
+                    // space/tab guards could never reject a line this test
+                    // accepts.
+                    is_directive = starts_plane_directive(raw);
+                }
+                _ => {}
+            },
+            Some(_) => {
+                // The first byte could be leading foundation whitespace
+                // (or hide it as a multibyte member), so trim before testing.
+                let trimmed = trim_whitespace(raw);
+                if let Some(open) = fence {
+                    let closing: &str = if open == '`' { "```" } else { "~~~" };
+                    if trimmed.starts_with(closing) {
+                        fence = None;
+                    }
+                } else if let Some(opened) = fence_character(trimmed) {
+                    fence = Some(opened);
+                }
+                // starts_plane_directive cannot hold: the line does not begin
+                // with '@'.
             }
-        } else if let Some(opened) = fence_character(trimmed) {
-            fence = Some(opened);
-        } else if starts_plane_directive(raw) {
-            // The directive test requires a leading '@', so the old
-            // space/tab guards could never reject a line this test accepts.
-            is_directive = true;
         }
 
         if !is_directive {
             buffer.push(raw);
             continue;
         }
+        let trimmed = trim_whitespace(raw);
 
         if let Some(flushed) = pending.take() {
             let body = collapse(source, &buffer).unwrap_or_default();
