@@ -232,7 +232,6 @@ impl std::error::Error for ParseError {}
 
 // MARK: - Lexing helpers
 
-
 /// Foundation's horizontal whitespace set, including U+200B and excluding
 /// newlines and U+FEFF. Rust's `char::is_whitespace` differs from this set.
 fn is_foundation_whitespace(character: char) -> bool {
@@ -325,7 +324,10 @@ fn starts_plane_directive(line: &str) -> bool {
     const DIRECTIVE: &str = "@plane";
     line.as_bytes().first() == Some(&b'@')
         && line.starts_with(DIRECTIVE)
-        && line.as_bytes().get(DIRECTIVE.len()).is_none_or(|byte| *byte == b' ' || *byte == b'\t')
+        && line
+            .as_bytes()
+            .get(DIRECTIVE.len())
+            .is_none_or(|byte| *byte == b' ' || *byte == b'\t')
 }
 
 /// Splits a directive remainder into tokens, keeping single- or double-quoted
@@ -479,13 +481,10 @@ fn collapse(source: &str, lines: &[&str]) -> Option<String> {
     let last = selected[selected.len() - 1];
     let last_end = last.as_ptr() as usize + last.len();
     debug_assert!(first >= base && last_end <= base + source.len());
-    debug_assert!(
-        selected.windows(2).all(|pair| pair[1].as_ptr() as usize
-            == pair[0].as_ptr() as usize + pair[0].len() + 1)
-    );
-    Some(String::from(
-        &source[first - base..last_end - base],
-    ))
+    debug_assert!(selected
+        .windows(2)
+        .all(|pair| pair[1].as_ptr() as usize == pair[0].as_ptr() as usize + pair[0].len() + 1));
+    Some(String::from(&source[first - base..last_end - base]))
 }
 
 /// Parses a finite decimal number for `z`/`x`/`y`: optional sign, digits with an
@@ -755,7 +754,12 @@ fn parse_directive<'a>(
                     "x" => reserved.x = Some(value),
                     "y" => reserved.y = Some(value),
                     "label" => reserved.label = Some(value),
-                    _ => context.insert_source_value(&mut extras, &mut keys, key.into_owned(), value.into_owned())?,
+                    _ => context.insert_source_value(
+                        &mut extras,
+                        &mut keys,
+                        key.into_owned(),
+                        value.into_owned(),
+                    )?,
                 }
             }
         }
@@ -763,11 +767,7 @@ fn parse_directive<'a>(
 
     Ok((reserved, extras))
 }
-fn optional_double(
-    value: Option<&str>,
-    key: &str,
-    line: usize,
-) -> Result<Option<f64>, ParseError> {
+fn optional_double(value: Option<&str>, key: &str, line: usize) -> Result<Option<f64>, ParseError> {
     match value {
         None => Ok(None),
         Some(raw) => match parse_finite_decimal(raw) {
@@ -993,7 +993,11 @@ fn split_lines(source: &str) -> Vec<&str> {
     let mut start = 0;
     let mut i = 0;
     while i + size_of::<usize>() <= bytes.len() {
-        let word = usize::from_ne_bytes(bytes[i..i + size_of::<usize>()].try_into().expect("slice of usize width"));
+        let word = usize::from_ne_bytes(
+            bytes[i..i + size_of::<usize>()]
+                .try_into()
+                .expect("slice of usize width"),
+        );
         let zeros = word ^ NEWLINE_WORD;
         // Classic zero-byte detection: a newline byte makes one 0x80 bit set in
         // (zeros - LOW_BIT) & !zeros & HIGH_BIT, at the byte's own lane.
@@ -1045,7 +1049,11 @@ fn split_lines_carriage_free(source: &str) -> Option<Vec<&str>> {
     let mut start = 0;
     let mut i = 0;
     while i + size_of::<usize>() <= bytes.len() {
-        let word = usize::from_ne_bytes(bytes[i..i + size_of::<usize>()].try_into().expect("slice of usize width"));
+        let word = usize::from_ne_bytes(
+            bytes[i..i + size_of::<usize>()]
+                .try_into()
+                .expect("slice of usize width"),
+        );
         let zeros = word ^ NEWLINE_WORD;
         let hits = zeros.wrapping_sub(LOW_BIT) & !zeros & HIGH_BIT;
         if hits != 0 {
