@@ -25,6 +25,10 @@
 /// between directives is plain Markdown. A document with no directives parses as
 /// a single plane at `z = 0`.
 public struct Parser: Sendable {
+    /// The coordinate and label keys a plane directive cannot redefine as attributes.
+    /// Hoisted so per-plane work does not rebuild the set 4,096 times a document.
+    private static let reservedKeys: Set<String> = ["z", "x", "y", "label"]
+
     // MARK: - Initializers
 
     /// Creates a parser.
@@ -37,15 +41,20 @@ public struct Parser: Sendable {
     /// - Returns: The parsed ``Document``.
     /// - Throws: ``ParseError`` if the source is malformed.
     public func parse(_ source: String) throws -> Document {
-        var normalized = source.replacingOccurrences(of: "\r\n", with: "\n")
+        var normalized = source
+        if normalized.utf8.contains(13) {
+            // Only a CR can start a CRLF pair; skip the Foundation-wide rewrite otherwise.
+            normalized = source.replacingOccurrences(of: "\r\n", with: "\n")
+        }
         if normalized.hasPrefix("\u{FEFF}") {
             normalized.removeFirst()
         }
-        var lines = normalized.components(separatedBy: "\n")
+        let lines = ThreeMDWhitespace.lines(normalized)
 
-        let frontmatter = try extractFrontmatter(&lines)
+        let frontmatter = try extractFrontmatter(lines)
         let (version, axis, title, metadata) = try interpretFrontmatter(frontmatter.fields)
-        let (preamble, planes) = try parseBody(lines, startingAtLine: frontmatter.bodyStartLine)
+        let bodyLines = lines[frontmatter.bodyStart...]
+        let (preamble, planes) = try parseBody(bodyLines, startingAtLine: frontmatter.bodyStartLine)
 
         return Document(
             version: version,
@@ -63,6 +72,8 @@ public struct Parser: Sendable {
     private struct Frontmatter {
         /// The parsed key-value pairs from inside the `---` fences.
         let fields: [(key: String, value: String)]
+        /// 0-based index of the first body line within the original line slice.
+        let bodyStart: Int
         /// 1-based line number of the first body line, after the closing `---`.
         let bodyStartLine: Int
     }
@@ -71,17 +82,17 @@ public struct Parser: Sendable {
     private struct PendingPlane {
         let lineNumber: Int
         let attributes: [String: String]
-        var bodyLines: [String]
+        var bodyLines: [Substring]
     }
 
     // MARK: - Private Methods
 
-    private func extractFrontmatter(_ lines: inout [String]) throws -> Frontmatter {
+    private func extractFrontmatter(_ lines: [Substring]) throws -> Frontmatter {
         var index = lines.startIndex
         while index < lines.endIndex, ThreeMDWhitespace.isBlank(lines[index]) {
             index += 1
         }
-        guard index < lines.endIndex, ThreeMDWhitespace.trimmed(lines[index]) == "---" else {
+        guard index < lines.endIndex, ThreeMDWhitespace.trimmedIsDashRule(lines[index]) else {
             throw ParseError.missingFrontmatter
         }
 
@@ -89,11 +100,14 @@ public struct Parser: Sendable {
         var fields: [(key: String, value: String)] = []
 
         while index < lines.endIndex {
-            let trimmed = ThreeMDWhitespace.trimmed(lines[index])
-            if trimmed == "---" {
-                lines = index + 1 < lines.endIndex ? Array(lines[(index + 1)...]) : []
-                return Frontmatter(fields: fields, bodyStartLine: index + 2)
+            if ThreeMDWhitespace.trimmedIsDashRule(lines[index]) {
+                return Frontmatter(
+                    fields: fields,
+                    bodyStart: index + 1,
+                    bodyStartLine: index + 2
+                )
             }
+            let trimmed = ThreeMDWhitespace.trimmed(lines[index])
             if !trimmed.isEmpty, trimmed.utf8.first != 35 {
                 guard let separator = trimmed.unicodeScalars.firstIndex(of: ":") else {
                     throw ParseError.invalidFrontmatter("expected 'key: value', found '\(trimmed)'")
@@ -138,50 +152,53 @@ public struct Parser: Sendable {
     }
 
     private func parseBody(
-        _ lines: [String],
+        _ lines: ArraySlice<Substring>,
         startingAtLine bodyStartLine: Int
     ) throws -> (preamble: String?, planes: [Plane]) {
         var seenZ: Set<Double> = []
         var planes: [Plane] = []
         var pending: PendingPlane?
-        var preambleLines: [String] = []
+        var preambleLines: [Substring] = []
         var fence: Character?
+        var fenceMarker = ""
 
         for (offset, raw) in lines.enumerated() {
             let lineNumber = bodyStartLine + offset
-            let trimmed = ThreeMDWhitespace.trimmed(raw)
 
             // A directive must begin at column 0 and sit outside a fenced code
             // block, so a `@plane` line inside ``` or ~~~ (or indented as a code
             // block) is treated as body text, not a new plane.
             var isDirective = false
             if let open = fence {
-                if trimmed.utf8.starts(with: String(repeating: open, count: 3).utf8) { fence = nil }
-            } else if let opened = fenceCharacter(of: trimmed) {
-                fence = opened
-            } else if raw.utf8.first != 32, raw.utf8.first != 9, firstToken(of: raw) == "@plane" {
+                if ThreeMDWhitespace.trimmedHasPrefix(raw, fenceMarker) { fence = nil }
+            } else if ThreeMDWhitespace.trimmedHasPrefix(raw, "```") {
+                fence = "`"
+                fenceMarker = "```"
+            } else if ThreeMDWhitespace.trimmedHasPrefix(raw, "~~~") {
+                fence = "~"
+                fenceMarker = "~~~"
+            } else if raw.utf8.first != 32, raw.utf8.first != 9, isPlaneDirective(raw) {
                 isDirective = true
             }
 
-            guard isDirective else {
-                if pending != nil {
-                    pending?.bodyLines.append(raw)
-                } else {
-                    preambleLines.append(raw)
+            guard !isDirective else {
+                let attributes = try parseDirective(ThreeMDWhitespace.trimmed(raw), line: lineNumber)
+                if let flushed = pending {
+                    let plane = try makePlane(from: flushed)
+                    guard seenZ.insert(plane.z).inserted else {
+                        throw ParseError.duplicatePlane(z: plane.z)
+                    }
+                    planes.append(plane)
                 }
+                pending = PendingPlane(lineNumber: lineNumber, attributes: attributes, bodyLines: [])
                 continue
             }
 
-            if let flushed = pending {
-                let plane = try makePlane(from: flushed)
-                guard seenZ.insert(plane.z).inserted else {
-                    throw ParseError.duplicatePlane(z: plane.z)
-                }
-                planes.append(plane)
+            if pending != nil {
+                pending?.bodyLines.append(raw)
+            } else {
+                preambleLines.append(raw)
             }
-
-            let attributes = try parseDirective(trimmed, line: lineNumber)
-            pending = PendingPlane(lineNumber: lineNumber, attributes: attributes, bodyLines: [])
         }
 
         if let flushed = pending {
@@ -219,8 +236,7 @@ public struct Parser: Sendable {
         let y = try optionalDouble(attributes["y"], key: "y", line: line)
         let label = attributes["label"]
 
-        let reserved: Set<String> = ["z", "x", "y", "label"]
-        let extras = attributes.filter { !reserved.contains($0.key) }
+        let extras = attributes.filter { !Self.reservedKeys.contains($0.key) }
 
         return Plane(z: z, label: label, x: x, y: y, attributes: extras, body: collapse(pending.bodyLines) ?? "")
     }
@@ -331,17 +347,18 @@ public struct Parser: Sendable {
         FiniteDecimal.parse(raw)
     }
 
-    /// Returns the fence character if a trimmed line opens a fenced code block
-    /// (three or more backticks or tildes), otherwise `nil`.
-    private func fenceCharacter(of trimmed: String) -> Character? {
-        if trimmed.utf8.starts(with: "```".utf8) { return "`" }
-        if trimmed.utf8.starts(with: "~~~".utf8) { return "~" }
-        return nil
+    /// Returns whether the line is the `@plane` directive: its first space-or-tab
+    /// delimited token is exactly `@plane`, checked without allocating the token.
+    private func isPlaneDirective(_ line: Substring) -> Bool {
+        let bytes = line.utf8
+        guard bytes.starts(with: "@plane".utf8) else { return false }
+        let rest = bytes.dropFirst(6)
+        return rest.first == nil || rest.first == 32 || rest.first == 9
     }
 
     /// Joins body lines, dropping leading and trailing blank lines.
     /// Returns `nil` when nothing but whitespace remains.
-    private func collapse(_ lines: [String]) -> String? {
+    private func collapse(_ lines: [Substring]) -> String? {
         var slice = lines[...]
         while let first = slice.first, ThreeMDWhitespace.isBlank(first) {
             slice = slice.dropFirst()
@@ -350,6 +367,19 @@ public struct Parser: Sendable {
             slice = slice.dropLast()
         }
         guard !slice.isEmpty else { return nil }
-        return slice.joined(separator: "\n")
+        if slice.count == 1, let only = slice.first { return String(only) }
+        // Size the result once so the appends never grow through realloc: joined()
+        // on a Sequence pays a malloc-per-growth cycle per plane body.
+        var total = slice.count - 1
+        for line in slice { total += line.utf8.count }
+        var result = String()
+        result.reserveCapacity(total)
+        var iterator = slice.makeIterator()
+        if let firstLine = iterator.next() { result += firstLine }
+        while let line = iterator.next() {
+            result += "\n"
+            result += line
+        }
+        return result
     }
 }

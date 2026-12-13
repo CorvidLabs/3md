@@ -183,6 +183,7 @@ function preflightPlanes(source: string, limits: DocumentDecodeLimits, signal?: 
   let started = false;
   let body = false;
   let fence: string | undefined;
+  let fenceMarker = "";
   let planes = 0;
   let record = 0;
   for (const raw of normalized.split("\n")) {
@@ -191,9 +192,9 @@ function preflightPlanes(source: string, limits: DocumentDecodeLimits, signal?: 
     if (!started) { if (trimmed === "---") started = true; continue; }
     if (!body) { if (trimmed === "---") body = true; continue; }
     let directive = false;
-    if (fence !== undefined) { if (trimmed.startsWith(fence.repeat(3))) fence = undefined; }
-    else if (trimmed.startsWith("```")) fence = "`";
-    else if (trimmed.startsWith("~~~")) fence = "~";
+    if (fence !== undefined) { if (trimmed.startsWith(fenceMarker)) fence = undefined; }
+    else if (trimmed.startsWith("```")) { fence = "`"; fenceMarker = "```"; }
+    else if (trimmed.startsWith("~~~")) { fence = "~"; fenceMarker = "~~~"; }
     else if (raw === "@plane" || raw.startsWith("@plane ") || raw.startsWith("@plane\t")) directive = true;
     if (directive) {
       planes += 1; record = 0;

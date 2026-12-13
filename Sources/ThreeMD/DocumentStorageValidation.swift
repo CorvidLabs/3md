@@ -155,43 +155,105 @@ internal enum DocumentStorageValidation {
     }
 
     /// Mirrors only frontmatter/fence/directive boundaries, preserving the existing parser's version and duplicate-key rules.
+    ///
+    /// The scan runs directly over the source's contiguous UTF-8 storage: one pass,
+    /// no per-line slices or trimmed strings. ASCII markers cannot hide inside a
+    /// continuation byte, and every W scalar of SPEC 11.3.6 is recognized by
+    /// `ThreeMDWhitespace.leadingLength`, so the boundaries match the line-based
+    /// formulation exactly.
     private static func preflightPlanes(_ source: String, limits: DocumentDecodeLimits) throws {
-        var normalized = source.replacingOccurrences(of: "\r\n", with: "\n")
+        var normalized = source
+        if normalized.utf8.contains(13) {
+            normalized = source.replacingOccurrences(of: "\r\n", with: "\n")
+        }
         if normalized.hasPrefix("\u{FEFF}") { normalized.removeFirst() }
+        if let result = try normalized.utf8.withContiguousStorageIfAvailable({ buffer throws -> Void in
+            try scanPreflight(buffer, limits: limits)
+        }) {
+            try result
+            return
+        }
+        try Array(normalized.utf8).withUnsafeBufferPointer { buffer throws -> Void in
+            try scanPreflight(buffer, limits: limits)
+        }
+    }
+
+    private static func scanPreflight(_ buffer: UnsafeBufferPointer<UInt8>, limits: DocumentDecodeLimits) throws {
+        guard let base = buffer.baseAddress else { return }
+        let count = buffer.count
+
+        func skipWhitespace(_ from: Int, _ end: Int) -> Int {
+            var index = from
+            while index < end {
+                let length = ThreeMDWhitespace.leadingLength(base, at: index, end: end)
+                if length == 0 { break }
+                index += length
+            }
+            return index
+        }
+
+        func isDashRule(_ from: Int, _ end: Int) -> Bool {
+            let start = skipWhitespace(from, end)
+            guard end - start >= 3, base[start] == 45, base[start + 1] == 45, base[start + 2] == 45 else {
+                return false
+            }
+            return skipWhitespace(start + 3, end) == end
+        }
+
+        func hasTrimmedPrefix(_ from: Int, _ end: Int, _ marker: UInt8) -> Bool {
+            let start = skipWhitespace(from, end)
+            return end - start >= 3 && base[start] == marker && base[start + 1] == marker && base[start + 2] == marker
+        }
+
+        func isPlaneDirective(_ from: Int, _ end: Int) -> Bool {
+            guard end - from >= 6 else { return false }
+            let marker: [UInt8] = [64, 112, 108, 97, 110, 101]  // "@plane"
+            for offset in 0..<6 where base[from + offset] != marker[offset] { return false }
+            return end - from == 6 || base[from + 6] == 32 || base[from + 6] == 9
+        }
+
         var started = false
         var body = false
-        var fence: Character?
+        var fence: UInt8? = nil
         var planes = 0
         var recordBytes = 0
-        for raw in normalized.split(separator: "\n", omittingEmptySubsequences: false) {
+        var lineStart = 0
+        while true {
             try DocumentStorageCancellation.check()
-            let trimmed = ThreeMDWhitespace.trimmed(raw)
-            if !started { if trimmed == "---" { started = true }; continue }
-            if !body { if trimmed == "---" { body = true }; continue }
-            var directive = false
-            if let open = fence {
-                if trimmed.utf8.starts(with: String(repeating: open, count: 3).utf8) { fence = nil }
-            } else if trimmed.utf8.starts(with: "```".utf8) {
-                fence = "`"
-            } else if trimmed.utf8.starts(with: "~~~".utf8) {
-                fence = "~"
-            } else if raw == "@plane" || raw.utf8.starts(with: "@plane ".utf8)
-                || raw.utf8.starts(with: "@plane\t".utf8)
-            {
-                directive = true
-            }
-            if directive {
-                planes += 1
-                recordBytes = 0
-                guard planes <= limits.maximumPlanes else { throw DocumentStorageError.tooManyPlanes }
+            var lineEnd = lineStart
+            while lineEnd < count, base[lineEnd] != 10 { lineEnd += 1 }
+
+            if !started {
+                if isDashRule(lineStart, lineEnd) { started = true }
+            } else if !body {
+                if isDashRule(lineStart, lineEnd) { body = true }
             } else {
-                let count = raw.utf8.count
-                guard count <= limits.maximumRecordBytes - recordBytes else {
-                    throw DocumentStorageError.oversizedRecord
+                var directive = false
+                if let open = fence {
+                    if hasTrimmedPrefix(lineStart, lineEnd, open) { fence = nil }
+                } else if hasTrimmedPrefix(lineStart, lineEnd, 96) {
+                    fence = 96
+                } else if hasTrimmedPrefix(lineStart, lineEnd, 126) {
+                    fence = 126
+                } else if isPlaneDirective(lineStart, lineEnd) {
+                    directive = true
                 }
-                recordBytes += count
-                if recordBytes < limits.maximumRecordBytes { recordBytes += 1 }
+                if directive {
+                    planes += 1
+                    recordBytes = 0
+                    guard planes <= limits.maximumPlanes else { throw DocumentStorageError.tooManyPlanes }
+                } else {
+                    let length = lineEnd - lineStart
+                    guard length <= limits.maximumRecordBytes - recordBytes else {
+                        throw DocumentStorageError.oversizedRecord
+                    }
+                    recordBytes += length
+                    if recordBytes < limits.maximumRecordBytes { recordBytes += 1 }
+                }
             }
+
+            if lineEnd == count { break }
+            lineStart = lineEnd + 1
         }
     }
 }

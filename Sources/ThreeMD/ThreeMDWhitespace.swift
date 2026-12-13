@@ -48,6 +48,45 @@ internal enum ThreeMDWhitespace {
         return String(scalars[trimmedRange(of: scalars)])
     }
 
+    /// Returns whether the trimmed span of a line starts with `prefix`, without allocating a trimmed String.
+    /// - Parameters:
+    ///   - value: The line to test.
+    ///   - prefix: The scalar-wise prefix to look for after trimming W.
+    /// - Returns: `true` when the trimmed line starts with the prefix.
+    internal static func trimmedHasPrefix(_ value: Substring, _ prefix: String) -> Bool {
+        let scalars = value.unicodeScalars
+        var start = scalars.startIndex
+        var end = scalars.endIndex
+        while start < end, contains(scalars[start]) { start = scalars.index(after: start) }
+        while start < end {
+            let previous = scalars.index(before: end)
+            guard contains(scalars[previous]) else { break }
+            end = previous
+        }
+        var line = scalars[start..<end].makeIterator()
+        for target in prefix.unicodeScalars {
+            guard let scalar = line.next(), scalar == target else { return false }
+        }
+        return true
+    }
+
+    /// Returns whether the trimmed span of a line is exactly `\"---\"`, without allocating a trimmed String.
+    /// - Parameter value: The line to test.
+    /// - Returns: `true` when the trimmed line is exactly three hyphens.
+    internal static func trimmedIsDashRule(_ value: Substring) -> Bool {
+        let scalars = value.unicodeScalars
+        var start = scalars.startIndex
+        var end = scalars.endIndex
+        while start < end, contains(scalars[start]) { start = scalars.index(after: start) }
+        while start < end {
+            let previous = scalars.index(before: end)
+            guard contains(scalars[previous]) else { break }
+            end = previous
+        }
+        let span = scalars[start..<end]
+        return span.count == 3 && span.allSatisfy { $0 == "-" }
+    }
+
     /// Returns whether every scalar of a line is in W. The empty line is blank.
     /// - Parameter value: The line to test.
     /// - Returns: `true` when the line holds only W scalars.
@@ -60,6 +99,32 @@ internal enum ThreeMDWhitespace {
     /// - Returns: `true` when the line holds only W scalars.
     internal static func isBlank(_ value: Substring) -> Bool {
         value.unicodeScalars.allSatisfy { contains($0) }
+    }
+
+    // MARK: - Line splitting
+
+    /// Splits a line at every `\n`, returning O(1) slices of `source`.
+    ///
+    /// A newline is always its own grapheme cluster (UAX #29 Control), so scanning
+    /// UTF-16 units for `\n` yields exactly the lines a `Character`-based split
+    /// would, without the grapheme-break analysis at every position. The result
+    /// holds one empty slice per boundary, matching `split(omittingEmptySubsequences: false)`.
+    /// - Parameter source: The text to split; it must outlive the result.
+    /// - Returns: The lines of `source`, in order, with no trailing empty line dropped.
+    internal static func lines(_ source: String) -> [Substring] {
+        var lines: [Substring] = []
+        let utf16 = source.utf16
+        var lineStart = utf16.startIndex
+        var cursor = lineStart
+        while cursor != utf16.endIndex {
+            if utf16[cursor] == 10 {
+                lines.append(source[lineStart..<cursor])
+                lineStart = utf16.index(after: cursor)
+            }
+            cursor = utf16.index(after: cursor)
+        }
+        lines.append(source[lineStart...])
+        return lines
     }
 
     // MARK: - UTF-8
