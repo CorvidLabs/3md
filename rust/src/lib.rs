@@ -619,7 +619,7 @@ struct InterpretedFrontmatter {
 }
 
 fn interpret_frontmatter(
-    fields: &[(String, String)],
+    fields: Vec<(String, String)>,
     context: &ParseContext<'_>,
 ) -> Result<InterpretedFrontmatter, ParseFailure> {
     let mut version: Option<String> = None;
@@ -628,19 +628,35 @@ fn interpret_frontmatter(
     let mut metadata: BTreeMap<String, String> = BTreeMap::new();
     let mut metadata_keys = BTreeMap::new();
 
+    // The fields vector is local to one parse: the reserved keys consume the
+    // value and metadata takes key and value by move, so nothing here clones.
+    // The lowercase match key is only allocated when the field key actually
+    // holds an uppercase or non-ASCII byte.
     for (key, value) in fields {
         context.check()?;
-        match key.to_lowercase().as_str() {
-            "3md" => version = Some(value.clone()),
-            "axis" => axis_value = axis(value),
-            "title" => title = Some(value.clone()),
+        let kind = {
+            let lowered = if key.is_ascii() {
+                if key.bytes().any(|byte| byte.is_ascii_uppercase()) {
+                    std::borrow::Cow::Owned(key.to_ascii_lowercase())
+                } else {
+                    std::borrow::Cow::Borrowed(&key[..])
+                }
+            } else {
+                std::borrow::Cow::Owned(key.to_lowercase())
+            };
+            match &lowered[..] {
+                "3md" => 0,
+                "axis" => 1,
+                "title" => 2,
+                _ => 3,
+            }
+        };
+        match kind {
+            0 => version = Some(value),
+            1 => axis_value = axis(&value),
+            2 => title = Some(value),
             _ => {
-                context.insert_source_value(
-                    &mut metadata,
-                    &mut metadata_keys,
-                    key.clone(),
-                    value.clone(),
-                )?;
+                context.insert_source_value(&mut metadata, &mut metadata_keys, key, value)?;
             }
         }
     }
@@ -909,6 +925,99 @@ fn flush_pending<'a>(
 /// [`ParseError::code`] to get the canonical case name (`missingFrontmatter`,
 /// `invalidFrontmatter`, `missingVersion`, `missingPlanePosition`,
 /// `invalidPlaneDirective`, or `duplicatePlane`).
+/// Splits `source` at every `'\n'`, producing the same spans as
+/// `source.split('\n')`: consecutive slices of the source, with a final (possibly
+/// empty) span after the last newline. A word-at-a-time scan finds the newline
+/// bytes without one `memchr` call per line, which for short lines is dominated
+/// by per-call setup.
+fn split_lines(source: &str) -> Vec<&str> {
+    const NEWLINE_WORD: usize = 0x0A0A_0A0A_0A0A_0A0A;
+    const LOW_BIT: usize = 0x0101_0101_0101_0101;
+    const HIGH_BIT: usize = 0x8080_8080_8080_8080;
+
+    let bytes = source.as_bytes();
+    let mut lines: Vec<&str> = Vec::new();
+    let mut start = 0;
+    let mut i = 0;
+    while i + size_of::<usize>() <= bytes.len() {
+        let word = usize::from_ne_bytes(bytes[i..i + size_of::<usize>()].try_into().expect("slice of usize width"));
+        let zeros = word ^ NEWLINE_WORD;
+        // Classic zero-byte detection: a newline byte makes one 0x80 bit set in
+        // (zeros - LOW_BIT) & !zeros & HIGH_BIT, at the byte's own lane.
+        let hits = zeros.wrapping_sub(LOW_BIT) & !zeros & HIGH_BIT;
+        if hits != 0 {
+            let lane = hits.trailing_zeros() as usize / 8;
+            #[cfg(target_endian = "big")]
+            let lane = size_of::<usize>() - 1 - lane;
+            let at = i + lane;
+            // '\n' is ASCII, so `at` is a char boundary; slicing is checked.
+            lines.push(&source[start..at]);
+            start = at + 1;
+            i = start;
+        } else {
+            i += size_of::<usize>();
+        }
+    }
+    while i < bytes.len() {
+        if bytes[i] == b'\n' {
+            lines.push(&source[start..i]);
+            start = i + 1;
+        }
+        i += 1;
+    }
+    lines.push(&source[start..]);
+    lines
+}
+
+/// Like [`split_lines`], but refuses any source containing `'\r'` so the caller
+/// can skip the separate `contains("\r\n")` pre-scan: with no carriage return
+/// anywhere, CRLF normalization is the identity. Returns `None` as soon as a
+/// word contains `'\r'`; the caller then takes the normalization path.
+fn split_lines_carriage_free(source: &str) -> Option<Vec<&str>> {
+    const NEWLINE_WORD: usize = 0x0A0A_0A0A_0A0A_0A0A;
+    const CARRIAGE_WORD: usize = 0x0D0D_0D0D_0D0D_0D0D;
+    const LOW_BIT: usize = 0x0101_0101_0101_0101;
+    const HIGH_BIT: usize = 0x8080_8080_8080_8080;
+
+    let bytes = source.as_bytes();
+    let mut lines: Vec<&str> = Vec::new();
+    let mut start = 0;
+    let mut i = 0;
+    while i + size_of::<usize>() <= bytes.len() {
+        let word = usize::from_ne_bytes(bytes[i..i + size_of::<usize>()].try_into().expect("slice of usize width"));
+        let carriage = word ^ CARRIAGE_WORD;
+        if carriage.wrapping_sub(LOW_BIT) & !carriage & HIGH_BIT != 0 {
+            return None;
+        }
+        let zeros = word ^ NEWLINE_WORD;
+        let hits = zeros.wrapping_sub(LOW_BIT) & !zeros & HIGH_BIT;
+        if hits != 0 {
+            let lane = hits.trailing_zeros() as usize / 8;
+            #[cfg(target_endian = "big")]
+            let lane = size_of::<usize>() - 1 - lane;
+            let at = i + lane;
+            lines.push(&source[start..at]);
+            start = at + 1;
+            i = start;
+        } else {
+            i += size_of::<usize>();
+        }
+    }
+    while i < bytes.len() {
+        let byte = bytes[i];
+        if byte == b'\r' {
+            return None;
+        }
+        if byte == b'\n' {
+            lines.push(&source[start..i]);
+            start = i + 1;
+        }
+        i += 1;
+    }
+    lines.push(&source[start..]);
+    Some(lines)
+}
+
 pub fn parse(source: &str) -> Result<Document, ParseError> {
     match parse_internal(source, &ParseContext { cancellation: None }) {
         Ok(document) => Ok(document),
@@ -919,6 +1028,14 @@ pub fn parse(source: &str) -> Result<Document, ParseError> {
 
 fn parse_internal(source: &str, context: &ParseContext<'_>) -> Result<Document, ParseFailure> {
     context.check()?;
+    // Fused fast path: the line splitter also watches for '\r'. When the source
+    // has no carriage return at all, CRLF normalization is the identity and the
+    // separate contains("\r\n") pre-scan of the whole input is skipped.
+    if !source.starts_with('\u{FEFF}') {
+        if let Some(lines) = split_lines_carriage_free(source) {
+            return finish_parse(source, lines, context);
+        }
+    }
     // Only copy when the source actually contains CRLF; otherwise borrow.
     let normalized: std::borrow::Cow<'_, str> = if source.contains("\r\n") {
         std::borrow::Cow::Owned(source.replace("\r\n", "\n"))
@@ -929,12 +1046,19 @@ fn parse_internal(source: &str, context: &ParseContext<'_>) -> Result<Document, 
         Some(stripped) => std::borrow::Cow::Owned(stripped.to_string()),
         None => normalized,
     };
-    let lines: Vec<&str> = normalized.split('\n').collect();
+    let lines = split_lines(&normalized);
+    finish_parse(&normalized, lines, context)
+}
 
+fn finish_parse(
+    normalized: &str,
+    lines: Vec<&str>,
+    context: &ParseContext<'_>,
+) -> Result<Document, ParseFailure> {
     let frontmatter = extract_frontmatter(&lines, context)?;
-    let interpreted = interpret_frontmatter(&frontmatter.fields, context)?;
+    let interpreted = interpret_frontmatter(frontmatter.fields, context)?;
     let parsed_body = parse_body(
-        &normalized,
+        normalized,
         &lines[frontmatter.body_start_line - 1..],
         frontmatter.body_start_line,
         context,
