@@ -319,9 +319,12 @@ impl ParseContext<'_> {
 
 /// True when the line's first space/tab-delimited token is exactly `@plane`,
 /// without allocating the split iterator's scan over the whole rest of line.
+/// The '@' byte gate keeps ordinary body lines to one byte comparison instead
+/// of a prefix memcmp call.
 fn starts_plane_directive(line: &str) -> bool {
     const DIRECTIVE: &str = "@plane";
-    line.starts_with(DIRECTIVE)
+    line.as_bytes().first() == Some(&b'@')
+        && line.starts_with(DIRECTIVE)
         && line.as_bytes().get(DIRECTIVE.len()).is_none_or(|byte| *byte == b' ' || *byte == b'\t')
 }
 
@@ -428,11 +431,14 @@ fn unescape(value: &str) -> String {
 }
 
 /// Returns the fence character if a trimmed line opens a fenced code block
-/// (three or more backticks or tildes), otherwise `None`.
+/// (three or more backticks or tildes), otherwise `None`. The first-byte gate
+/// keeps ordinary body lines to one byte comparison instead of prefix memcmp
+/// calls; a line that does not start with the fence character cannot open one.
 fn fence_character(trimmed: &str) -> Option<char> {
-    if trimmed.starts_with("```") {
+    let bytes = trimmed.as_bytes();
+    if bytes.first() == Some(&b'`') && bytes.starts_with(b"```") {
         Some('`')
-    } else if trimmed.starts_with("~~~") {
+    } else if bytes.first() == Some(&b'~') && bytes.starts_with(b"~~~") {
         Some('~')
     } else {
         None
@@ -835,7 +841,9 @@ fn parse_body<'a>(
             }
         } else if let Some(opened) = fence_character(trimmed) {
             fence = Some(opened);
-        } else if !raw.starts_with(' ') && !raw.starts_with('\t') && starts_plane_directive(raw) {
+        } else if starts_plane_directive(raw) {
+            // The directive test requires a leading '@', so the old
+            // space/tab guards could never reject a line this test accepts.
             is_directive = true;
         }
 
@@ -969,13 +977,16 @@ fn split_lines(source: &str) -> Vec<&str> {
     lines
 }
 
-/// Like [`split_lines`], but refuses any source containing `'\r'` so the caller
-/// can skip the separate `contains("\r\n")` pre-scan: with no carriage return
-/// anywhere, CRLF normalization is the identity. Returns `None` as soon as a
-/// word contains `'\r'`; the caller then takes the normalization path.
+/// Like [`split_lines`], but refuses any source whose CRLF normalization would
+/// not be the identity, so the caller can skip the separate
+/// `contains("\r\n")` pre-scan. Only a `'\r'` immediately before a `'\n'`
+/// changes the split (normalization replaces exactly those pairs), so the
+/// carriage check runs only at newline hits instead of a second SWAR chain
+/// over every word; a lone `'\r'` passes through inside its line, exactly as
+/// `split('\n')` keeps it. Returns `None` when the source holds a `"\r\n"`
+/// pair; the caller then takes the normalization path.
 fn split_lines_carriage_free(source: &str) -> Option<Vec<&str>> {
     const NEWLINE_WORD: usize = 0x0A0A_0A0A_0A0A_0A0A;
-    const CARRIAGE_WORD: usize = 0x0D0D_0D0D_0D0D_0D0D;
     const LOW_BIT: usize = 0x0101_0101_0101_0101;
     const HIGH_BIT: usize = 0x8080_8080_8080_8080;
 
@@ -985,10 +996,6 @@ fn split_lines_carriage_free(source: &str) -> Option<Vec<&str>> {
     let mut i = 0;
     while i + size_of::<usize>() <= bytes.len() {
         let word = usize::from_ne_bytes(bytes[i..i + size_of::<usize>()].try_into().expect("slice of usize width"));
-        let carriage = word ^ CARRIAGE_WORD;
-        if carriage.wrapping_sub(LOW_BIT) & !carriage & HIGH_BIT != 0 {
-            return None;
-        }
         let zeros = word ^ NEWLINE_WORD;
         let hits = zeros.wrapping_sub(LOW_BIT) & !zeros & HIGH_BIT;
         if hits != 0 {
@@ -996,6 +1003,9 @@ fn split_lines_carriage_free(source: &str) -> Option<Vec<&str>> {
             #[cfg(target_endian = "big")]
             let lane = size_of::<usize>() - 1 - lane;
             let at = i + lane;
+            if at > 0 && bytes[at - 1] == b'\r' {
+                return None;
+            }
             lines.push(&source[start..at]);
             start = at + 1;
             i = start;
@@ -1004,11 +1014,10 @@ fn split_lines_carriage_free(source: &str) -> Option<Vec<&str>> {
         }
     }
     while i < bytes.len() {
-        let byte = bytes[i];
-        if byte == b'\r' {
-            return None;
-        }
-        if byte == b'\n' {
+        if bytes[i] == b'\n' {
+            if i > 0 && bytes[i - 1] == b'\r' {
+                return None;
+            }
             lines.push(&source[start..i]);
             start = i + 1;
         }
