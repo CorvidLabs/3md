@@ -1,6 +1,6 @@
 ---
 id: make-3md-the-agent-ready-superset-of-markdown-with-public-benchmarks-and-a-rendering-safe-guarantee
-state: draft
+state: approved
 type: feature
 base_commit: 6bc871bcf5e9592b84e4af729c5c0b527a3bc553
 ---

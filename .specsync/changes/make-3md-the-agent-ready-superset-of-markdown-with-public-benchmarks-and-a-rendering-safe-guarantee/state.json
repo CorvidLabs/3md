@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
-  "workflow_version": 2,
+  "workflow_version": 3,
   "workflow_origin_version": 2,
   "id": "make-3md-the-agent-ready-superset-of-markdown-with-public-benchmarks-and-a-rendering-safe-guarantee",
   "slug": "make-3md-the-agent-ready-superset-of-markdown-with-public-benchmarks-and-a-rendering-safe-guarantee",
   "title": "Make-3md-the-agent-ready-superset-of-markdown-with-public-benchmarks-and-a-rendering-safe-guarantee",
   "description": "make-3md-the-agent-ready-superset-of-markdown-with-public-benchmarks-and-a-rendering-safe-guarantee",
   "kind": "feature",
-  "state": "draft",
+  "state": "approved",
   "base_commit": "6bc871bcf5e9592b84e4af729c5c0b527a3bc553",
   "created_at": 1797180943,
-  "updated_at": 1797181187,
+  "updated_at": 1797181486,
   "affected_specs": [
     "ThreeMD"
   ],

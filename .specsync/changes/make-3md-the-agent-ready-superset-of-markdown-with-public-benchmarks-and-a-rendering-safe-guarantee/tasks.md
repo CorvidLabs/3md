@@ -5,7 +5,7 @@ artifact: tasks
 
 # Tasks
 
-- [ ] T1: Spec delta — add REQ-ThreeMD-047 and REQ-ThreeMD-048 to
+- [x] T1: Spec delta — add REQ-ThreeMD-047 and REQ-ThreeMD-048 to
   specs/ThreeMD/ThreeMD.spec.md; write deltas/ThreeMD.md; `specsync check` green.
 - [ ] T2: Rendering-safety evidence under docs/evidence/agent-speed-3md/ with the
   renderer named and the actual rendered output of a committed 3md document.
