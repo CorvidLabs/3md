@@ -1,0 +1,14 @@
+[package]
+name = "agent-bench-rust"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+threemd = { path = "../../../../rust" }
+
+[profile.release]
+# Stock release profile: the public harness reports portable numbers, not
+# machine-tuned ones.
+
+[workspace]
