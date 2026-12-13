@@ -435,7 +435,7 @@ Leif's veto:
 7. **Integration.** WP3 to WP5 land together with WP6 in one integration merge.
 8. **CLI tests.** They stay in `Tests/ThreeMDTests`; no test target is added, so `Package.swift` is not touched.
 
-### Risks
+## Risks
 
 - Cross-language byte-exactness: every change is gated by the shared fixtures
   and all nine interchange pairs; a package that breaks another's tests carries
@@ -443,7 +443,7 @@ Leif's veto:
 - Trust gates: pinned Fledge/SpecSync/Trust binaries; no lifecycle, contract,
   risk or provenance gate weakened at any step.
 
-### Constraints consulted
+## Constraints consulted
 
 - SPEC.md 11.3-11.5 (SPEC 1.2) is the format authority; the frozen text grammar
   and version leniency are preserved.
