@@ -5,11 +5,11 @@ aliases: [2026-12-13-agent-fast-3md-access]
 objective: "Leif's vision (typed 2026-12-13, pi chat): 3md as the human+agent file standard; agents must handle 10k-100k-line documents by addressing planes, not reading whole files — export a plane (e.g. index 500, 6000) as JSON or binary for exact, small context. First build per Leif's answers: public speed benchmarks (agent story: whole-doc parse + plane-extraction latency), then JSON surface at parity across Swift/TypeScript/Rust including plane/range addressing. Question: none open; next: roadmap/SpecSync change scoping."
 intent_scope: ""
 modules: []
-stage: intent
+stage: design
 stage_status: active
 iteration: 1
 callers: []
-native_change: ""
+native_change: make-3md-the-agent-ready-superset-of-markdown-with-public-benchmarks-and-a-rendering-safe-guarantee
 pr: ""
 criteria: [LIBRARIES-10]
 requirements: []
@@ -19,13 +19,9 @@ files: []
 observations: []
 bugs: []
 blockers: []
-waiting_on_human:
-  - gate: "Scope approval of the change definition make-3md-the-agent-ready-superset-of-markdown-with-public-benchmarks-and-a-rendering-safe-guarantee: public benchmarks + superset guarantee (REQ-ThreeMD-047/048)"
-    holds: intent
-    drives: approve
-    opened: 2026-12-13T17:00:05Z
+waiting_on_human: []
 run_consents: []
-next: Read scoped intent and native status, then choose the next action within the authorized scope.
+next: Continue design
 ---
 # Leif's vision (typed 2026-12-13, pi chat): 3md as the human+agent file standard; agents must handle 10k-100k-line documents by addressing planes, not reading whole files — export a plane (e.g. index 500, 6000) as JSON or binary for exact, small context. First build per Leif's answers: public speed benchmarks (agent story: whole-doc parse + plane-extraction latency), then JSON surface at parity across Swift/TypeScript/Rust including plane/range addressing. Question: none open; next: roadmap/SpecSync change scoping.
 
@@ -36,6 +32,8 @@ Leif's vision (typed 2026-12-13, pi chat): 3md as the human+agent file standard;
 ## Where it stands
 
 ## Decisions and why
+
+- 0xLeif decided "Scope approval of the change definition make-3md-the-agent-ready-superset-of-markdown-with-public-benchmarks-and-a-rendering-safe-guarantee: public benchmarks + superset guarantee (REQ-ThreeMD-047/048)": "I approve" (pi chat 01a26b65-77ba-7294-bee8-bbb1fe537106, 2026-12-13T17:01 MST); recorded by Qwen4-35B-A3B-oQ6e-mtp via pi; a relayed claim, not authenticated; ran specsync change approve make-3md-the-agent-ready-superset-of-markdown-with-public-benchmarks-and-a-rendering-safe-guarantee as 0xLeif
 
 ## What was verified
 
@@ -50,4 +48,21 @@ Leif's vision (typed 2026-12-13, pi chat): 3md as the human+agent file standard;
   - revision: 6bc871bcf5e9592b84e4af729c5c0b527a3bc553
   - holds: intent
   - drives: approve
+  - by: unknown agent (hc t1vm)
+- 2026-12-13T17:04:44Z · gate-closed · intent → intent · Scope approval of the change definition make-3md-the-agent-ready-superset-of-markdown-with-public-benchmarks-and-a-rendering-safe-guarantee: public benchmarks + superset guarantee (REQ-ThreeMD-047/048) ^t-2e56d3
+  - native_change: make-3md-the-agent-ready-superset-of-markdown-with-public-benchmarks-and-a-rendering-safe-guarantee
+  - revision: ed98657c381be19f71104629d7f2aa70d6ac3811
+  - relayed_by:
+    - decided_by: 0xLeif
+    - words: I approve
+    - where: pi chat 01a26b65-77ba-7294-bee8-bbb1fe537106, 2026-12-13T17:01 MST
+    - recorded_by: Qwen4-35B-A3B-oQ6e-mtp via pi
+    - summary_digest: 84df64d5947042afe262767d03acd58c2198b3892148f4cc2e72b81b50f86fdf
+    - list: c926b74f436e
+    - native: specsync change approve make-3md-the-agent-ready-superset-of-markdown-with-public-benchmarks-and-a-rendering-safe-guarantee
+    - actor: 0xLeif
+  - by: unknown agent (hc t1vm)
+- 2026-12-13T17:05:04Z · advance · intent → design ·  ^t-c2dad0
+  - native_change: make-3md-the-agent-ready-superset-of-markdown-with-public-benchmarks-and-a-rendering-safe-guarantee
+  - revision: ed98657c381be19f71104629d7f2aa70d6ac3811
   - by: unknown agent (hc t1vm)

@@ -7,10 +7,11 @@
   "title": "Make-3md-the-agent-ready-superset-of-markdown-with-public-benchmarks-and-a-rendering-safe-guarantee",
   "description": "make-3md-the-agent-ready-superset-of-markdown-with-public-benchmarks-and-a-rendering-safe-guarantee",
   "kind": "feature",
-  "state": "approved",
+  "state": "verifying",
+  "canonical_applied": true,
   "base_commit": "6bc871bcf5e9592b84e4af729c5c0b527a3bc553",
   "created_at": 1797180943,
-  "updated_at": 1797181486,
+  "updated_at": 1797182939,
   "affected_specs": [
     "ThreeMD"
   ],

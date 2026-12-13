@@ -24,7 +24,7 @@ Acceptance Criteria
 - The README gains an agent-access pitch section whose claims are exactly the
   committed evidence numbers.
 
-## MODIFIED
+## ADDED
 
 ### REQUIREMENT REQ-ThreeMD-047
 A 3md text document SHALL be a strict superset of markdown: its text form is always
