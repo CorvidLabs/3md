@@ -45,7 +45,7 @@ public struct Parser: Sendable {
         if normalized.hasPrefix("\u{FEFF}") {
             normalized.removeFirst()
         }
-        var lines = normalized.split(separator: "\n", omittingEmptySubsequences: false)
+        let lines = ThreeMDWhitespace.lines(normalized)
 
         let frontmatter = try extractFrontmatter(lines)
         let (version, axis, title, metadata) = try interpretFrontmatter(frontmatter.fields)

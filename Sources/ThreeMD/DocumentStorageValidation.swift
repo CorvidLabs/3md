@@ -166,7 +166,7 @@ internal enum DocumentStorageValidation {
         var fence: Character?
         var planes = 0
         var recordBytes = 0
-        for raw in normalized.split(separator: "\n", omittingEmptySubsequences: false) {
+        for raw in ThreeMDWhitespace.lines(normalized) {
             try DocumentStorageCancellation.check()
             if !started { if ThreeMDWhitespace.trimmedIsDashRule(raw) { started = true }; continue }
             if !body { if ThreeMDWhitespace.trimmedIsDashRule(raw) { body = true }; continue }

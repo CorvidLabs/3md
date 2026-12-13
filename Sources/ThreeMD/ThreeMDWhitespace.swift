@@ -101,6 +101,27 @@ internal enum ThreeMDWhitespace {
         value.unicodeScalars.allSatisfy { contains($0) }
     }
 
+    // MARK: - Line splitting
+
+    /// Splits a line at every `\n`, returning O(1) slices of `source`.
+    ///
+    /// A newline is always its own grapheme cluster (UAX #29 Control), so scanning
+    /// UTF-16 units for `\n` yields exactly the lines a `Character`-based split
+    /// would, without the grapheme-break analysis at every position. The result
+    /// holds one empty slice per boundary, matching `split(omittingEmptySubsequences: false)`.
+    /// - Parameter source: The text to split; it must outlive the result.
+    /// - Returns: The lines of `source`, in order, with no trailing empty line dropped.
+    internal static func lines(_ source: String) -> [Substring] {
+        var lines: [Substring] = []
+        var lineStart = source.startIndex
+        for (offset, unit) in source.utf16.enumerated() where unit == 10 {
+            lines.append(source[lineStart..<String.Index(utf16Offset: offset, in: source)])
+            lineStart = String.Index(utf16Offset: offset + 1, in: source)
+        }
+        lines.append(source[lineStart...])
+        return lines
+    }
+
     // MARK: - UTF-8
 
     /// Returns the byte length of the W scalar that starts at `offset`, or 0 when none does.
