@@ -11,7 +11,7 @@ dependencies = [
 
 [[package]]
 name = "threemd"
-version = "2.2.1"
+version = "2.2.2"
 dependencies = [
  "unicode-normalization",
 ]
