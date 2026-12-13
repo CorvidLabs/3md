@@ -2,6 +2,22 @@
 
 ## [Unreleased]
 
+## [v2.2.2] - 2026-12-13
+
+ThreeMD 2.2.2 speeds up the Rust library's parse and serialize throughput about threefold with no format, API, or behavior change. The Swift and TypeScript libraries are unchanged at their 2.1.0 behavior. See [docs/RELEASE-2.2.2.md](docs/RELEASE-2.2.2.md).
+
+Tag `v2.2.2` is this release commit after hosted CI is green. npm serves `@corvidlabs/threemd` and `@corvidlabs/three-md-element` at 2.2.2 once the publish workflow runs. crates.io serves `threemd` 2.2.2 (published from the maintainer's machine; the `CRATES_IO_TOKEN` repository secret is still unset). The Homebrew formula `threemd` reaches 2.2.2 through the formula workflow.
+
+### Changed
+
+- The Rust `threemd` crate parses the committed performance-gate workloads at 116.5 MiB/s and serializes at 104.8 MiB/s, up from 37.1 and 22.1 at the 2.2.1 crate: 3.1x parse and 4.7x encode over the archived LIBRARIES-9 autoresearch session (37 optimization runs, 17 kept, plus the two hardware runs below). Parity stays 100%: every keep passed the full Rust conformance and interchange suites with byte-identical results.
+- `checksum::update` uses the AArch64 `__crc32d` hardware CRC32 instruction when runtime-detected (kind-2 decode +33%, kind-2 encode +37%), with the existing slicing-by-16 tables as the fallback on every other target. The crate's `#![forbid(unsafe_code)]` became `#![deny(unsafe_code)]` with two scoped, safety-commented functions under Leif's typed gate decision of 2026-12-13; any other unsafe remains a compile error.
+- A validated UTF-8 gateway (`validated`) proves ASCII runs with the vectorized `is_ascii` scan before a proven-safe unchecked conversion; non-ASCII bytes still go through std's validator (kind-2 decode +6%, kind-2 encode +6%).
+
+### Unchanged
+
+- The format (SPEC.md 1.2), the frozen text grammar, all public API signatures, all conformance and interchange fixtures, and the validation strictness are unchanged. LZFSE remains Swift/Apple-only.
+
 ## [v2.2.1] - 2026-10-08
 
 ThreeMD 2.2.1 lets a Godot 4.7 game `load()` an imported `.3md` or `.3mdb` and read its title and plane labels. The format is unchanged. See [docs/RELEASE-2.2.1.md](docs/RELEASE-2.2.1.md).
