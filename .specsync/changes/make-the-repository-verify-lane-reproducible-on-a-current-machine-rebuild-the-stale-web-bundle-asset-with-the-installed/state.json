@@ -11,7 +11,7 @@
   "canonical_applied": true,
   "base_commit": "6e8f04b4641c5c13be60d7653a89cb4722076df9",
   "created_at": 1797176324,
-  "updated_at": 1797176772,
+  "updated_at": 1797183894,
   "affected_specs": [],
   "affected_paths": [
     "js/test/structured.test.ts",

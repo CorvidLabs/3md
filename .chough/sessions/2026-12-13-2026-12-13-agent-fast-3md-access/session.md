@@ -5,7 +5,7 @@ aliases: [2026-12-13-agent-fast-3md-access]
 objective: "Leif's vision (typed 2026-12-13, pi chat): 3md as the human+agent file standard; agents must handle 10k-100k-line documents by addressing planes, not reading whole files — export a plane (e.g. index 500, 6000) as JSON or binary for exact, small context. First build per Leif's answers: public speed benchmarks (agent story: whole-doc parse + plane-extraction latency), then JSON surface at parity across Swift/TypeScript/Rust including plane/range addressing. Question: none open; next: roadmap/SpecSync change scoping."
 intent_scope: ""
 modules: []
-stage: accept
+stage: done
 stage_status: active
 iteration: 1
 callers: []
@@ -21,7 +21,7 @@ bugs: []
 blockers: []
 waiting_on_human: []
 run_consents: []
-next: Continue accept
+next: Continue done
 ---
 # Leif's vision (typed 2026-12-13, pi chat): 3md as the human+agent file standard; agents must handle 10k-100k-line documents by addressing planes, not reading whole files — export a plane (e.g. index 500, 6000) as JSON or binary for exact, small context. First build per Leif's answers: public speed benchmarks (agent story: whole-doc parse + plane-extraction latency), then JSON surface at parity across Swift/TypeScript/Rust including plane/range addressing. Question: none open; next: roadmap/SpecSync change scoping.
 
@@ -106,4 +106,32 @@ Leif's vision (typed 2026-12-13, pi chat): 3md as the human+agent file standard;
   - native_change: make-3md-the-agent-ready-superset-of-markdown-with-public-benchmarks-and-a-rendering-safe-guarantee
   - gate: native:verifying
   - revision: 3cafb4f2946ffa8e603118d51fc1a4a26847b210
+  - by: unknown agent (hc t1vm)
+- 2026-12-13T17:44:10Z · direct-native-write · accept → accept · make-3md-the-agent-ready-superset-of-markdown-with-public-benchmarks-and-a-rendering-safe-guarantee's lifecycle records changed outside Chough: state.json changed, verification.json changed, verification-attempts.json changed; state stays verifying ^t-bc691e
+  - native_change: make-3md-the-agent-ready-superset-of-markdown-with-public-benchmarks-and-a-rendering-safe-guarantee
+  - revision: 7c29712b40871d8a34654a5691887292fffb4c64
+  - direct_write:
+    - change: make-3md-the-agent-ready-superset-of-markdown-with-public-benchmarks-and-a-rendering-safe-guarantee
+    - files:
+      - state.json: changed
+      - verification.json: changed
+      - verification-attempts.json: changed
+    - before_state: verifying
+    - after_state: verifying
+  - by: unknown agent (hc t1vm)
+- 2026-12-13T17:44:10Z · direct-native-write · accept → accept · make-3md-the-agent-ready-superset-of-markdown-with-public-benchmarks-and-a-rendering-safe-guarantee's lifecycle records changed outside Chough: review.json added, review-attempts.json added; state stays verifying ^t-764eab
+  - native_change: make-3md-the-agent-ready-superset-of-markdown-with-public-benchmarks-and-a-rendering-safe-guarantee
+  - revision: 7c29712b40871d8a34654a5691887292fffb4c64
+  - direct_write:
+    - change: make-3md-the-agent-ready-superset-of-markdown-with-public-benchmarks-and-a-rendering-safe-guarantee
+    - files:
+      - review.json: added
+      - review-attempts.json: added
+    - before_state: verifying
+    - after_state: verifying
+  - by: unknown agent (hc t1vm)
+- 2026-12-13T17:44:10Z · advance · accept → done · native:archived ^t-2ecc55
+  - native_change: make-3md-the-agent-ready-superset-of-markdown-with-public-benchmarks-and-a-rendering-safe-guarantee
+  - gate: native:archived
+  - revision: 7c29712b40871d8a34654a5691887292fffb4c64
   - by: unknown agent (hc t1vm)
