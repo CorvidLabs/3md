@@ -207,7 +207,7 @@ internal enum DocumentStorageValidation {
 
         func isPlaneDirective(_ from: Int, _ end: Int) -> Bool {
             guard end - from >= 6 else { return false }
-            let marker: [UInt8] = [64, 112, 108, 97, 110, 101] // "@plane"
+            let marker: [UInt8] = [64, 112, 108, 97, 110, 101]  // "@plane"
             for offset in 0..<6 where base[from + offset] != marker[offset] { return false }
             return end - from == 6 || base[from + 6] == 32 || base[from + 6] == 9
         }

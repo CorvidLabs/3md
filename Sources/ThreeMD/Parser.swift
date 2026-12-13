@@ -53,7 +53,8 @@ public struct Parser: Sendable {
 
         let frontmatter = try extractFrontmatter(lines)
         let (version, axis, title, metadata) = try interpretFrontmatter(frontmatter.fields)
-        let (preamble, planes) = try parseBody(lines[frontmatter.bodyStart...], startingAtLine: frontmatter.bodyStartLine)
+        let bodyLines = lines[frontmatter.bodyStart...]
+        let (preamble, planes) = try parseBody(bodyLines, startingAtLine: frontmatter.bodyStartLine)
 
         return Document(
             version: version,
