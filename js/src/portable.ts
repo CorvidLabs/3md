@@ -13,8 +13,17 @@ export function isFoundationWhitespace(unit: number): boolean {
 
 /** Linear trimming preserves the frozen Foundation whitespace behavior on every runtime. */
 export function trimFoundationWhitespace(value: string, signal?: AbortSignal): string {
+  // Most lines need no trimming: one cancellation check (the loop's first
+  // iteration would make anyway) and both ends settle it without entering the
+  // modulo-checked scan. The empty string keeps the original's no-check path.
+  if (value.length === 0) return value;
+  checkCancellation(signal);
+  const fastEnd = value.length;
+  if (!isFoundationWhitespace(value.charCodeAt(0)) && !isFoundationWhitespace(value.charCodeAt(fastEnd - 1))) {
+    return value;
+  }
   let start = 0;
-  let end = value.length;
+  let end = fastEnd;
   while (start < end) {
     if (start % 4096 === 0) checkCancellation(signal);
     const unit = value.charCodeAt(start);
