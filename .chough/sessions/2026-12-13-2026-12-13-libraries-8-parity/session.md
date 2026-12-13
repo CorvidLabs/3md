@@ -5,7 +5,7 @@ aliases: [2026-12-13-libraries-8-parity]
 objective: "Leif approved (pi chat 2026-12-13, 'yes' to 'Want me to scope it as a LIBRARIES-8 change and start with profiling the Swift parser?'): LIBRARIES-8 parity — port the Rust throughput loop's portable wins to Swift and TypeScript. Start: profile the Swift parser, then scope the SpecSync change with evidence."
 intent_scope: ""
 modules: []
-stage: accept
+stage: done
 stage_status: active
 iteration: 1
 callers: []
@@ -25,7 +25,7 @@ bugs: []
 blockers: []
 waiting_on_human: []
 run_consents: []
-next: Continue accept
+next: Continue done
 ---
 # Leif approved (pi chat 2026-12-13, 'yes' to 'Want me to scope it as a LIBRARIES-8 change and start with profiling the Swift parser?'): LIBRARIES-8 parity — port the Rust throughput loop's portable wins to Swift and TypeScript. Start: profile the Swift parser, then scope the SpecSync change with evidence.
 
@@ -94,4 +94,23 @@ Leif approved (pi chat 2026-12-13, 'yes' to 'Want me to scope it as a LIBRARIES-
   - native_change: port-the-portable-threemd-throughput-wins-to-swift-and-typescript-and-build-their-perf-harnes
   - gate: native:approved
   - revision: 40afa6265b77e36098ff98718d9ac0749b6ad397
+  - by: unknown agent (hc t1vm)
+- 2026-12-13T22:17:01Z · direct-native-write · accept → accept · port-the-portable-threemd-throughput-wins-to-swift-and-typescript-and-build-their-perf-harnes's lifecycle records changed outside Chough: state.json changed, review.json added, review-attempts.json added, verification.json added, verification-attempts.json added; state approved → verifying ^t-30e173
+  - native_change: port-the-portable-threemd-throughput-wins-to-swift-and-typescript-and-build-their-perf-harnes
+  - revision: e4ff1e8f6f0b7f6da1fe97e4410354e78883e64f
+  - direct_write:
+    - change: port-the-portable-threemd-throughput-wins-to-swift-and-typescript-and-build-their-perf-harnes
+    - files:
+      - state.json: changed
+      - review.json: added
+      - review-attempts.json: added
+      - verification.json: added
+      - verification-attempts.json: added
+    - before_state: approved
+    - after_state: verifying
+  - by: unknown agent (hc t1vm)
+- 2026-12-13T22:17:01Z · advance · accept → done · native:archived ^t-df2d49
+  - native_change: port-the-portable-threemd-throughput-wins-to-swift-and-typescript-and-build-their-perf-harnes
+  - gate: native:archived
+  - revision: e4ff1e8f6f0b7f6da1fe97e4410354e78883e64f
   - by: unknown agent (hc t1vm)
