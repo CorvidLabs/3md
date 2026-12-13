@@ -113,10 +113,15 @@ internal enum ThreeMDWhitespace {
     /// - Returns: The lines of `source`, in order, with no trailing empty line dropped.
     internal static func lines(_ source: String) -> [Substring] {
         var lines: [Substring] = []
-        var lineStart = source.startIndex
-        for (offset, unit) in source.utf16.enumerated() where unit == 10 {
-            lines.append(source[lineStart..<String.Index(utf16Offset: offset, in: source)])
-            lineStart = String.Index(utf16Offset: offset + 1, in: source)
+        let utf16 = source.utf16
+        var lineStart = utf16.startIndex
+        var cursor = lineStart
+        while cursor != utf16.endIndex {
+            if utf16[cursor] == 10 {
+                lines.append(source[lineStart..<cursor])
+                lineStart = utf16.index(after: cursor)
+            }
+            cursor = utf16.index(after: cursor)
         }
         lines.append(source[lineStart...])
         return lines

@@ -64,6 +64,10 @@ func report(_ label: String, bytes: Int, seconds: Double) -> Double {
     return rate
 }
 
+nonisolated(unsafe) var onlyOpsStorage: Set<String> = []
+
+func enabled(_ name: String) -> Bool { onlyOpsStorage.isEmpty || onlyOpsStorage.contains(name) }
+
 let arguments = Array(CommandLine.arguments.dropFirst())
 var samples = 7
 var benchDir = "bench"
@@ -74,6 +78,8 @@ while let argument = iterator.next() {
         if let value = iterator.next(), let parsed = Int(value) { samples = parsed }
     case "--bench-dir":
         if let value = iterator.next() { benchDir = value }
+    case "--ops":
+        if let value = iterator.next() { onlyOpsStorage = Set(value.split(separator: ",").map(String.init)) }
     default:
         break
     }
@@ -96,20 +102,20 @@ for input in inputs {
     if !isCorpus { print("\(input.name): \(input.bytes.count) bytes") }
 
     // Warm-up passes.
-    _ = try timeOperation { [input] in try Parser().parse(input.text).planes.count }
-    _ = try timeOperation { [input] in try DocumentStorageCodec.decode(Data(input.kind2)).planes.count }
-    _ = try timeOperation { [input] in try DocumentStorageCodec.encode(input.document, format: .text).count }
-    _ = try timeOperation { [input] in try DocumentStorageCodec.encode(input.document, format: .binary(compression: .none)).count }
+    if enabled("legacy") { _ = try timeOperation { [input] in try Parser().parse(input.text).planes.count } }
+    if enabled("kind2-decode") { _ = try timeOperation { [input] in try DocumentStorageCodec.decode(Data(input.kind2)).planes.count } }
+    if enabled("text-encode") { _ = try timeOperation { [input] in try DocumentStorageCodec.encode(input.document, format: .text).count } }
+    if enabled("kind2-encode") { _ = try timeOperation { [input] in try DocumentStorageCodec.encode(input.document, format: .binary(compression: .none)).count } }
 
     var legacyTimes: [Double] = []
     var kind2DecodeTimes: [Double] = []
     var textEncodeTimes: [Double] = []
     var kind2EncodeTimes: [Double] = []
     for _ in 0..<samples {
-        legacyTimes.append(try timeOperation { [input] in try Parser().parse(input.text).planes.count })
-        kind2DecodeTimes.append(try timeOperation { [input] in try DocumentStorageCodec.decode(Data(input.kind2)).planes.count })
-        textEncodeTimes.append(try timeOperation { [input] in try DocumentStorageCodec.encode(input.document, format: .text).count })
-        kind2EncodeTimes.append(try timeOperation { [input] in try DocumentStorageCodec.encode(input.document, format: .binary(compression: .none)).count })
+        if enabled("legacy") { legacyTimes.append(try timeOperation { [input] in try Parser().parse(input.text).planes.count }) }
+        if enabled("kind2-decode") { kind2DecodeTimes.append(try timeOperation { [input] in try DocumentStorageCodec.decode(Data(input.kind2)).planes.count }) }
+        if enabled("text-encode") { textEncodeTimes.append(try timeOperation { [input] in try DocumentStorageCodec.encode(input.document, format: .text).count }) }
+        if enabled("kind2-encode") { kind2EncodeTimes.append(try timeOperation { [input] in try DocumentStorageCodec.encode(input.document, format: .binary(compression: .none)).count }) }
     }
 
     let legacy = median(legacyTimes)
@@ -139,10 +145,10 @@ func mibPerSecond(bytes: Int, times: [Double]) -> Double {
     return (Double(bytes) / (1024 * 1024)) / total
 }
 
-let legacyRate = mibPerSecond(bytes: legacyBytes, times: legacyTotals)
-let kind2DecodeRate = mibPerSecond(bytes: kind2DecodeBytes, times: kind2DecodeTotals)
-let textEncodeRate = mibPerSecond(bytes: textEncodeBytes, times: textEncodeTotals)
-let kind2EncodeRate = mibPerSecond(bytes: kind2EncodeBytes, times: kind2EncodeTotals)
+let legacyRate = enabled("legacy") ? mibPerSecond(bytes: legacyBytes, times: legacyTotals) : 0
+let kind2DecodeRate = enabled("kind2-decode") ? mibPerSecond(bytes: kind2DecodeBytes, times: kind2DecodeTotals) : 0
+let textEncodeRate = enabled("text-encode") ? mibPerSecond(bytes: textEncodeBytes, times: textEncodeTotals) : 0
+let kind2EncodeRate = enabled("kind2-encode") ? mibPerSecond(bytes: kind2EncodeBytes, times: kind2EncodeTotals) : 0
 
 print("METRIC swift_legacy_parse_MiB_s=\(String(format: "%.3f", legacyRate))")
 print("METRIC swift_kind2_decode_MiB_s=\(String(format: "%.3f", kind2DecodeRate))")
