@@ -26,3 +26,9 @@ artifact: testing
 - `fledge trust verify` before the change is called complete
 
 CI does not allocate 1 GB or 5 GB. The 64 MiB memory and mid-CRC samples keep an explicit limit.
+
+## Requirement evidence
+
+| Requirement | Canonical requirement | Planned tests | Evidence |
+|---|---|---|---|
+| No absolute storage ceilings | REQ-ThreeMD-049 (renumbered from 043 during the 2026-12-13 archive sweep; 043 was claimed in the living tree by the gdscript record) | Default limits encode/decode 64 MiB + 1 letters and 100,001-line documents in Swift, TypeScript and Rust; 5 GiB accepted, zero rejected; widened LEB128 vectors (`80 80 80 80 01`, `80 80 80 80 14`, `ff ff ff ff 01`); kind-2 D10 saturation; local 1 GB round trip | Done — merged as PR #73 with its tests and updated fixtures; SPEC.md/module spec/README describe the default; `fledge trust verify` exit 0 on the 2026-12-13 tree |

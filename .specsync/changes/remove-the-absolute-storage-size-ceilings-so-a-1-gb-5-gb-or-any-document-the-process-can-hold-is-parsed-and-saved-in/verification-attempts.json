@@ -20,6 +20,16 @@
       "commands": [],
       "requirement_ids": [],
       "refusal": "tasks.md contains incomplete tasks: finish the 1 open task in `.specsync/changes/remove-the-absolute-storage-size-ceilings-so-a-1-gb-5-gb-or-any-document-the-process-can-hold-is-parsed-and-saved-in/tasks.md` (line 16: \"Ask for definition approval. Do not self-approve, accept, or archive.\") and mark it `[x]`, then re-run `specsync change check remove-the-absolute-storage-size-ceilings-so-a-1-gb-5-gb-or-any-document-the-process-can-hold-is-parsed-and-saved-in --commit`"
+    },
+    {
+      "timestamp": 1797184738,
+      "commit": "a32ace84f8a9e6eb8b06f7e9aa175d818576eab4",
+      "contract_digest": "",
+      "workspace_digest": "",
+      "passed": false,
+      "commands": [],
+      "requirement_ids": [],
+      "refusal": "verification cannot start: no requirement evidence for REQ-ThreeMD-049; add a row for it to the `## Requirement evidence` table in .specsync/changes/remove-the-absolute-storage-size-ceilings-so-a-1-gb-5-gb-or-any-document-the-process-can-hold-is-parsed-and-saved-in/testing.md"
     }
   ]
 }
