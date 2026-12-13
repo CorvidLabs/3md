@@ -1,0 +1,42 @@
+{
+  "timestamp": 1797183896,
+  "commit": "6a434a235f61e80dc305a4f9c0a94afa1c4e290c",
+  "contract_digest": "96b5817007b2bfbbd1ef2e957c1cfbca5f899113051c6820f21697f3c2825e73",
+  "execution_digest": "73690ca311c8e29dcbaf72273573fc58e05f6d17235d4799f834545615838d7b",
+  "workspace_digest": "4a8d5415e883add5963cb01708429d9c24827a95c7822b689fd6913c3d00c61a",
+  "acceptance_input_digest": "d44711f1fc3e6769e01834ff641df2246b2d60adbf8dab63b8cc4cf3f2ca4aff",
+  "acceptance_manifest": {
+    "schema_version": 1,
+    "entries": [
+      {
+        "path": "js/test/structured.test.ts",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "45dacdc36809bdafa22083ab27426cf73881dcfd6c0efbbb37c9d5da76861ca9",
+        "entry_digest": "05832a2116962adc610cb22c60ba5fec24819e56065c7e2be096841ffe63a297",
+        "owners": [
+          "@exact:test"
+        ]
+      },
+      {
+        "path": "web/assets/three-md.js",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "db993effc6f5e4704e41211aa4586176759a66e9cbaf3f881ca5ce9c5cd933e0",
+        "entry_digest": "0adca26ab4aa82b9dee10922d957126ff8eadac8d53deac8f4acf95bc60f6be4",
+        "owners": [
+          "@exact:delivery"
+        ]
+      }
+    ]
+  },
+  "passed": true,
+  "commands": [
+    {
+      "command": "specsync check (no spec in scope)",
+      "success": true,
+      "exit_code": 0
+    }
+  ],
+  "requirement_ids": []
+}

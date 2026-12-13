@@ -7,11 +7,11 @@
   "title": "Make the repository verify lane reproducible on a current machine: rebuild the stale web bundle asset with the installed Bun (Leif approved committing this bundle artifact) and correct the js Unicode-skew test's runtime-conditional premise so it asserts the library's pinned unicode-normalization behavior instead of branching on the runtime's Unicode version",
   "description": "Make the repository verify lane reproducible on a current machine: rebuild the stale web bundle asset with the installed Bun (Leif approved committing this bundle artifact) and correct the js Unicode-skew test's runtime-conditional premise so it asserts the library's pinned unicode-normalization behavior instead of branching on the runtime's Unicode version",
   "kind": "bug_fix",
-  "state": "verifying",
+  "state": "archived",
   "canonical_applied": true,
   "base_commit": "6e8f04b4641c5c13be60d7653a89cb4722076df9",
   "created_at": 1797176324,
-  "updated_at": 1797183898,
+  "updated_at": 1797183943,
   "affected_specs": [],
   "affected_paths": [
     "js/test/structured.test.ts",

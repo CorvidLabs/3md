@@ -1,6 +1,6 @@
 ---
 id: make-the-repository-verify-lane-reproducible-on-a-current-machine-rebuild-the-stale-web-bundle-asset-with-the-installed
-state: verifying
+state: archived
 type: bug_fix
 base_commit: 6e8f04b4641c5c13be60d7653a89cb4722076df9
 ---
