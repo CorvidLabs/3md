@@ -37,6 +37,17 @@ export class InvalidUnicodeError extends Error {
 /** Counts without allocating an encoded copy and rejects unpaired UTF-16 surrogates. */
 export function utf8Length(text: string, signal?: AbortSignal): number {
   const length = text.length;
+  if (length === 0) return 0;
+  checkCancellation(signal);
+  if (length >= 512 && typeof text.isWellFormed === "function") {
+    // Native fast path: isWellFormed rejects exactly the strings the scalar loop
+    // below rejects (any unpaired surrogate), and TextEncoder counts the UTF-8
+    // bytes natively instead of one interpreted branch per code unit.
+    if (!text.isWellFormed()) throw new InvalidUnicodeError();
+    const count = new TextEncoder().encode(text).length;
+    checkCancellation(signal);
+    return count;
+  }
   let count = 0;
   let index = 0;
   // Cancellation is checked before every block of 4,096 code units; the inner loop has no per-unit check.
