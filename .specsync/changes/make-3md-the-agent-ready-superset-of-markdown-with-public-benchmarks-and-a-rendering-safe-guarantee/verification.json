@@ -1,0 +1,19 @@
+{
+  "timestamp": 1797182941,
+  "commit": "03ffc3c68738e3900f755c7fe07c8d24109f3573",
+  "contract_digest": "fba73f8c436f285874711adf3ebba5ec9e62d6a1183cd63785cabe69f20f5221",
+  "execution_digest": "f2effeb0e47954486f0e9dd4fdd9401137a402612e464532c85f8f564f751ebc",
+  "workspace_digest": "de7291ca2b0609662d935de727cb5c9fac93b1c739e91ef7576aa9d790f4a0c4",
+  "passed": true,
+  "commands": [
+    {
+      "command": "specsync check --spec ThreeMD",
+      "success": true,
+      "exit_code": 0
+    }
+  ],
+  "requirement_ids": [
+    "REQ-ThreeMD-047",
+    "REQ-ThreeMD-048"
+  ]
+}

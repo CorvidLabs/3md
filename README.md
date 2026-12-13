@@ -138,6 +138,31 @@ with the author declaring what that axis means. Nothing comparable ships today;
 the closest prior art renders existing Markdown into 3D rather than giving the
 text a depth dimension of its own.
 
+## 3md for agents
+
+A 10,000-line Markdown file is a blob an agent has to swallow whole. A large 3md
+document is not: it is thousands of addressed planes, and an agent asks for the
+ones it needs. Measured on one pinned corpus — 8,000 planes, 64,011 lines, 2.7 MB
+([generator-pinned](scripts/bench/generate-agent-corpus.mjs), evidence in
+[docs/evidence/agent-speed-3md](docs/evidence/agent-speed-3md/benchmark-2026-12-13.md)):
+
+- **Obtaining one plane (z=500) end to end — decode the whole document, then
+  select — costs 3.6–3.9 ms in Rust, ~29 ms in TypeScript, ~68 ms in Swift.** The
+  selection step itself is 1–11 µs. Load the binary and the addressable surface
+  is effectively free; a dedicated partial-read API is the next step.
+- Whole-document throughput (canonical MiB/s): text parse 568 (Rust), 87
+  (TypeScript), 37 (Swift); binary decode 677–704 (Rust), 276–280 (TypeScript),
+  463–468 (Swift). Every number as measured, both runs, spread included — no
+  normalization.
+- 3md is a strict superset of Markdown, so adoption is one-directional and
+  reversible: the frontmatter magic marker (`3md: 1.0`) is the format identity,
+  never the file extension. A 3md document rendered by a plain Markdown viewer
+  shows a short frontmatter block, each `@plane` line as a readable label, and
+  every body natively — see the
+  [rendering-safety evidence](docs/evidence/agent-speed-3md/rendering-safety.md).
+  Tools that do not know 3md still read every 3md file. Run the numbers yourself:
+  `scripts/bench/public/run-all.sh`.
+
 ## Text file and binary
 
 Two saves of one document. The pictures in this section are the same frames both ways.

@@ -9,7 +9,7 @@ stage: intent
 stage_status: active
 iteration: 1
 callers: []
-native_change: ""
+native_change: speed-up-rust-threemd-parse-and-serialize-throughput-under-an-autoresearch-benchmark-loop-libraries-9-faster-legacy
 pr: ""
 criteria: [LIBRARIES-9]
 requirements: []
