@@ -1,0 +1,16 @@
+{
+  "schema_version": 2,
+  "change_id": "update-the-public-docs-for-the-published-2-2-2-release-and-evolve-req-three-md-044-to-the-shipped-state",
+  "reviewer": "0xLeif",
+  "provenance": {
+    "schema_version": 1,
+    "provider": "github_actions_check",
+    "required_check": "SpecSync scoped review"
+  },
+  "verdict": "pass",
+  "implementation_commit": "70b85f5ceabe3f1c32024de3d8ca5fda8d889799",
+  "contract_digest": "66acf3857db48698bc4fe61df562ab88fe4688e4af9dc99c80e6017288b943c1",
+  "execution_digest": "040969aa897a47e3bb070d7fe948618c366799cf207f72b267bc95697aceb083",
+  "workspace_digest": "bb96df157c438e32591bedccd1bef71b7967bce0622226544147c2f8b2f8de50",
+  "timestamp": 1797192707
+}

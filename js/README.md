@@ -22,9 +22,9 @@ exhaustive proof for arbitrary inputs or every runtime.
 bun add @corvidlabs/threemd
 ```
 
-npm serves `@corvidlabs/threemd` 2.2.1. Older GitHub Packages scope
+npm serves `@corvidlabs/threemd` 2.2.2. Older GitHub Packages scope
 configuration must be changed when adopting the public npm release. See the
-[2.2.1 release notes](../docs/RELEASE-2.2.1.md).
+[2.2.2 release notes](../docs/RELEASE-2.2.2.md).
 
 ## Usage
 

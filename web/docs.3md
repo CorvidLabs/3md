@@ -31,15 +31,17 @@ one free axis: stack your content into **planes** and tell the reader what the
 depth means. Time for a daily planner. Frames for an animation. Layers for
 annotations. Space for a scene.
 
-ThreeMD 2.2.1 is the current library. Tag `v2.2.1` is `5411a9a`, and the
-GitHub release was published on 2026-10-08. The text file is the `.3md` you
+ThreeMD 2.2.2 is the current library. Tag `v2.2.2` is `33f04d0`, and the
+GitHub release was published on 2026-12-13. The text file is the `.3md` you
 edit. Binary stores those same frames as fields (`.binary`, payload kind 2).
 Kind 1 is deprecated. A file is parsed and saved at whatever size the process
-can hold. Linked file composition from 2.0.0 remains. npm serves 2.2.1.
-crates.io still serves `threemd` 2.1.0. The Homebrew formula `threemd` is
-2.2.1. See
+can hold. Linked file composition from 2.0.0 remains. The 2.2.2 release speeds
+up the Rust library about threefold (116.5 MiB/s parse, 104.8 MiB/s encode on
+the committed performance-gate workloads) with no format, API, or behavior
+change. npm and crates.io serve 2.2.2; the Homebrew formula update awaits its
+tap secret. See
 [Text file and binary](#text-file-and-binary), the
-[2.2.1 release notes](docs/RELEASE-2.2.1.md), and
+[2.2.2 release notes](docs/RELEASE-2.2.2.md), and
 [linked file composition](docs/FILE-COMPOSITION.md).
 
 ## Browser viewer
@@ -157,6 +159,31 @@ stack of frames. 3md keeps Markdown's plain-text simplicity and adds one axis,
 with the author declaring what that axis means. Nothing comparable ships today;
 the closest prior art renders existing Markdown into 3D rather than giving the
 text a depth dimension of its own.
+
+## 3md for agents
+
+A 10,000-line Markdown file is a blob an agent has to swallow whole. A large 3md
+document is not: it is thousands of addressed planes, and an agent asks for the
+ones it needs. Measured on one pinned corpus — 8,000 planes, 64,011 lines, 2.7 MB
+([generator-pinned](scripts/bench/generate-agent-corpus.mjs), evidence in
+[docs/evidence/agent-speed-3md](docs/evidence/agent-speed-3md/benchmark-2026-12-13.md)):
+
+- **Obtaining one plane (z=500) end to end — decode the whole document, then
+  select — costs 3.6–3.9 ms in Rust, ~29 ms in TypeScript, ~68 ms in Swift.** The
+  selection step itself is 1–11 µs. Load the binary and the addressable surface
+  is effectively free; a dedicated partial-read API is the next step.
+- Whole-document throughput (canonical MiB/s): text parse 568 (Rust), 87
+  (TypeScript), 37 (Swift); binary decode 677–704 (Rust), 276–280 (TypeScript),
+  463–468 (Swift). Every number as measured, both runs, spread included — no
+  normalization.
+- 3md is a strict superset of Markdown, so adoption is one-directional and
+  reversible: the frontmatter magic marker (`3md: 1.0`) is the format identity,
+  never the file extension. A 3md document rendered by a plain Markdown viewer
+  shows a short frontmatter block, each `@plane` line as a readable label, and
+  every body natively — see the
+  [rendering-safety evidence](docs/evidence/agent-speed-3md/rendering-safety.md).
+  Tools that do not know 3md still read every 3md file. Run the numbers yourself:
+  `scripts/bench/public/run-all.sh`.
 
 ## Text file and binary
 
@@ -347,7 +374,7 @@ A one-plane body of 64 letters `a` is the tiny file that grows: text 106 bytes, 
 Add the package to your `Package.swift`:
 
 ```swift
-.package(url: "https://github.com/CorvidLabs/3md", from: "2.2.1")
+.package(url: "https://github.com/CorvidLabs/3md", from: "2.2.2")
 ```
 
 Then depend on the `ThreeMD` library product:
@@ -356,14 +383,15 @@ Then depend on the `ThreeMD` library product:
 .product(name: "ThreeMD", package: "3md")
 ```
 
-`from: "2.2.1"` resolves from tag `v2.2.1`. npm serves 2.2.1. crates.io still
-serves `threemd` 2.1.0. The Homebrew formula `threemd` is 2.2.1. Read the
+`from: "2.2.2"` resolves from tag `v2.2.2`. npm and crates.io serve 2.2.2.
+The Homebrew formula update awaits its tap secret. Read the
 [2.1 migration notes](docs/MIGRATION-2.1.md) before upgrading: a 2.0 reader
 rejects kind 2, and Rust's canonical number spelling changes for 92 powers of
 two. The [2.0 migration guide](docs/RELEASE-2.0.0.md#migrating-an-existing-host)
 still covers the earlier lossy-serialization change. The
-[2.2.1 release notes](docs/RELEASE-2.2.1.md) cover the Godot load fix. The
-[2.2.0 release notes](docs/RELEASE-2.2.0.md) cover the Godot addon.
+[2.2.2 release notes](docs/RELEASE-2.2.2.md) cover the Rust throughput
+release. The [2.2.1 release notes](docs/RELEASE-2.2.1.md) cover the Godot load
+fix. The [2.2.0 release notes](docs/RELEASE-2.2.0.md) cover the Godot addon.
 
 ### JavaScript / TypeScript
 
@@ -379,8 +407,8 @@ public npm registry. Install with:
 bun add @corvidlabs/threemd
 ```
 
-npm serves `@corvidlabs/threemd` 2.2.1 and `@corvidlabs/three-md-element`
-2.2.1. If an older installation maps
+npm serves `@corvidlabs/threemd` 2.2.2 and `@corvidlabs/three-md-element`
+2.2.2. If an older installation maps
 `@corvidlabs` to GitHub Packages, point that scope at the public npm registry.
 The web component keeps text rendering; the library exports the storage,
 composition, linked-file and editing APIs.
@@ -410,9 +438,10 @@ targets crates.io. Install an available published version with:
 cargo add threemd
 ```
 
-crates.io serves `threemd` 2.1.0. The 2.2.1 crate publish failed because
-`CRATES_IO_TOKEN` is not configured. The crate manifest in this repository
-reads 2.2.1. The crate still pins
+crates.io serves `threemd` 2.2.2, published from the maintainer's machine
+because the `CRATES_IO_TOKEN` repository secret is not configured; the
+cargo-publish workflow takes over once the secret exists. The crate manifest in
+this repository reads 2.2.2. The crate still pins
 `unicode-normalization =0.1.25`. Its serde/serde_json dependencies are
 development-only.
 
@@ -686,8 +715,9 @@ storage has no fixed size stop. ThreeMD 2.1.0 is tag `v2.1.0`, published on
 2026-10-08. Sculpt.3md was nested on main after that tag. ThreeMD 2.2.0 is tag
 `v2.2.0` at `54a6f30` and adds the Godot 4.7 addon. ThreeMD 2.2.1 is tag
 `v2.2.1` at `5411a9a`. A Godot 4.7 game can `load()` an imported `.3md` or
-`.3mdb`. npm serves 2.2.1. crates.io still serves `threemd` 2.1.0. The
-Homebrew formula `threemd` is 2.2.1. Older `3md: 0.1` documents remain valid:
+.3mdb. ThreeMD 2.2.2 is tag `v2.2.2` at `33f04d0` and speeds up the Rust
+library about threefold with no format, API, or behavior change. npm and
+crates.io serve 2.2.2. The Homebrew formula update awaits its tap secret. Older `3md: 0.1` documents remain valid:
 the parser is version-lenient
 and never rejects a document by its version string. See the
 [2.2.1 release notes](docs/RELEASE-2.2.1.md).
@@ -2119,6 +2149,22 @@ container/profile versions do not change. Placement remains a host concern.
 
 ## [Unreleased]
 
+## [v2.2.2] - 2026-12-13
+
+ThreeMD 2.2.2 speeds up the Rust library's parse and serialize throughput about threefold with no format, API, or behavior change. The Swift and TypeScript libraries are unchanged at their 2.1.0 behavior. See [docs/RELEASE-2.2.2.md](docs/RELEASE-2.2.2.md).
+
+Tag `v2.2.2` is this release commit after hosted CI is green. npm serves `@corvidlabs/threemd` and `@corvidlabs/three-md-element` at 2.2.2 once the publish workflow runs. crates.io serves `threemd` 2.2.2 (published from the maintainer's machine; the `CRATES_IO_TOKEN` repository secret is still unset). The Homebrew formula `threemd` reaches 2.2.2 through the formula workflow.
+
+### Changed
+
+- The Rust `threemd` crate parses the committed performance-gate workloads at 116.5 MiB/s and serializes at 104.8 MiB/s, up from 37.1 and 22.1 at the 2.2.1 crate: 3.1x parse and 4.7x encode over the archived LIBRARIES-9 autoresearch session (37 optimization runs, 17 kept, plus the two hardware runs below). Parity stays 100%: every keep passed the full Rust conformance and interchange suites with byte-identical results.
+- `checksum::update` uses the AArch64 `__crc32d` hardware CRC32 instruction when runtime-detected (kind-2 decode +33%, kind-2 encode +37%), with the existing slicing-by-16 tables as the fallback on every other target. The crate's `#![forbid(unsafe_code)]` became `#![deny(unsafe_code)]` with two scoped, safety-commented functions under Leif's typed gate decision of 2026-12-13; any other unsafe remains a compile error.
+- A validated UTF-8 gateway (`validated`) proves ASCII runs with the vectorized `is_ascii` scan before a proven-safe unchecked conversion; non-ASCII bytes still go through std's validator (kind-2 decode +6%, kind-2 encode +6%).
+
+### Unchanged
+
+- The format (SPEC.md 1.2), the frozen text grammar, all public API signatures, all conformance and interchange fixtures, and the validation strictness are unchanged. LZFSE remains Swift/Apple-only.
+
 ## [v2.2.1] - 2026-10-08
 
 ThreeMD 2.2.1 lets a Godot 4.7 game `load()` an imported `.3md` or `.3mdb` and read its title and plane labels. The format is unchanged. See [docs/RELEASE-2.2.1.md](docs/RELEASE-2.2.1.md).
@@ -2295,11 +2341,10 @@ Verification: the pinned Trust 1.2.2 gate passed on macOS at commit `d6eb66f`, t
 Where the format and its tooling are headed. Confidence is a rough 0 to 100 read
 on how sure we are a step is the right next move and will land cleanly.
 
-## Next (after the 2.2.1 release)
+## Next (after the 2.2.2 release)
 
-ThreeMD 2.2.1 is published. Tag `v2.2.1` is `5411a9a`. npm serves 2.2.1.
-crates.io still serves `threemd` 2.1.0. The Homebrew formula `threemd` is
-2.2.1.
+ThreeMD 2.2.2 is published. Tag `v2.2.2` is `33f04d0`. npm and crates.io
+serve 2.2.2. The Homebrew formula update awaits its tap secret.
 Kind 1 stays readable. Follow-ups: CLI binary commands, interchange protocol 2,
 the 2.0 reader compatibility job, the CI performance gate, and hosted Godot CI.
 Sculpt.3md is nested at `apps/sculpt` and is not one of those format follow-ups.
@@ -2380,10 +2425,10 @@ Two independent numbers, kept distinct on purpose:
   The grammar proposals in [docs/PROPOSALS.md](docs/PROPOSALS.md) (per-plane
   timing hints, `@asset`, `@include`) remain unimplemented, so the format is 1.0.
 - Each implementation is its own package with its own semver. The published
-  Swift tag is `v2.2.1`. npm serves `@corvidlabs/threemd` and
-  `@corvidlabs/three-md-element` at **2.2.1**. crates.io still serves
-  `threemd` at **2.1.0**. Manifests in this repository read **2.2.1**. The
-  Homebrew formula `threemd` is **2.2.1**.
+  Swift tag is `v2.2.2`. npm serves `@corvidlabs/threemd` and
+  `@corvidlabs/three-md-element` at **2.2.2**. crates.io serves `threemd` at
+  **2.2.2**. Manifests in this repository read **2.2.2**. The Homebrew formula
+  update awaits its tap secret.
   The VS Code extension is a
   local VSIX and is not in a marketplace. The Godot addon is copied from
   `gdscript/addons/threemd`. Sculpt.3md is an app in this repository, not a
@@ -2561,6 +2606,25 @@ to acknowledge a report within a few business days.
 
 @plane z=7 label="AGENTS" file="AGENTS.md"
 # 3md
+
+## 2.2.2
+
+On 2026-12-13 Leif asked to release 2.2.2 and authorized uploading the crate to
+crates.io from this machine. The only product change is Rust throughput: the
+LIBRARIES-9 autoresearch session (37 runs) plus the hardware CRC32 and validated
+UTF-8 runs lift the Rust library to 116.5 MiB/s parse and 104.8 MiB/s encode on
+the committed performance-gate workloads (3.1x/4.7x the 2.2.1 crate), with
+parity 100% and no format, API, or behavior change. Leif's typed gate decision
+of 2026-12-13 scoped the crate's unsafe policy: `#![forbid(unsafe_code)]`
+became `#![deny(unsafe_code)]`, allowing unsafe only in `checksum::update`'s
+AArch64 `__crc32d` path and the `validated` UTF-8 gateway, each with safety
+comments; any other unsafe remains a compile error. The decision and evidence
+live in `knowledge/journal/2026-12-14-scoped-unsafe-lift-crc32-utf8.md` and
+PR #106. Swift and TypeScript stay the 2.1.0 library. Package manifests read
+2.2.2. crates.io publishes from the maintainer's machine because
+`CRATES_IO_TOKEN` is still unset; the cargo-publish workflow remains configured
+and will take over once the secret exists. Do not publish or weaken a trust
+gate from this note. The Godot SpecSync definition stays an unapproved draft.
 
 ## 2.2.1
 
