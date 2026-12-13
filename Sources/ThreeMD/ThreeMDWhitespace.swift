@@ -48,6 +48,45 @@ internal enum ThreeMDWhitespace {
         return String(scalars[trimmedRange(of: scalars)])
     }
 
+    /// Returns whether the trimmed span of a line starts with `prefix`, without allocating a trimmed String.
+    /// - Parameters:
+    ///   - value: The line to test.
+    ///   - prefix: The scalar-wise prefix to look for after trimming W.
+    /// - Returns: `true` when the trimmed line starts with the prefix.
+    internal static func trimmedHasPrefix(_ value: Substring, _ prefix: String) -> Bool {
+        let scalars = value.unicodeScalars
+        var start = scalars.startIndex
+        var end = scalars.endIndex
+        while start < end, contains(scalars[start]) { start = scalars.index(after: start) }
+        while start < end {
+            let previous = scalars.index(before: end)
+            guard contains(scalars[previous]) else { break }
+            end = previous
+        }
+        var line = scalars[start..<end].makeIterator()
+        for target in prefix.unicodeScalars {
+            guard let scalar = line.next(), scalar == target else { return false }
+        }
+        return true
+    }
+
+    /// Returns whether the trimmed span of a line is exactly `\"---\"`, without allocating a trimmed String.
+    /// - Parameter value: The line to test.
+    /// - Returns: `true` when the trimmed line is exactly three hyphens.
+    internal static func trimmedIsDashRule(_ value: Substring) -> Bool {
+        let scalars = value.unicodeScalars
+        var start = scalars.startIndex
+        var end = scalars.endIndex
+        while start < end, contains(scalars[start]) { start = scalars.index(after: start) }
+        while start < end {
+            let previous = scalars.index(before: end)
+            guard contains(scalars[previous]) else { break }
+            end = previous
+        }
+        let span = scalars[start..<end]
+        return span.count == 3 && span.allSatisfy { $0 == "-" }
+    }
+
     /// Returns whether every scalar of a line is in W. The empty line is blank.
     /// - Parameter value: The line to test.
     /// - Returns: `true` when the line holds only W scalars.

@@ -156,7 +156,10 @@ internal enum DocumentStorageValidation {
 
     /// Mirrors only frontmatter/fence/directive boundaries, preserving the existing parser's version and duplicate-key rules.
     private static func preflightPlanes(_ source: String, limits: DocumentDecodeLimits) throws {
-        var normalized = source.replacingOccurrences(of: "\r\n", with: "\n")
+        var normalized = source
+        if normalized.utf8.contains(13) {
+            normalized = source.replacingOccurrences(of: "\r\n", with: "\n")
+        }
         if normalized.hasPrefix("\u{FEFF}") { normalized.removeFirst() }
         var started = false
         var body = false
@@ -165,15 +168,14 @@ internal enum DocumentStorageValidation {
         var recordBytes = 0
         for raw in normalized.split(separator: "\n", omittingEmptySubsequences: false) {
             try DocumentStorageCancellation.check()
-            let trimmed = ThreeMDWhitespace.trimmed(raw)
-            if !started { if trimmed == "---" { started = true }; continue }
-            if !body { if trimmed == "---" { body = true }; continue }
+            if !started { if ThreeMDWhitespace.trimmedIsDashRule(raw) { started = true }; continue }
+            if !body { if ThreeMDWhitespace.trimmedIsDashRule(raw) { body = true }; continue }
             var directive = false
             if let open = fence {
-                if trimmed.utf8.starts(with: String(repeating: open, count: 3).utf8) { fence = nil }
-            } else if trimmed.utf8.starts(with: "```".utf8) {
+                if ThreeMDWhitespace.trimmedHasPrefix(raw, String(repeating: open, count: 3)) { fence = nil }
+            } else if ThreeMDWhitespace.trimmedHasPrefix(raw, "```") {
                 fence = "`"
-            } else if trimmed.utf8.starts(with: "~~~".utf8) {
+            } else if ThreeMDWhitespace.trimmedHasPrefix(raw, "~~~") {
                 fence = "~"
             } else if raw == "@plane" || raw.utf8.starts(with: "@plane ".utf8)
                 || raw.utf8.starts(with: "@plane\t".utf8)

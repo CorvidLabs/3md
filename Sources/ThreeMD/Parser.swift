@@ -37,7 +37,11 @@ public struct Parser: Sendable {
     /// - Returns: The parsed ``Document``.
     /// - Throws: ``ParseError`` if the source is malformed.
     public func parse(_ source: String) throws -> Document {
-        var normalized = source.replacingOccurrences(of: "\r\n", with: "\n")
+        var normalized = source
+        if normalized.utf8.contains(13) {
+            // Only a CR can start a CRLF pair; skip the Foundation-wide rewrite otherwise.
+            normalized = source.replacingOccurrences(of: "\r\n", with: "\n")
+        }
         if normalized.hasPrefix("\u{FEFF}") {
             normalized.removeFirst()
         }
