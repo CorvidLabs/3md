@@ -38,6 +38,13 @@
       "approved_delta_digests": {
         "ThreeMDViewer": "f02a443d1cc5de77196df2c7cc7efa81f17dc6962dbd3dfac231abafc0156d97"
       }
+    },
+    {
+      "gate": "finalization",
+      "actor": "specsync:finalization",
+      "timestamp": 1797184024,
+      "digest": "fc483ca214c5e9688bccb3c93da37396a1e8f252bf448f1a3d5ff7d27ca8e2fc",
+      "note": "Same-PR finalization closing digest"
     }
   ],
   "reopenings": []
