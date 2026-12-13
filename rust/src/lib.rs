@@ -414,7 +414,7 @@ fn unquote(value: &str) -> String {
 /// and attributes), where `str::contains` pays a `memchr_aligned` call whose
 /// dispatch costs more than the scan; an inlined byte loop vectorizes instead.
 fn contains_backslash(value: &str) -> bool {
-    value.as_bytes().iter().any(|&byte| byte == b'\\')
+    value.as_bytes().contains(&b'\\')
 }
 
 fn unescape(value: &str) -> String {
@@ -466,10 +466,10 @@ fn fence_character(trimmed: &str) -> Option<char> {
 fn collapse(source: &str, lines: &[&str]) -> Option<String> {
     let mut start = 0;
     let mut end = lines.len();
-    while start < end && trim_whitespace(&lines[start]).is_empty() {
+    while start < end && trim_whitespace(lines[start]).is_empty() {
         start += 1;
     }
-    while end > start && trim_whitespace(&lines[end - 1]).is_empty() {
+    while end > start && trim_whitespace(lines[end - 1]).is_empty() {
         end -= 1;
     }
     if start >= end {
@@ -581,11 +581,11 @@ fn extract_frontmatter(
     context: &ParseContext<'_>,
 ) -> Result<ExtractedFrontmatter, ParseFailure> {
     let mut index = 0;
-    while index < lines.len() && trim_whitespace(&lines[index]).is_empty() {
+    while index < lines.len() && trim_whitespace(lines[index]).is_empty() {
         context.check()?;
         index += 1;
     }
-    if index >= lines.len() || trim_whitespace(&lines[index]) != "---" {
+    if index >= lines.len() || trim_whitespace(lines[index]) != "---" {
         return Err(ParseError::MissingFrontmatter.into());
     }
 
@@ -594,7 +594,7 @@ fn extract_frontmatter(
 
     while index < lines.len() {
         context.check()?;
-        let trimmed = trim_whitespace(&lines[index]);
+        let trimmed = trim_whitespace(lines[index]);
         if trimmed == "---" {
             return Ok(ExtractedFrontmatter {
                 fields,
