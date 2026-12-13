@@ -12,4 +12,4 @@ artifact: tasks
 - [x] GD-01 game helper. `ThreeMDFiles` reads caller-selected project files. Parser, storage, composition, editing, and file composition do not call `FileAccess`.
 - [x] GD-06. Local sixteen-pair gate with `THREEMD_GODOT` set. Receipt `3md-interchange-receipt-1`: `cases` 569, `producerConsumerPairs` 16, `imports` 31984, each pair 1999, `passed` true. Protocol stays `3md-interchange-1`. The verify lane stays on nine pairs.
 - [x] GD-07 example, README, CONTRIBUTING, and `fledge run gdscript`. The task is not in the verify lane. Godot 4.7.2 examples cover layers, the linked grove, both payload kinds, composition, edits, and editor import registration.
-- [ ] GD-08. `fledge trust verify` on the finished tree. Do not approve this definition as the user.
+- [x] GD-08. `fledge trust verify` on the finished tree. Do not approve this definition as the user.

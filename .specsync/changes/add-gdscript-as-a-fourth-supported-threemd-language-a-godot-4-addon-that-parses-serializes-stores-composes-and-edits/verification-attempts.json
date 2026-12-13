@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "attempts": [
+    {
+      "timestamp": 1797184404,
+      "commit": "55023106adf4b17fab98860efb6208c4c76a6a1a",
+      "contract_digest": "",
+      "workspace_digest": "",
+      "passed": false,
+      "commands": [],
+      "requirement_ids": [],
+      "refusal": "tasks.md contains incomplete tasks: finish the 1 open task in `.specsync/changes/add-gdscript-as-a-fourth-supported-threemd-language-a-godot-4-addon-that-parses-serializes-stores-composes-and-edits/tasks.md` (line 15: \"GD-08. 'fledge trust verify' on the finished tree. Do not approve this definitio...\") and mark it `[x]`, then re-run `specsync change check add-gdscript-as-a-fourth-supported-threemd-language-a-godot-4-addon-that-parses-serializes-stores-composes-and-edits --commit`"
+    }
+  ]
+}

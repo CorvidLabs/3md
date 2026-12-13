@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
-  "workflow_version": 2,
+  "workflow_version": 3,
   "workflow_origin_version": 2,
   "id": "add-gdscript-as-a-fourth-supported-threemd-language-a-godot-4-addon-that-parses-serializes-stores-composes-and-edits",
   "slug": "add-gdscript-as-a-fourth-supported-threemd-language-a-godot-4-addon-that-parses-serializes-stores-composes-and-edits",
   "title": "Add GDScript as a fourth supported ThreeMD language: a Godot 4 addon that parses, serializes, stores, composes and edits 3md documents with the same behavior as Swift, TypeScript and Rust, so games can use the format natively",
   "description": "Add GDScript as a fourth supported ThreeMD language: a Godot 4 addon that parses, serializes, stores, composes and edits 3md documents with the same behavior as Swift, TypeScript and Rust, so games can use the format natively",
   "kind": "feature",
-  "state": "draft",
+  "state": "approved",
   "base_commit": "773d927edb1e80d0561c4d8a1d155127c7e4d156",
   "created_at": 1791472582,
-  "updated_at": 1797184327,
+  "updated_at": 1797184398,
   "affected_specs": [
     "ThreeMD"
   ],
