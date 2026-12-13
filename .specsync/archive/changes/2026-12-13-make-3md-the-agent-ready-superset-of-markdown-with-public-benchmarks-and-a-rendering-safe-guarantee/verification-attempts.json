@@ -1,0 +1,236 @@
+{
+  "schema_version": 1,
+  "attempts": [
+    {
+      "timestamp": 1797181522,
+      "commit": "ed98657c381be19f71104629d7f2aa70d6ac3811",
+      "contract_digest": "",
+      "workspace_digest": "",
+      "passed": false,
+      "commands": [],
+      "requirement_ids": [],
+      "refusal": "tasks.md contains incomplete tasks: finish the 7 open tasks in `.specsync/changes/make-3md-the-agent-ready-superset-of-markdown-with-public-benchmarks-and-a-rendering-safe-guarantee/tasks.md` (line 8: \"T1: Spec delta — add REQ-ThreeMD-047 and REQ-ThreeMD-048 to\"; line 10: \"T2: Rendering-safety evidence under docs/evidence/agent-speed-3md/ with the\"; line 12: \"T3: Multi-plane corpus generator (>= 10,000 lines, thousands of planes,\"; line 14: \"T4: scripts/bench/public/ harness with one entry command; per-language\"; line 16: \"T5: Evidence run committed with hardware/toolchain/pin metadata; run twice\"; and 2 more) and mark each one `[x]`, then re-run `specsync change check make-3md-the-agent-ready-superset-of-markdown-with-public-benchmarks-and-a-rendering-safe-guarantee`"
+    },
+    {
+      "timestamp": 1797182912,
+      "commit": "d3366f1f00af1b8fb955b80b25b96ebb70416341",
+      "contract_digest": "",
+      "workspace_digest": "",
+      "passed": false,
+      "commands": [],
+      "requirement_ids": [],
+      "refusal": "verification cannot start: no requirement evidence for REQ-ThreeMD-047, REQ-ThreeMD-048; add a row for each to the `## Requirement evidence` table in .specsync/changes/make-3md-the-agent-ready-superset-of-markdown-with-public-benchmarks-and-a-rendering-safe-guarantee/testing.md"
+    },
+    {
+      "timestamp": 1797182936,
+      "commit": "d3366f1f00af1b8fb955b80b25b96ebb70416341",
+      "contract_digest": "fba73f8c436f285874711adf3ebba5ec9e62d6a1183cd63785cabe69f20f5221",
+      "execution_digest": "f2effeb0e47954486f0e9dd4fdd9401137a402612e464532c85f8f564f751ebc",
+      "workspace_digest": "77fa57d2cd68f5f59db69e496224160a770cacce8639397fa56161894cc68956",
+      "passed": true,
+      "commands": [
+        {
+          "command": "specsync check --spec ThreeMD",
+          "success": true,
+          "exit_code": 0
+        }
+      ],
+      "requirement_ids": [
+        "REQ-ThreeMD-047",
+        "REQ-ThreeMD-048"
+      ]
+    },
+    {
+      "timestamp": 1797182941,
+      "commit": "03ffc3c68738e3900f755c7fe07c8d24109f3573",
+      "contract_digest": "fba73f8c436f285874711adf3ebba5ec9e62d6a1183cd63785cabe69f20f5221",
+      "execution_digest": "f2effeb0e47954486f0e9dd4fdd9401137a402612e464532c85f8f564f751ebc",
+      "workspace_digest": "de7291ca2b0609662d935de727cb5c9fac93b1c739e91ef7576aa9d790f4a0c4",
+      "passed": true,
+      "commands": [
+        {
+          "command": "specsync check --spec ThreeMD",
+          "success": true,
+          "exit_code": 0
+        }
+      ],
+      "requirement_ids": [
+        "REQ-ThreeMD-047",
+        "REQ-ThreeMD-048"
+      ]
+    },
+    {
+      "timestamp": 1797183786,
+      "commit": "c0c7601d277dd6e5396e0a9ac5daff097e13dcb4",
+      "contract_digest": "fba73f8c436f285874711adf3ebba5ec9e62d6a1183cd63785cabe69f20f5221",
+      "execution_digest": "f2effeb0e47954486f0e9dd4fdd9401137a402612e464532c85f8f564f751ebc",
+      "workspace_digest": "de7291ca2b0609662d935de727cb5c9fac93b1c739e91ef7576aa9d790f4a0c4",
+      "passed": true,
+      "commands": [
+        {
+          "command": "specsync check --spec ThreeMD",
+          "success": true,
+          "exit_code": 0
+        }
+      ],
+      "requirement_ids": [
+        "REQ-ThreeMD-047",
+        "REQ-ThreeMD-048"
+      ]
+    },
+    {
+      "timestamp": 1797183791,
+      "commit": "c298614be2f4cee1cc65e9e8d973fd9929389e74",
+      "contract_digest": "fba73f8c436f285874711adf3ebba5ec9e62d6a1183cd63785cabe69f20f5221",
+      "execution_digest": "f2effeb0e47954486f0e9dd4fdd9401137a402612e464532c85f8f564f751ebc",
+      "workspace_digest": "de7291ca2b0609662d935de727cb5c9fac93b1c739e91ef7576aa9d790f4a0c4",
+      "passed": true,
+      "commands": [
+        {
+          "command": "specsync check --spec ThreeMD",
+          "success": true,
+          "exit_code": 0
+        }
+      ],
+      "requirement_ids": [
+        "REQ-ThreeMD-047",
+        "REQ-ThreeMD-048"
+      ]
+    },
+    {
+      "timestamp": 1797183791,
+      "commit": "daa679da7647efdfc643c7d0f23f184eadcb35cf",
+      "contract_digest": "fba73f8c436f285874711adf3ebba5ec9e62d6a1183cd63785cabe69f20f5221",
+      "execution_digest": "f2effeb0e47954486f0e9dd4fdd9401137a402612e464532c85f8f564f751ebc",
+      "workspace_digest": "de7291ca2b0609662d935de727cb5c9fac93b1c739e91ef7576aa9d790f4a0c4",
+      "acceptance_input_digest": "5dedf4c1246bccbf1d18be9435fedaf43da5e99a070aea01901152199d037f9b",
+      "acceptance_manifest": {
+        "schema_version": 1,
+        "entries": [
+          {
+            "path": "README.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "34d3edd96ccfc28c5ccb14c2367d0815e6a0f98615fb10b9755bff6057fdc23a",
+            "entry_digest": "bdfa27cdcae1c0d6539321290c001be79e2ed33800859055565fb20de406d3cc",
+            "owners": [
+              "ThreeMD"
+            ]
+          },
+          {
+            "path": "docs/evidence/agent-speed-3md/benchmark-2026-12-13.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "3ac832b17f075ce68b65450720b07a0dddd78551df5aba537022a7c6aa48932f",
+            "entry_digest": "2e57ef4f9eee7045a7cda08888a8cf4db3271d723a11022d99dc46ded2c35fa8",
+            "owners": [
+              "@exact:delivery"
+            ]
+          },
+          {
+            "path": "docs/evidence/agent-speed-3md/rendering-safety.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "9cf4e39aca6a49411c1514f9fba13d40a447f950fca2bb097ab50728c700115a",
+            "entry_digest": "6bb8379cdd475eb45c8be254caa1588cbeb796049bb962b21207358fbc4204d5",
+            "owners": [
+              "@exact:delivery"
+            ]
+          },
+          {
+            "path": "hi/libraries.md (criteria LIBRARIES-10/11 already captured)",
+            "kind": "missing",
+            "mode": 0,
+            "payload_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "entry_digest": "6284b10e9f0659bd029cefce6210498101f14cf4f4ce993201df781651c8957f",
+            "owners": [
+              "@exact:delivery"
+            ]
+          },
+          {
+            "path": "scripts/bench/public/ (new harness; may reuse the generator discipline of scripts/bench/rust-bench)",
+            "kind": "missing",
+            "mode": 0,
+            "payload_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "entry_digest": "6a2f432db1c07ae8c1471ec3eae1eb31ac4d479b262341d4e6d7eab9473b5501",
+            "owners": [
+              "ThreeMD"
+            ]
+          },
+          {
+            "path": "specs/ThreeMD/ThreeMD.spec.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "25c38c32074cb4617a7a085bfcb2df14cbff6d25c399e131a13438abc424e980",
+            "entry_digest": "1d6d2c6036a316537b17269dd395365280bd5f67cc42f43110079c059f45cebd",
+            "owners": [
+              "ThreeMD"
+            ]
+          },
+          {
+            "path": "specs/ThreeMD/context.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "89a4cb002c0f601568612ddacb6063565a30e8e1dd988475d046a7898876cd90",
+            "entry_digest": "2fd0439972aab29a4af392dd8f99075edebe56154605318d9c4b21250c7fa1ce",
+            "owners": [
+              "ThreeMD"
+            ]
+          },
+          {
+            "path": "specs/ThreeMD/history/make-3md-the-agent-ready-superset-of-markdown-with-public-benchmarks-and-a-rendering-safe-guarantee.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "6947dc35e8b8e7c19f8d6a5e0c93ec577ee6e0508858b81c1d9350dcbe784d23",
+            "entry_digest": "f591fd9192c58e4e7c17345c1e4c6d0f38ba6176894a2304d9ab737c3be1bce1",
+            "owners": [
+              "ThreeMD"
+            ]
+          },
+          {
+            "path": "specs/ThreeMD/requirements.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "1f9b506fc7f26eb8854f1c041e1c9beaa30a4d5b1fbf4b901c6c9cc126b5e044",
+            "entry_digest": "e63a4e921d18a5d51c8c9a1e16a046ad4ca6ce8f279cecf8d32b1bcace6ec5d6",
+            "owners": [
+              "ThreeMD"
+            ]
+          },
+          {
+            "path": "specs/ThreeMD/tasks.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "25527cfc8e6aa4a564ca4181acef649ba2b2de243c75d0c25eee3c6450abcd23",
+            "entry_digest": "cc511b6615d6e97cb3ca70b30f3ddc803bda4a01bba073f4f59c4bc3f9cabfa9",
+            "owners": [
+              "ThreeMD"
+            ]
+          },
+          {
+            "path": "specs/ThreeMD/testing.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "63a3951a304717f46d6b949a18223980dfbb8e78f224712cf92275128f318419",
+            "entry_digest": "7acf3d036f02669b344bd8da900e602514a99e776d82e5228db9557dda2e889a",
+            "owners": [
+              "ThreeMD"
+            ]
+          }
+        ]
+      },
+      "passed": true,
+      "commands": [
+        {
+          "command": "specsync check --spec ThreeMD",
+          "success": true,
+          "exit_code": 0
+        }
+      ],
+      "requirement_ids": [
+        "REQ-ThreeMD-047",
+        "REQ-ThreeMD-048"
+      ]
+    }
+  ]
+}

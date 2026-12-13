@@ -129,6 +129,13 @@
         "ThreeMD": "e0fa9adfdd862fbcb4fb66f9660109e24d28c202feb231193754a119a4dce50e"
       },
       "approved_delta_bases": {}
+    },
+    {
+      "gate": "finalization",
+      "actor": "specsync:finalization",
+      "timestamp": 1797183841,
+      "digest": "16736cff544b04660e5b0763f8daa0c59c63294a0271b4585816ab6f6822f584",
+      "note": "Same-PR finalization closing digest"
     }
   ],
   "reopenings": []
