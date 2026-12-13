@@ -11,7 +11,7 @@ iteration: 1
 callers: []
 native_change: port-the-portable-threemd-throughput-wins-to-swift-and-typescript-and-build-their-perf-harnes
 pr: ""
-criteria: []
+criteria: [LIBRARIES-12]
 requirements: []
 cases: []
 design: []
