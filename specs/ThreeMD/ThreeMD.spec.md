@@ -318,6 +318,7 @@ are pure synchronous APIs; they never open paths or resolve URLs.
 | `CancellationToken` | Rust cloneable shared atomic cancellation state with new, cancel and is_cancelled. |
 | `OperationOptions` | Rust explicit operation policy carrying optional cancellation; default leaves it absent. |
 | `with_cancellation` | Construct Rust operation options from a token. |
+| `validated` | Rust crate-root &str gateway for untrusted bytes: an is_ascii-proven unchecked conversion for ASCII runs, std validation for everything else. Part of the scoped unsafe lift Leif approved on 2026-12-13; the crate keeps deny(unsafe_code) so this stays the only unchecked path. |
 | `is_cancelled` | Observe Rust cancellation flag. |
 | `cancel` | Mark a Rust token canceled; bounded operations report typed cancellation. |
 | `storage` | Rust pure general text/container codec module. |
