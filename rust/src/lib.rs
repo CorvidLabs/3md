@@ -19,10 +19,35 @@
 //! assert_eq!(document.planes[0].label.as_deref(), Some("Monday"));
 //! ```
 
-#![forbid(unsafe_code)]
+// Safety policy (Leif, 2026-12-13, typed at a gate in pi chat): the blanket forbid
+// became a deny so the two scoped hot paths below may carry `#[allow(unsafe_code)]`
+// functions with proven safety arguments — the AArch64 CRC32 instruction path in
+// `checksum::update`'s AArch64 CRC32 instruction path. Any other `unsafe` in this crate
+// remains a compile error.
+#![deny(unsafe_code)]
 
 use std::collections::{BTreeMap, HashSet};
 use unicode_normalization::UnicodeNormalization;
+
+/// The `&str` gateway for untrusted bytes, shared by the storage entry and the structured
+/// reader (Leif's scoped unsafe lift, 2026-12-13 — see the crate policy note above).
+///
+/// `[u8]::is_ascii()` is a vectorized std scan; bytes in `0x00..=0x7F` are exactly one
+/// UTF-8 scalar each with the same value, so the `from_utf8_unchecked` below is proven
+/// by the scan that just ran. Anything non-ASCII falls through to std's validator, the
+/// only sanctioned producer of `&str` for non-ASCII bytes under this crate's
+/// `deny(unsafe_code)` discipline.
+#[inline]
+#[allow(unsafe_code)]
+pub(crate) fn validated(bytes: &[u8]) -> Result<&str, ()> {
+    if bytes.is_ascii() {
+        // SAFETY: `is_ascii()` returned true, so every byte is 0x00..=0x7F; each is a
+        // complete, valid one-byte UTF-8 scalar and the slice is contiguous and well-
+        // formed. No lifetime aliasing: the input slice outlives the returned reference.
+        return Ok(unsafe { std::str::from_utf8_unchecked(bytes) });
+    }
+    std::str::from_utf8(bytes).map_err(|_| ())
+}
 
 mod checksum;
 pub mod composition;

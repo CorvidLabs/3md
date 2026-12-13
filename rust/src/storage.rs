@@ -444,7 +444,7 @@ pub(crate) fn parse_data(
         return Err(DocumentStorageError::OversizedOutput);
     }
     scan_line_record(data, limits, options)?;
-    let source = std::str::from_utf8(data).map_err(|_| DocumentStorageError::InvalidUtf8)?;
+    let source = crate::validated(data).map_err(|_| DocumentStorageError::InvalidUtf8)?;
     parse_tail(source, limits, options)
 }
 

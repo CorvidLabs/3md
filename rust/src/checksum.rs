@@ -132,10 +132,19 @@ const LANES: [(usize, u32); 8] = {
 
 /// Advances the raw (non-inverted) CRC register over `data`.
 ///
-/// While at least two lanes remain, two interleaved slicing-by-16 streams run over equal
-/// halves and are joined with `U(r, A || B) = U(r, A) * x^(8 |B|) XOR U(0, B)`; the rest
-/// runs as one stream. The value equals the single-stream loop's.
+/// On AArch64 with the CRC extension — mandatory on every Apple Silicon core and
+/// detected at runtime — one `__crc32d` instruction replaces sixteen table lookups per
+/// eight bytes. The ARMv8 CRC32* instructions implement the same reflected CRC-32/
+/// ISO-HDLC recurrence as the slicing tables, so the raw register carries over
+/// unchanged; `slicing_matches_the_bytewise_reference_at_every_alignment` (10k random
+/// rounds, every alignment, every lane length) runs against this path on CRC hardware.
+/// Every other target keeps the two-stream slicing-by-16 path below.
+#[allow(unsafe_code)]
 pub(crate) fn update(mut crc: u32, mut data: &[u8]) -> u32 {
+    #[cfg(target_arch = "aarch64")]
+    if std::arch::is_aarch64_feature_detected!("crc") {
+        return unsafe { update_hw(crc, data) };
+    }
     for (lane, operator) in LANES {
         while data.len() >= 2 * lane {
             let (first, rest) = data.split_at(lane);
@@ -152,6 +161,29 @@ pub(crate) fn update(mut crc: u32, mut data: &[u8]) -> u32 {
         }
     }
     update_single(crc, data)
+}
+
+/// One `__crc32d` per eight bytes, then the bytewise table for the last 0 to 7 bytes.
+///
+/// # Safety
+/// Caller must have verified `is_aarch64_feature_detected!("crc")`; the CRC32*
+/// instructions are pure register arithmetic with no side effects, memory access, or
+/// control flow, so executing them under the enabled feature is sound on any AArch64
+/// that reports the feature.
+#[cfg(target_arch = "aarch64")]
+#[target_feature(enable = "crc")]
+#[allow(unsafe_code)]
+unsafe fn update_hw(crc: u32, data: &[u8]) -> u32 {
+    let mut crc = crc;
+    let (blocks, remainder) = data.as_chunks::<8>();
+    for block in blocks {
+        let value = u64::from_le_bytes(*block);
+        crc = std::arch::aarch64::__crc32d(crc, value);
+    }
+    for &byte in remainder {
+        crc = (crc >> 8) ^ TABLES[0][((crc ^ u32::from(byte)) & 0xff) as usize];
+    }
+    crc
 }
 
 /// The container checksum: header bytes `0..<36`, then the encoded payload. Cancellation is

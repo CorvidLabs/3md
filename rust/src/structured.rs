@@ -201,7 +201,7 @@ fn line_feed_bits(chunk: &[u8]) -> u64 {
 /// into an owned string only when `keep` is set. Short strings are always borrowed.
 fn utf8<'a>(bytes: &'a [u8], keep: bool, options: &OperationOptions) -> Result<Cow<'a, str>> {
     if bytes.len() <= CHUNK {
-        return std::str::from_utf8(bytes)
+        return crate::validated(bytes)
             .map(Cow::Borrowed)
             .map_err(|_| Error::InvalidUtf8);
     }
@@ -221,7 +221,7 @@ fn utf8<'a>(bytes: &'a [u8], keep: bool, options: &OperationOptions) -> Result<C
                 stepped += 1;
             }
         }
-        let chunk = std::str::from_utf8(&bytes[start..end]).map_err(|_| Error::InvalidUtf8)?;
+        let chunk = crate::validated(&bytes[start..end]).map_err(|_| Error::InvalidUtf8)?;
         if keep {
             owned.push_str(chunk);
         }
