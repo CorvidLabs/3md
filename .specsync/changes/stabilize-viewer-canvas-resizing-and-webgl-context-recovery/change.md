@@ -1,6 +1,6 @@
 ---
 id: stabilize-viewer-canvas-resizing-and-webgl-context-recovery
-state: implementing
+state: verifying
 type: feature
 base_commit: fc4944c134a8f351f3073bf4febcdebb87df2f81
 ---

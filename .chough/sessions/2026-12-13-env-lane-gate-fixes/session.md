@@ -5,7 +5,7 @@ aliases: [env-lane-gate-fixes]
 objective: "Fix the two environment-dependent verify-lane failures documented in PR #102: rebuild the stale web bundle asset with the current Bun (Leif approved committing the bundle artifact for this fix) and correct the js Unicode-skew test's runtime-conditional premise to assert the library's pinned-dependency behavior. Direct instruction: Leif, pi chat, 2026-12-13, typed yes to 'both, separate PR'."
 intent_scope: ""
 modules: []
-stage: accept
+stage: done
 stage_status: active
 iteration: 1
 callers: []
@@ -64,4 +64,32 @@ Fix the two environment-dependent verify-lane failures documented in PR #102: re
   - native_change: make-the-repository-verify-lane-reproducible-on-a-current-machine-rebuild-the-stale-web-bundle-asset-with-the-installed
   - gate: native:verifying
   - revision: 6bc871bcf5e9592b84e4af729c5c0b527a3bc553
+  - by: unknown agent (hc t1vm)
+- 2026-12-13T17:45:51Z · direct-native-write · accept → accept · make-the-repository-verify-lane-reproducible-on-a-current-machine-rebuild-the-stale-web-bundle-asset-with-the-installed's lifecycle records changed outside Chough: state.json changed, verification.json changed, verification-attempts.json changed; state stays verifying ^t-474968
+  - native_change: make-the-repository-verify-lane-reproducible-on-a-current-machine-rebuild-the-stale-web-bundle-asset-with-the-installed
+  - revision: 8cf6fac9f379c0faeb58763453370c6547e7e41b
+  - direct_write:
+    - change: make-the-repository-verify-lane-reproducible-on-a-current-machine-rebuild-the-stale-web-bundle-asset-with-the-installed
+    - files:
+      - state.json: changed
+      - verification.json: changed
+      - verification-attempts.json: changed
+    - before_state: verifying
+    - after_state: verifying
+  - by: unknown agent (hc t1vm)
+- 2026-12-13T17:45:51Z · direct-native-write · accept → accept · make-the-repository-verify-lane-reproducible-on-a-current-machine-rebuild-the-stale-web-bundle-asset-with-the-installed's lifecycle records changed outside Chough: review.json added, review-attempts.json added; state stays verifying ^t-31ceea
+  - native_change: make-the-repository-verify-lane-reproducible-on-a-current-machine-rebuild-the-stale-web-bundle-asset-with-the-installed
+  - revision: 8cf6fac9f379c0faeb58763453370c6547e7e41b
+  - direct_write:
+    - change: make-the-repository-verify-lane-reproducible-on-a-current-machine-rebuild-the-stale-web-bundle-asset-with-the-installed
+    - files:
+      - review.json: added
+      - review-attempts.json: added
+    - before_state: verifying
+    - after_state: verifying
+  - by: unknown agent (hc t1vm)
+- 2026-12-13T17:45:51Z · advance · accept → done · native:archived ^t-0314c3
+  - native_change: make-the-repository-verify-lane-reproducible-on-a-current-machine-rebuild-the-stale-web-bundle-asset-with-the-installed
+  - gate: native:archived
+  - revision: 8cf6fac9f379c0faeb58763453370c6547e7e41b
   - by: unknown agent (hc t1vm)
