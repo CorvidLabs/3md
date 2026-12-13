@@ -1,0 +1,88 @@
+---
+kind: session
+id: 2026-12-13-2026-12-13-libraries-8-parity
+aliases: [2026-12-13-libraries-8-parity]
+objective: "Leif approved (pi chat 2026-12-13, 'yes' to 'Want me to scope it as a LIBRARIES-8 change and start with profiling the Swift parser?'): LIBRARIES-8 parity — port the Rust throughput loop's portable wins to Swift and TypeScript. Start: profile the Swift parser, then scope the SpecSync change with evidence."
+intent_scope: ""
+modules: []
+stage: accept
+stage_status: active
+iteration: 1
+callers: []
+native_change: port-the-portable-threemd-throughput-wins-to-swift-and-typescript-and-build-their-perf-harnes
+pr: ""
+criteria: []
+requirements: []
+cases: []
+design: []
+files: []
+observations: []
+bugs: []
+blockers: []
+waiting_on_human: []
+run_consents: []
+next: Continue accept
+---
+# Leif approved (pi chat 2026-12-13, 'yes' to 'Want me to scope it as a LIBRARIES-8 change and start with profiling the Swift parser?'): LIBRARIES-8 parity — port the Rust throughput loop's portable wins to Swift and TypeScript. Start: profile the Swift parser, then scope the SpecSync change with evidence.
+
+## Goal
+
+Leif approved (pi chat 2026-12-13, 'yes' to 'Want me to scope it as a LIBRARIES-8 change and start with profiling the Swift parser?'): LIBRARIES-8 parity — port the Rust throughput loop's portable wins to Swift and TypeScript. Start: profile the Swift parser, then scope the SpecSync change with evidence.
+
+## Where it stands
+
+## Decisions and why
+
+- 0xLeif decided "Scope approval: LIBRARIES-8 Swift/TypeScript throughput parity": "yes" (pi chat, 2026-12-13 MST, answering 'Want me to scope it as a LIBRARIES-8 change and start with profiling the Swift parser?'); recorded by Qwen4-35B-A3B-oQ6e-mtp via pi; a relayed claim, not authenticated; ran specsync change approve port-the-portable-threemd-throughput-wins-to-swift-and-typescript-and-build-their-perf-harnes as 0xLeif
+
+## What was verified
+
+## Open threads
+
+## Timeline
+
+- 2026-12-13T21:06:44Z · start · intent → intent · Leif approved (pi chat 2026-12-13, 'yes' to 'Want me to scope it as a LIBRARIES-8 change and start with profiling the Swift parser?'): LIBRARIES-8 parity — port the Rust throughput loop's portable wins to Swift and TypeScript. Start: profile the Swift parser, then scope the SpecSync change with evidence. ^t-38d01c
+  - revision: 40afa6265b77e36098ff98718d9ac0749b6ad397
+  - by: unknown agent (hc t1vm)
+- 2026-12-13T21:11:28Z · gate-opened · intent → intent · Scope approval: LIBRARIES-8 Swift/TypeScript throughput parity ^t-824cf6
+  - native_change: port-the-portable-threemd-throughput-wins-to-swift-and-typescript-and-build-their-perf-harnes
+  - revision: 40afa6265b77e36098ff98718d9ac0749b6ad397
+  - holds: intent
+  - drives: approve
+  - by: unknown agent (hc t1vm)
+- 2026-12-13T21:11:37Z · gate-closed · intent → intent · Scope approval: LIBRARIES-8 Swift/TypeScript throughput parity ^t-391ee5
+  - native_change: port-the-portable-threemd-throughput-wins-to-swift-and-typescript-and-build-their-perf-harnes
+  - revision: 40afa6265b77e36098ff98718d9ac0749b6ad397
+  - relayed_by:
+    - decided_by: 0xLeif
+    - words: yes
+    - where: pi chat, 2026-12-13 MST, answering 'Want me to scope it as a LIBRARIES-8 change and start with profiling the Swift parser?'
+    - recorded_by: Qwen4-35B-A3B-oQ6e-mtp via pi
+    - summary_digest: d7417e6ef5062858be1093006b542598217e4b0d6b0afbe7cc28bd19c7d14b76
+    - list: 5e5f3842225d
+    - native: specsync change approve port-the-portable-threemd-throughput-wins-to-swift-and-typescript-and-build-their-perf-harnes
+    - actor: 0xLeif
+  - by: unknown agent (hc t1vm)
+- 2026-12-13T21:11:38Z · advance · intent → design ·  ^t-732014
+  - native_change: port-the-portable-threemd-throughput-wins-to-swift-and-typescript-and-build-their-perf-harnes
+  - revision: 40afa6265b77e36098ff98718d9ac0749b6ad397
+  - by: unknown agent (hc t1vm)
+- 2026-12-13T21:11:38Z · advance · design → plan ·  ^t-f40e8f
+  - native_change: port-the-portable-threemd-throughput-wins-to-swift-and-typescript-and-build-their-perf-harnes
+  - revision: 40afa6265b77e36098ff98718d9ac0749b6ad397
+  - by: unknown agent (hc t1vm)
+- 2026-12-13T21:11:38Z · advance · plan → build · native:approved ^t-eb8a4b
+  - native_change: port-the-portable-threemd-throughput-wins-to-swift-and-typescript-and-build-their-perf-harnes
+  - gate: native:approved
+  - revision: 40afa6265b77e36098ff98718d9ac0749b6ad397
+  - by: unknown agent (hc t1vm)
+- 2026-12-13T21:11:38Z · advance · build → test · native:approved ^t-aa8505
+  - native_change: port-the-portable-threemd-throughput-wins-to-swift-and-typescript-and-build-their-perf-harnes
+  - gate: native:approved
+  - revision: 40afa6265b77e36098ff98718d9ac0749b6ad397
+  - by: unknown agent (hc t1vm)
+- 2026-12-13T21:11:38Z · advance · test → accept · native:approved ^t-cb973a
+  - native_change: port-the-portable-threemd-throughput-wins-to-swift-and-typescript-and-build-their-perf-harnes
+  - gate: native:approved
+  - revision: 40afa6265b77e36098ff98718d9ac0749b6ad397
+  - by: unknown agent (hc t1vm)

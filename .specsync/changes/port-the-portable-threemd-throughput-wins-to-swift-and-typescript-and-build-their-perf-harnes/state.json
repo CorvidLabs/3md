@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "workflow_version": 3,
+  "workflow_origin_version": 2,
+  "id": "port-the-portable-threemd-throughput-wins-to-swift-and-typescript-and-build-their-perf-harnes",
+  "slug": "port-the-portable-threemd-throughput-wins-to-swift-and-typescript-and-build-their-perf-harnes",
+  "title": "Port-the-portable-threemd-throughput-wins-to-swift-and-typescript-and-build-their-perf-harnes",
+  "description": "port-the-portable-threemd-throughput-wins-to-swift-and-typescript-and-build-their-perf-harnes",
+  "kind": "feature",
+  "state": "approved",
+  "base_commit": "40afa6265b77e36098ff98718d9ac0749b6ad397",
+  "created_at": 1797196263,
+  "updated_at": 1797196298,
+  "affected_specs": [
+    "ThreeMD"
+  ],
+  "affected_paths": [
+    "yes — Sources/ThreeMD",
+    "js/src",
+    "scripts/bench/swift",
+    "scripts/bench/ts"
+  ],
+  "no_spec_change": false,
+  "no_spec_change_rationale": null,
+  "acceptance_criteria": [
+    "The Swift and TypeScript harnesses report on the committed perf-gate inputs: Swift text_encode above 100 MiB/s and legacy_parse above 150 MiB/s; TypeScript improved on its baseline for legacy_parse and text_encode; all three language test suites pass; no conformance, interchange, or format fixture changes; behavior byte-identical"
+  ],
+  "selected_artifacts": [
+    "context",
+    "requirements",
+    "plan",
+    "tasks",
+    "testing",
+    "docs"
+  ],
+  "dependencies": [],
+  "answers": {
+    "architecture_risk": "no",
+    "constraints": "none",
+    "public_contract": "no"
+  }
+}

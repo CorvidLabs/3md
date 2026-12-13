@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "attempts": [
+    {
+      "timestamp": 1797196299,
+      "commit": "40afa6265b77e36098ff98718d9ac0749b6ad397",
+      "contract_digest": "",
+      "workspace_digest": "",
+      "passed": false,
+      "commands": [],
+      "requirement_ids": [],
+      "refusal": "tasks.md contains incomplete tasks: finish the 5 open tasks in `.specsync/changes/port-the-portable-threemd-throughput-wins-to-swift-and-typescript-and-build-their-perf-harnes/tasks.md` (line 9: \"PT-T2. Profile Swift (sampling); identify port candidates in evidence order.\"; line 10: \"PT-T3. Build the TypeScript harness (scripts/bench/ts) and record its baseline.\"; line 11: \"PT-T4. Port the validated Swift wins; same-window A/B each; full swift test.\"; line 12: \"PT-T5. Port the portable TypeScript wins; same-window A/B each; full js test.\"; line 13: \"PT-T6. Final: all language suites, interchange fixtures, perf numbers recorded i...\") and mark each one `[x]`, then re-run `specsync change check port-the-portable-threemd-throughput-wins-to-swift-and-typescript-and-build-their-perf-harnes --commit`"
+    }
+  ]
+}

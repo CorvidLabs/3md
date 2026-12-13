@@ -1,0 +1,50 @@
+{
+  "approvals": [
+    {
+      "gate": "definition",
+      "actor": "0xLeif",
+      "timestamp": 1797196298,
+      "digest": "51b784d72d5a02d6aedd54bf8a6920bbb932b697b5ee58cde2f6cbd8d5b03bcc",
+      "note": "Approved by 0xLeif at the Chough gate \"Scope approval: LIBRARIES-8 Swift/TypeScript throughput parity\": \"yes\" (pi chat, 2026-12-13 MST, answering 'Want me to scope it as a LIBRARIES-8 change and start with profiling the Swift parser?'). Relayed and recorded by Qwen4-35B-A3B-oQ6e-mtp via pi at 2026-12-13T21:11:37Z through chough gate record 5e5f3842225d; a relayed claim, not authenticated.",
+      "approved_scope": {
+        "schema_version": 1,
+        "change_id": "port-the-portable-threemd-throughput-wins-to-swift-and-typescript-and-build-their-perf-harnes",
+        "title": "Port-the-portable-threemd-throughput-wins-to-swift-and-typescript-and-build-their-perf-harnes",
+        "description": "port-the-portable-threemd-throughput-wins-to-swift-and-typescript-and-build-their-perf-harnes",
+        "kind": "feature",
+        "affected_specs": [
+          "ThreeMD"
+        ],
+        "affected_paths": [
+          "js/src",
+          "scripts/bench/swift",
+          "scripts/bench/ts",
+          "yes — Sources/ThreeMD"
+        ],
+        "no_spec_change": false,
+        "no_spec_change_rationale": null,
+        "acceptance_criteria": [
+          "The Swift and TypeScript harnesses report on the committed perf-gate inputs: Swift text_encode above 100 MiB/s and legacy_parse above 150 MiB/s; TypeScript improved on its baseline for legacy_parse and text_encode; all three language test suites pass; no conformance, interchange, or format fixture changes; behavior byte-identical"
+        ],
+        "dependencies": [],
+        "supersedes": [],
+        "answers": {
+          "architecture_risk": "no",
+          "constraints": "none",
+          "public_contract": "no"
+        }
+      },
+      "approved_delta_digests": {
+        "ThreeMD": "03aed062a4a69e015b107527084828d9d226874b2eae16afb0c1019cea41d9bb"
+      },
+      "approved_delta_bases": {},
+      "relayed_by": {
+        "decided_by": "0xLeif",
+        "words": "yes",
+        "where": "pi chat, 2026-12-13 MST, answering 'Want me to scope it as a LIBRARIES-8 change and start with profiling the Swift parser?'",
+        "recorded_by": "Qwen4-35B-A3B-oQ6e-mtp via pi"
+      }
+    }
+  ],
+  "reopenings": []
+}
