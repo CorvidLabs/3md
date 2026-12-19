@@ -18,6 +18,8 @@ Examples/
 # Docs and dev scripts.
 docs/
 scripts/
+# Godot addon dev tooling. The addon's SpecSync definition is still an unapproved draft.
+gdscript/tools/
 # Interchange harnesses, same role as scripts/ and Examples/.
 js/scripts/
 rust/examples/
