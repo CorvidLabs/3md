@@ -1,0 +1,22 @@
+{
+  "schema_version": 2,
+  "change_id": "guard-lzfse-plane-index-test-assertions-for-linux-ci",
+  "reviewer": "0xLeif",
+  "provenance": {
+    "schema_version": 1,
+    "provider": "github_actions_check",
+    "required_check": "SpecSync scoped review"
+  },
+  "verdict": "pass",
+  "implementation_commit": "4260252094ca1e2716f6fe4887c7a39c8b8f4866",
+  "contract_digest": "a4eeac1b34c95ff3b60433a28c066a8fe117f92fa12560b81a8dac8b2b038b30",
+  "execution_digest": "2804cbe6bc8148a2e3818ee12c34b7457752b6918467777cb12cf428698a9e62",
+  "workspace_digest": "4aaa9f10f10a7c41b2febb51dbbcd5b247ae58fa6cb0805a31c488781ab05583",
+  "timestamp": 1797891785,
+  "relayed_by": {
+    "decided_by": "0xLeif",
+    "words": "keep working and let me test this with my wallet",
+    "where": "Antigravity CLI session 2026-12-21",
+    "recorded_by": "antigravity-lead"
+  }
+}

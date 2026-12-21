@@ -1,0 +1,262 @@
+{
+  "timestamp": 1797890674,
+  "commit": "47811ed6dbf048b68c1f172e6e84384e2499880e",
+  "contract_digest": "6791f61746d81cf41c56c40dfb18f6946db2ef2c54f3f816d28f2472715d73b7",
+  "execution_digest": "b7fc42ce40b87b531444592d769c595a824bec110859b306e9b57b139ee0cbd1",
+  "workspace_digest": "b8911af4bcd35a39a713582fe66c581533676266afc837ff7d18a1ed5781dfb5",
+  "acceptance_input_digest": "ef8d496f7aa7c106434f6cf93abb9e7bedc225f55ee60fc28a6e5af4be42074a",
+  "acceptance_manifest": {
+    "schema_version": 1,
+    "entries": [
+      {
+        "path": "Sources/CLI/main.swift",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "fa1edd00798e5c4a65d9d4d690181139a0c914fb91e5b15d748a3d78f9cb69dc",
+        "entry_digest": "5e0f6a6372dc9534ed42a9b3abcd1e7d8392d3160b4fe976ede0b8781f21b92f",
+        "owners": [
+          "ThreeMDCLI"
+        ]
+      },
+      {
+        "path": "Sources/ThreeMD/DocumentStorageCodec.swift",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "9a7a12cebe80f2e7c734e405808749af4a6273c2b4066de6db8f7fb9d337ed86",
+        "entry_digest": "b01fd5bb0fa97ee3ec3caeedbdced40b9e493f2ac3e06fe853d3d9f0ffa3a227",
+        "owners": [
+          "ThreeMD"
+        ]
+      },
+      {
+        "path": "Sources/ThreeMD/DocumentStoragePlaneIndex.swift",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "461e2c247c13d32494976f5703e01c98ec5eb4ae93e4d1073ead073c101eaecd",
+        "entry_digest": "1b081200886260e152f49ee26bcbff344ab64ee3760e0726971abb2206285632",
+        "owners": [
+          "ThreeMD"
+        ]
+      },
+      {
+        "path": "Tests/ThreeMDTests/DocumentStoragePlaneIndexTests.swift",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "0aa9da140e1711baf5d7abee7bd7b9660a60c871e07779b64c038a6a47c12df8",
+        "entry_digest": "28b06f38c28df8964411fa80bcce4680e1453fb246ee64675a074af86c8c01a3",
+        "owners": [
+          "ThreeMD"
+        ]
+      },
+      {
+        "path": "rust/src/storage.rs",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "44453ef4a93fedb8bdc59cee99d3a08ce51d6b785f1aa5445af6f3860b3e2f08",
+        "entry_digest": "b9ac4817865544dffba70e804817b526b4f9bf0223d99e468a7e488e79b65b80",
+        "owners": [
+          "ThreeMD"
+        ]
+      },
+      {
+        "path": "rust/src/structured.rs",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "34cf43579f5cb16540f7892da51a17d9fe96ce2c44ff94222884e35aa854fc6b",
+        "entry_digest": "37393d019c174768dd07d3a9af6da3158867a8b3882b85cdb0ffc4a12ceff2c5",
+        "owners": [
+          "ThreeMD"
+        ]
+      },
+      {
+        "path": "specs/ThreeMD/ThreeMD.spec.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "93d00436e6c53a9fabd4fa8d6165ee69d398516a1448a61a94bc4e7e31dd49f4",
+        "entry_digest": "6b26662d0071ce58ffb329529bb3ebc0bd7708326c4cc1ef7fcdf7955f31ad08",
+        "owners": [
+          "ThreeMD"
+        ]
+      },
+      {
+        "path": "specs/ThreeMD/context.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "89a4cb002c0f601568612ddacb6063565a30e8e1dd988475d046a7898876cd90",
+        "entry_digest": "2fd0439972aab29a4af392dd8f99075edebe56154605318d9c4b21250c7fa1ce",
+        "owners": [
+          "ThreeMD"
+        ]
+      },
+      {
+        "path": "specs/ThreeMD/history/add-a-structured-binary-document-payload-kind-2-to-threemd-2-1-in-swift-typescript-and-rust-with-fast-checksums-cli.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "76eeba46e880b866d3346eebaf8751c887666685863f8784f89e8ab2b89265b7",
+        "entry_digest": "141804b4f4986b37b96406ca6adb507ece40ef6f9d33e185b9bcf464beb80755",
+        "owners": [
+          "ThreeMD"
+        ]
+      },
+      {
+        "path": "specs/ThreeMD/history/add-gdscript-as-a-fourth-supported-threemd-language-a-godot-4-addon-that-parses-serializes-stores-composes-and-edits.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "807f708b1ec1b3c1810626685284b5865b750521cfcb4b7f5a1ad06cc16e0b4d",
+        "entry_digest": "6a5bf9d22619930d8476982c0f34d1050bf8a218b0d6ae753ec16dcb1995b2dd",
+        "owners": [
+          "ThreeMD"
+        ]
+      },
+      {
+        "path": "specs/ThreeMD/history/make-3md-the-agent-ready-superset-of-markdown-with-public-benchmarks-and-a-rendering-safe-guarantee.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "6947dc35e8b8e7c19f8d6a5e0c93ec577ee6e0508858b81c1d9350dcbe784d23",
+        "entry_digest": "f591fd9192c58e4e7c17345c1e4c6d0f38ba6176894a2304d9ab737c3be1bce1",
+        "owners": [
+          "ThreeMD"
+        ]
+      },
+      {
+        "path": "specs/ThreeMD/history/port-the-portable-threemd-throughput-wins-to-swift-and-typescript-and-build-their-perf-harnes.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "10acd1bcf0ed6c8b89ca3b92aca23f0deff23918b0b95facf23eccd4e34c46b9",
+        "entry_digest": "a0af8c27531b7016ada09ed2f55a24c0d71d85b97df6d8655280859a9c1859a6",
+        "owners": [
+          "ThreeMD"
+        ]
+      },
+      {
+        "path": "specs/ThreeMD/history/remove-the-absolute-storage-size-ceilings-so-a-1-gb-5-gb-or-any-document-the-process-can-hold-is-parsed-and-saved-in.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "968268aecca8d55d2cb2809b2c59ef77480396a7df747938292d4eb21b6fc22f",
+        "entry_digest": "352670073979949e75629e61382d7f3cdd1ddd26e49a11bcf79ac39a8e295835",
+        "owners": [
+          "ThreeMD"
+        ]
+      },
+      {
+        "path": "specs/ThreeMD/history/speed-up-rust-threemd-parse-and-serialize-throughput-under-an-autoresearch-benchmark-loop-libraries-9-faster-legacy.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "2f51f1adfcfcd5cd50455870cc4e3724f6fe3ead0cbd74059f03ef7bb1da2c67",
+        "entry_digest": "8c4d9d69df0b97af2c145358022903508c5661ff11d54e0ad3c409b4638b1930",
+        "owners": [
+          "ThreeMD"
+        ]
+      },
+      {
+        "path": "specs/ThreeMD/history/update-the-public-docs-for-the-published-2-2-2-release-and-evolve-req-three-md-044-to-the-shipped-state.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "de1abd034a854b26a39031e408f5a5b882e933cb84ae068b0b1811e5e8d881ea",
+        "entry_digest": "0060da843d67fcbc283a8787b187c6e9edc10c74c3ce6ce9b155006d0d4d0a0a",
+        "owners": [
+          "ThreeMD"
+        ]
+      },
+      {
+        "path": "specs/ThreeMD/requirements.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "734925782b04ae349e795691eeabbba280dfb0b129ed91a8b5b88f2baa686b98",
+        "entry_digest": "826e65ab99ac5d182fbf2d7582bf076b7beb1989abd23db57365072bcc22d4e3",
+        "owners": [
+          "ThreeMD"
+        ]
+      },
+      {
+        "path": "specs/ThreeMD/tasks.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "25527cfc8e6aa4a564ca4181acef649ba2b2de243c75d0c25eee3c6450abcd23",
+        "entry_digest": "cc511b6615d6e97cb3ca70b30f3ddc803bda4a01bba073f4f59c4bc3f9cabfa9",
+        "owners": [
+          "ThreeMD"
+        ]
+      },
+      {
+        "path": "specs/ThreeMD/testing.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "63a3951a304717f46d6b949a18223980dfbb8e78f224712cf92275128f318419",
+        "entry_digest": "7acf3d036f02669b344bd8da900e602514a99e776d82e5228db9557dda2e889a",
+        "owners": [
+          "ThreeMD"
+        ]
+      },
+      {
+        "path": "specs/ThreeMDCLI/ThreeMDCLI.spec.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "56ecb08aed3d11a8ba02a0638c7bdd0191233bda39fb924cc8b5f659477c6ee2",
+        "entry_digest": "05c40998d8e107e409f21389060fbc3d13e813dc53cc11c2f598ac230d88d5d8",
+        "owners": [
+          "ThreeMDCLI"
+        ]
+      },
+      {
+        "path": "specs/ThreeMDCLI/context.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "0cd2affc072b007ad400f2543a9c5fef1336656f32a0a202c66ccef60870e4ba",
+        "entry_digest": "7efb03a17549e8759ba08d69379300d919a4fd3a93d94b8230ed5be59d9d0932",
+        "owners": [
+          "ThreeMDCLI"
+        ]
+      },
+      {
+        "path": "specs/ThreeMDCLI/history/add-a-structured-binary-document-payload-kind-2-to-threemd-2-1-in-swift-typescript-and-rust-with-fast-checksums-cli.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "76eeba46e880b866d3346eebaf8751c887666685863f8784f89e8ab2b89265b7",
+        "entry_digest": "061422f732e7adb8048a6fda0d407e7bb4846e12721071885ca7c9e8bbe9970d",
+        "owners": [
+          "ThreeMDCLI"
+        ]
+      },
+      {
+        "path": "specs/ThreeMDCLI/requirements.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "b27f385eb293ead5cf57417bf94de7d4fe024dd55ecd1342bb6a5d61af323097",
+        "entry_digest": "9dfb82f2bee928e29ca2ec49c3cb001986931b07ae211ef647bf3aa9d2e7aa7f",
+        "owners": [
+          "ThreeMDCLI"
+        ]
+      },
+      {
+        "path": "specs/ThreeMDCLI/tasks.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "17a2482000bc689c2d6ff21a182c40e9ad27b26322a39301b57476acc986de5f",
+        "entry_digest": "1686cf141bbf9a7464950e0733655e9713260fc26bfcfc0bd0c871580f727ac0",
+        "owners": [
+          "ThreeMDCLI"
+        ]
+      },
+      {
+        "path": "specs/ThreeMDCLI/testing.md",
+        "kind": "file",
+        "mode": 33188,
+        "payload_digest": "fa111c40868260461caf07810a0a857cc4e0a09be6a797edfd086d0e81c7393b",
+        "entry_digest": "d3f5d4292e27b1935335014ad27564f1c889b9c17a343fa7cacfe4804e75b1d1",
+        "owners": [
+          "ThreeMDCLI"
+        ]
+      }
+    ]
+  },
+  "passed": true,
+  "commands": [
+    {
+      "command": "specsync check --spec ThreeMD --spec ThreeMDCLI",
+      "success": true,
+      "exit_code": 0
+    }
+  ],
+  "requirement_ids": []
+}

@@ -1,0 +1,46 @@
+{
+  "approvals": [
+    {
+      "gate": "definition",
+      "actor": "0xLeif",
+      "timestamp": 1797891625,
+      "digest": "a4eeac1b34c95ff3b60433a28c066a8fe117f92fa12560b81a8dac8b2b038b30",
+      "note": "relayed=pi chat; decided-by=0xLeif; words=keep working and let me test this with my wallet; where=Antigravity CLI session 2026-12-21; recorded-by=antigravity-lead",
+      "approved_scope": {
+        "schema_version": 1,
+        "change_id": "guard-lzfse-plane-index-test-assertions-for-linux-ci",
+        "title": "Guard lzfse plane-index test assertions for Linux CI",
+        "description": "Guard lzfse plane-index test assertions for Linux CI",
+        "kind": "bug_fix",
+        "affected_specs": [
+          "ThreeMD"
+        ],
+        "affected_paths": [
+          "Tests/ThreeMDTests/DocumentStoragePlaneIndexTests.swift"
+        ],
+        "no_spec_change": true,
+        "no_spec_change_rationale": "Wrap lzfse compression test assertions in #if canImport(Compression) so Linux CI passes; no spec text change.",
+        "acceptance_criteria": [
+          "DocumentStoragePlaneIndexTests passes on both macOS and Linux CI"
+        ],
+        "dependencies": [],
+        "supersedes": [],
+        "answers": {
+          "architecture_risk": "no",
+          "constraints": "none",
+          "public_contract": "no"
+        }
+      },
+      "approved_delta_digests": {},
+      "approved_delta_bases": {}
+    },
+    {
+      "gate": "finalization",
+      "actor": "specsync:finalization",
+      "timestamp": 1797891807,
+      "digest": "4a46e1ece01ad744fd4ed11080fbab3fb196ec1c1ac75f0345099dc2d6ec18ad",
+      "note": "Same-PR finalization closing digest"
+    }
+  ],
+  "reopenings": []
+}

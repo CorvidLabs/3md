@@ -1,0 +1,189 @@
+{
+  "schema_version": 1,
+  "attempts": [
+    {
+      "timestamp": 1797891628,
+      "commit": "e636913583f0c712492d9a037f2a4652c0d9e574",
+      "contract_digest": "a4eeac1b34c95ff3b60433a28c066a8fe117f92fa12560b81a8dac8b2b038b30",
+      "execution_digest": "2804cbe6bc8148a2e3818ee12c34b7457752b6918467777cb12cf428698a9e62",
+      "workspace_digest": "4aaa9f10f10a7c41b2febb51dbbcd5b247ae58fa6cb0805a31c488781ab05583",
+      "passed": true,
+      "commands": [
+        {
+          "command": "specsync check --spec ThreeMD",
+          "success": true,
+          "exit_code": 0
+        }
+      ],
+      "requirement_ids": []
+    },
+    {
+      "timestamp": 1797891632,
+      "commit": "4d90c0ea11957a29178bd723eb1a89bfcc172f3a",
+      "contract_digest": "a4eeac1b34c95ff3b60433a28c066a8fe117f92fa12560b81a8dac8b2b038b30",
+      "execution_digest": "2804cbe6bc8148a2e3818ee12c34b7457752b6918467777cb12cf428698a9e62",
+      "workspace_digest": "4aaa9f10f10a7c41b2febb51dbbcd5b247ae58fa6cb0805a31c488781ab05583",
+      "passed": true,
+      "commands": [
+        {
+          "command": "specsync check --spec ThreeMD",
+          "success": true,
+          "exit_code": 0
+        }
+      ],
+      "requirement_ids": []
+    },
+    {
+      "timestamp": 1797891632,
+      "commit": "4260252094ca1e2716f6fe4887c7a39c8b8f4866",
+      "contract_digest": "a4eeac1b34c95ff3b60433a28c066a8fe117f92fa12560b81a8dac8b2b038b30",
+      "execution_digest": "2804cbe6bc8148a2e3818ee12c34b7457752b6918467777cb12cf428698a9e62",
+      "workspace_digest": "4aaa9f10f10a7c41b2febb51dbbcd5b247ae58fa6cb0805a31c488781ab05583",
+      "acceptance_input_digest": "601cca4e1ffebfc3f88a5ac1e0fcf6b90397b044a2598229381e41c04a94f9c7",
+      "acceptance_manifest": {
+        "schema_version": 1,
+        "entries": [
+          {
+            "path": "Tests/ThreeMDTests/DocumentStoragePlaneIndexTests.swift",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "67629a8cab1b576deeb1da661a6f867e2cc626b0063c16917927f87590a053b1",
+            "entry_digest": "0b4434c246a4c5723da14612f29c0f14cfe6b209a2c27222ac3aa50f73b21e17",
+            "owners": [
+              "ThreeMD"
+            ]
+          },
+          {
+            "path": "specs/ThreeMD/ThreeMD.spec.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "93d00436e6c53a9fabd4fa8d6165ee69d398516a1448a61a94bc4e7e31dd49f4",
+            "entry_digest": "6b26662d0071ce58ffb329529bb3ebc0bd7708326c4cc1ef7fcdf7955f31ad08",
+            "owners": [
+              "ThreeMD"
+            ]
+          },
+          {
+            "path": "specs/ThreeMD/context.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "89a4cb002c0f601568612ddacb6063565a30e8e1dd988475d046a7898876cd90",
+            "entry_digest": "2fd0439972aab29a4af392dd8f99075edebe56154605318d9c4b21250c7fa1ce",
+            "owners": [
+              "ThreeMD"
+            ]
+          },
+          {
+            "path": "specs/ThreeMD/history/add-a-structured-binary-document-payload-kind-2-to-threemd-2-1-in-swift-typescript-and-rust-with-fast-checksums-cli.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "76eeba46e880b866d3346eebaf8751c887666685863f8784f89e8ab2b89265b7",
+            "entry_digest": "141804b4f4986b37b96406ca6adb507ece40ef6f9d33e185b9bcf464beb80755",
+            "owners": [
+              "ThreeMD"
+            ]
+          },
+          {
+            "path": "specs/ThreeMD/history/add-gdscript-as-a-fourth-supported-threemd-language-a-godot-4-addon-that-parses-serializes-stores-composes-and-edits.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "807f708b1ec1b3c1810626685284b5865b750521cfcb4b7f5a1ad06cc16e0b4d",
+            "entry_digest": "6a5bf9d22619930d8476982c0f34d1050bf8a218b0d6ae753ec16dcb1995b2dd",
+            "owners": [
+              "ThreeMD"
+            ]
+          },
+          {
+            "path": "specs/ThreeMD/history/make-3md-the-agent-ready-superset-of-markdown-with-public-benchmarks-and-a-rendering-safe-guarantee.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "6947dc35e8b8e7c19f8d6a5e0c93ec577ee6e0508858b81c1d9350dcbe784d23",
+            "entry_digest": "f591fd9192c58e4e7c17345c1e4c6d0f38ba6176894a2304d9ab737c3be1bce1",
+            "owners": [
+              "ThreeMD"
+            ]
+          },
+          {
+            "path": "specs/ThreeMD/history/port-the-portable-threemd-throughput-wins-to-swift-and-typescript-and-build-their-perf-harnes.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "10acd1bcf0ed6c8b89ca3b92aca23f0deff23918b0b95facf23eccd4e34c46b9",
+            "entry_digest": "a0af8c27531b7016ada09ed2f55a24c0d71d85b97df6d8655280859a9c1859a6",
+            "owners": [
+              "ThreeMD"
+            ]
+          },
+          {
+            "path": "specs/ThreeMD/history/remove-the-absolute-storage-size-ceilings-so-a-1-gb-5-gb-or-any-document-the-process-can-hold-is-parsed-and-saved-in.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "968268aecca8d55d2cb2809b2c59ef77480396a7df747938292d4eb21b6fc22f",
+            "entry_digest": "352670073979949e75629e61382d7f3cdd1ddd26e49a11bcf79ac39a8e295835",
+            "owners": [
+              "ThreeMD"
+            ]
+          },
+          {
+            "path": "specs/ThreeMD/history/speed-up-rust-threemd-parse-and-serialize-throughput-under-an-autoresearch-benchmark-loop-libraries-9-faster-legacy.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "2f51f1adfcfcd5cd50455870cc4e3724f6fe3ead0cbd74059f03ef7bb1da2c67",
+            "entry_digest": "8c4d9d69df0b97af2c145358022903508c5661ff11d54e0ad3c409b4638b1930",
+            "owners": [
+              "ThreeMD"
+            ]
+          },
+          {
+            "path": "specs/ThreeMD/history/update-the-public-docs-for-the-published-2-2-2-release-and-evolve-req-three-md-044-to-the-shipped-state.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "de1abd034a854b26a39031e408f5a5b882e933cb84ae068b0b1811e5e8d881ea",
+            "entry_digest": "0060da843d67fcbc283a8787b187c6e9edc10c74c3ce6ce9b155006d0d4d0a0a",
+            "owners": [
+              "ThreeMD"
+            ]
+          },
+          {
+            "path": "specs/ThreeMD/requirements.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "734925782b04ae349e795691eeabbba280dfb0b129ed91a8b5b88f2baa686b98",
+            "entry_digest": "826e65ab99ac5d182fbf2d7582bf076b7beb1989abd23db57365072bcc22d4e3",
+            "owners": [
+              "ThreeMD"
+            ]
+          },
+          {
+            "path": "specs/ThreeMD/tasks.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "25527cfc8e6aa4a564ca4181acef649ba2b2de243c75d0c25eee3c6450abcd23",
+            "entry_digest": "cc511b6615d6e97cb3ca70b30f3ddc803bda4a01bba073f4f59c4bc3f9cabfa9",
+            "owners": [
+              "ThreeMD"
+            ]
+          },
+          {
+            "path": "specs/ThreeMD/testing.md",
+            "kind": "file",
+            "mode": 33188,
+            "payload_digest": "63a3951a304717f46d6b949a18223980dfbb8e78f224712cf92275128f318419",
+            "entry_digest": "7acf3d036f02669b344bd8da900e602514a99e776d82e5228db9557dda2e889a",
+            "owners": [
+              "ThreeMD"
+            ]
+          }
+        ]
+      },
+      "passed": true,
+      "commands": [
+        {
+          "command": "specsync check --spec ThreeMD",
+          "success": true,
+          "exit_code": 0
+        }
+      ],
+      "requirement_ids": []
+    }
+  ]
+}

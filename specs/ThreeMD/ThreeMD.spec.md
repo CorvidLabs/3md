@@ -21,6 +21,7 @@ files:
   - Sources/ThreeMD/DocumentStorageValidation.swift
   - Sources/ThreeMD/DocumentStorageCompression.swift
   - Sources/ThreeMD/DocumentStorageStructured.swift
+  - Sources/ThreeMD/DocumentStoragePlaneIndex.swift
   - Sources/ThreeMD/ThreeMDWhitespace.swift
   - Sources/ThreeMD/DocumentComposition.swift
   - Sources/ThreeMD/DocumentCompositionLimits.swift
@@ -207,6 +208,11 @@ are pure synchronous APIs; they never open paths or resolve URLs.
 | `supportedPayloadKinds` | Payload kinds this release decodes, canonicalText and structuredDocument: Swift Set of DocumentPayloadKind, TypeScript frozen readonly number array [1, 2]. |
 | `containerInfo` | containerInfo(_ data: Data) throws -> DocumentContainerInfo? reads at most the first 40 bytes; nil (TypeScript null) without the binary magic; invalidContainer when the magic is present and fewer than 40 bytes exist. |
 | `encodeTextContainer` | Deprecated for new files. encodeTextContainer(_:compression:limits:) throws -> Data writes payload kind 1, byte-identical to the ThreeMD 2.0 `.binary` output, with the 2.0 binary writer's validation and error order; TypeScript takes optional compression, limits and AbortSignal. Readers still open it. |
+| `DocumentPlaneSummary` | Swift Equatable, Hashable, Sendable, Encodable struct and Rust Clone, PartialEq struct holding lightweight per-plane metadata (`z`, `label`, `x`, `y`, `attributeCount`/`attribute_count`, `bodyByteCount`/`body_byte_count`) extracted without decoding kind-2 plane bodies. |
+| `attributeCount` | DocumentPlaneSummary count of custom attributes on the plane directive. |
+| `bodyByteCount` | DocumentPlaneSummary UTF-8 byte length of the plane body. |
+| `decodePlane` | DocumentStorageCodec.decodePlane(_:z:limits:) throws -> Plane? decodes a single plane matching `z` (`-0.0` normalized to `+0.0`), skipping non-matching kind-2 plane bodies and attributes without UTF-8 validation or string allocation; falls back to full decode for kind-1 and text. |
+| `planeIndex` | DocumentStorageCodec.planeIndex(_:limits:) throws -> [DocumentPlaneSummary] indexes all planes in document order without decoding kind-2 plane bodies or attributes. |
 | `DocumentReference` | Hashable, Sendable target and opaque attributes. |
 | `targetID` | ID in the supplied library, never a path or URL. |
 | `DocumentEntry` | Hashable, Sendable named Document and ordered references. |
@@ -330,6 +336,8 @@ are pure synchronous APIs; they never open paths or resolve URLs.
 | `SUPPORTED_PAYLOAD_KINDS` | Rust array of the two payload kinds this release decodes, [1, 2]. |
 | `container_info` | Rust header-only inspection: Ok(None) without the binary magic, Err(InvalidContainer) when the magic is present and fewer than 40 bytes exist. |
 | `encode_text_container` | Rust payload kind 1 writer with explicit compression, limits and OperationOptions, byte-identical to the 2.0 encode with Binary and with its errors. |
+| `decode_plane_by_z` | Rust storage::decode_plane_by_z(data, z, limits, options) targeted single-plane decode skipping non-matching kind-2 plane bodies and attributes; falls back to full decode for kind-1 and text. |
+| `plane_index` | Rust storage::plane_index(data, limits, options) lightweight per-plane summary index skipping kind-2 plane bodies and attributes. |
 | `IDENTITY_ATTRIBUTE_KEY` | Rust namespaced identity key, 3md-id. |
 | `is_binary` | Rust complete binary magic predicate. |
 | `is_composition` | Rust composition profile discriminator. |

@@ -1,5 +1,5 @@
 //! Bounded canonical text and portable version 1 binary document storage.
-use crate::{checksum, structured, Document, ParseError};
+use crate::{checksum, structured, Document, ParseError, Plane};
 use std::cell::Cell;
 use std::collections::{BTreeMap, BTreeSet};
 use std::sync::{
@@ -347,21 +347,29 @@ pub fn encode_text_container(
     Ok(result)
 }
 
-/// Decodes canonical or legacy text, or a version 1 binary container. Payload
-/// kinds 1 and 2 are accepted; other kinds return `UnsupportedPayloadKind`.
-pub fn decode(
-    data: &[u8],
+/// Lightweight per-plane metadata extracted without decoding plane bodies.
+#[derive(Debug, Clone, PartialEq)]
+pub struct DocumentPlaneSummary {
+    /// The plane's z-axis position.
+    pub z: f64,
+    /// The plane's optional label.
+    pub label: Option<String>,
+    /// The plane's optional x-axis position.
+    pub x: Option<f64>,
+    /// The plane's optional y-axis position.
+    pub y: Option<f64>,
+    /// Number of custom attributes on the plane directive.
+    pub attribute_count: usize,
+    /// UTF-8 byte length of the plane body.
+    pub body_byte_count: usize,
+}
+
+/// Validates a binary container's 40-byte header and checksum, returning `(payload_kind, payload)`.
+fn checked_binary_payload<'a>(
+    data: &'a [u8],
     limits: &DocumentDecodeLimits,
     options: &OperationOptions,
-) -> Result<Document, DocumentStorageError> {
-    limits.validate()?;
-    options.check()?;
-    if data.len() > limits.maximum_encoded_bytes {
-        return Err(DocumentStorageError::OversizedInput);
-    }
-    if !is_binary(data) {
-        return parse_data(data, limits, options);
-    }
+) -> Result<(u8, &'a [u8]), DocumentStorageError> {
     if data.len() < HEADER_BYTE_COUNT {
         return Err(DocumentStorageError::InvalidContainer);
     }
@@ -414,11 +422,110 @@ pub fn decode(
     if compression == DocumentCompression::Lzfse {
         return Err(DocumentStorageError::CompressionUnavailable(compression));
     }
+    Ok((kind, payload))
+}
+
+/// Decodes canonical or legacy text, or a version 1 binary container. Payload
+/// kinds 1 and 2 are accepted; other kinds return `UnsupportedPayloadKind`.
+pub fn decode(
+    data: &[u8],
+    limits: &DocumentDecodeLimits,
+    options: &OperationOptions,
+) -> Result<Document, DocumentStorageError> {
+    limits.validate()?;
+    options.check()?;
+    if data.len() > limits.maximum_encoded_bytes {
+        return Err(DocumentStorageError::OversizedInput);
+    }
+    if !is_binary(data) {
+        return parse_data(data, limits, options);
+    }
+    let (kind, payload) = checked_binary_payload(data, limits, options)?;
     if kind == PAYLOAD_KIND_CANONICAL_TEXT {
         parse_data(payload, limits, options)
     } else {
         structured::decode(payload, limits, options)
     }
+}
+
+/// Decodes a single plane at position `z` from readable text or a version 1 binary container.
+///
+/// For kind-2 structured payloads, non-matching plane bodies and attributes are skipped
+/// without UTF-8 validation or string allocation. Returns `Ok(None)` when no plane matches `z`.
+pub fn decode_plane_by_z(
+    data: &[u8],
+    z: f64,
+    limits: &DocumentDecodeLimits,
+    options: &OperationOptions,
+) -> Result<Option<Plane>, DocumentStorageError> {
+    limits.validate()?;
+    options.check()?;
+    if data.len() > limits.maximum_encoded_bytes {
+        return Err(DocumentStorageError::OversizedInput);
+    }
+    let target_z = if z == 0.0 { 0.0 } else { z };
+    if !is_binary(data) {
+        let document = parse_data(data, limits, options)?;
+        if !target_z.is_finite() {
+            return Ok(None);
+        }
+        return Ok(document
+            .planes
+            .into_iter()
+            .find(|plane| plane.z == target_z));
+    }
+    let (kind, payload) = checked_binary_payload(data, limits, options)?;
+    if kind == PAYLOAD_KIND_CANONICAL_TEXT {
+        let document = parse_data(payload, limits, options)?;
+        if !target_z.is_finite() {
+            return Ok(None);
+        }
+        Ok(document
+            .planes
+            .into_iter()
+            .find(|plane| plane.z == target_z))
+    } else {
+        structured::decode_plane_by_z(payload, target_z, limits, options)
+    }
+}
+
+/// Indexes all planes in readable text or a version 1 binary container without decoding kind-2 plane bodies.
+pub fn plane_index(
+    data: &[u8],
+    limits: &DocumentDecodeLimits,
+    options: &OperationOptions,
+) -> Result<Vec<DocumentPlaneSummary>, DocumentStorageError> {
+    limits.validate()?;
+    options.check()?;
+    if data.len() > limits.maximum_encoded_bytes {
+        return Err(DocumentStorageError::OversizedInput);
+    }
+    if !is_binary(data) {
+        let document = parse_data(data, limits, options)?;
+        return Ok(summaries_of(&document));
+    }
+    let (kind, payload) = checked_binary_payload(data, limits, options)?;
+    if kind == PAYLOAD_KIND_CANONICAL_TEXT {
+        let document = parse_data(payload, limits, options)?;
+        Ok(summaries_of(&document))
+    } else {
+        structured::plane_index(payload, limits, options)
+    }
+}
+
+fn summaries_of(document: &Document) -> Vec<DocumentPlaneSummary> {
+    document
+        .planes
+        .iter()
+        .map(|plane| DocumentPlaneSummary {
+            z: plane.z,
+            label: plane.label.clone(),
+            x: plane.x,
+            y: plane.y,
+            attribute_count: plane.attributes.len(),
+            body_byte_count: plane.body.len(),
+        })
+        .collect()
 }
 
 fn read_u32(data: &[u8], offset: usize) -> u32 {

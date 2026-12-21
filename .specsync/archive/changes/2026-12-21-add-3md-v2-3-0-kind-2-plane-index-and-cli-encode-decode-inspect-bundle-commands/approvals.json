@@ -1,0 +1,54 @@
+{
+  "approvals": [
+    {
+      "gate": "definition",
+      "actor": "0xLeif",
+      "timestamp": 1797890666,
+      "digest": "6791f61746d81cf41c56c40dfb18f6946db2ef2c54f3f816d28f2472715d73b7",
+      "note": "relayed=pi chat; decided-by=0xLeif; words=i approve; where=Antigravity CLI session 2026-12-21; recorded-by=antigravity-lead",
+      "approved_scope": {
+        "schema_version": 1,
+        "change_id": "add-3md-v2-3-0-kind-2-plane-index-and-cli-encode-decode-inspect-bundle-commands",
+        "title": "Add 3md v2.3.0 kind-2 plane index and CLI encode decode inspect bundle commands",
+        "description": "Add 3md v2.3.0 kind-2 plane index and CLI encode decode inspect bundle commands",
+        "kind": "feature",
+        "affected_specs": [
+          "ThreeMD",
+          "ThreeMDCLI"
+        ],
+        "affected_paths": [
+          "Sources/CLI/main.swift",
+          "Sources/ThreeMD/DocumentStorageCodec.swift",
+          "Sources/ThreeMD/DocumentStoragePlaneIndex.swift",
+          "Tests/ThreeMDTests/DocumentStoragePlaneIndexTests.swift",
+          "rust/src/storage.rs",
+          "rust/src/structured.rs",
+          "specs/ThreeMD/ThreeMD.spec.md",
+          "specs/ThreeMDCLI/ThreeMDCLI.spec.md"
+        ],
+        "no_spec_change": true,
+        "no_spec_change_rationale": "Specs ThreeMD.spec.md and ThreeMDCLI.spec.md are already updated directly in 05d5946 with 100% export coverage.",
+        "acceptance_criteria": [
+          "Swift 326/326 tests, Rust all tests, swift-format, clippy, CLI smoke, and specsync check --strict (100% coverage) all pass"
+        ],
+        "dependencies": [],
+        "supersedes": [],
+        "answers": {
+          "architecture_risk": "no",
+          "constraints": "none",
+          "public_contract": "no"
+        }
+      },
+      "approved_delta_digests": {},
+      "approved_delta_bases": {}
+    },
+    {
+      "gate": "finalization",
+      "actor": "specsync:finalization",
+      "timestamp": 1797890795,
+      "digest": "a15a541830f453bbda1be08cfe7dcbb55a69db7b508fe2b287394de06bd75ea7",
+      "note": "Same-PR finalization closing digest"
+    }
+  ],
+  "reopenings": []
+}
