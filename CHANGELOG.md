@@ -2,6 +2,20 @@
 
 ## [Unreleased]
 
+## [v2.3.0] - 2026-12-21
+
+ThreeMD 2.3.0 adds targeted single-plane partial reads and lightweight plane indexing for kind-2 containers in both Swift and Rust, plus four new `threemd` CLI subcommands (`encode`, `decode`, `inspect`, `bundle`). Existing kind-2 binary containers remain 100% compatible with no wire-format break.
+
+### Added
+
+- **Swift (`ThreeMD`):** `DocumentPlaneSummary`, `DocumentStorageCodec.planeIndex(_:)`, and `DocumentStorageCodec.decodePlane(_:z:)` for fast targeted single-plane reads and metadata indexing without decoding unrelated plane bodies.
+- **Rust (`threemd`):** `PlaneSummary`, `decode_plane_index`, and `decode_plane_by_z` with full kind-2 structural skipping and parity with Swift.
+- **CLI (`threemd`):** `encode`, `decode [--plane <z>]`, `inspect [--json]`, and `bundle [--json]` subcommands.
+
+### Changed
+
+- Package manifests for the Rust crate, TypeScript library, web element, VS Code extension, and Godot addon bumped to `2.3.0`.
+
 ## [v2.2.2] - 2026-12-13
 
 ThreeMD 2.2.2 speeds up the Rust library's parse and serialize throughput about threefold with no format, API, or behavior change. The Swift and TypeScript libraries are unchanged at their 2.1.0 behavior. See [docs/RELEASE-2.2.2.md](docs/RELEASE-2.2.2.md).
