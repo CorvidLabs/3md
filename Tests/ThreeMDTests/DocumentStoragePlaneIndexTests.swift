@@ -148,8 +148,29 @@ final class DocumentStoragePlaneIndexTests: XCTestCase {
         }
         durationsMs.sort()
         let medianMs = durationsMs[durationsMs.count / 2]
-        // Even in debug builds, skipping 48 plane bodies should be well under a few milliseconds
-        // and sub-millisecond in typical runs.
-        XCTAssertLessThan(medianMs, 5.0, "Targeted single-plane fetch took \(medianMs) ms (expected sub-ms / fast)")
+
+        var fullDurationsMs: [Double] = []
+        for _ in 0..<5 {
+            let start = Date()
+            let full = try DocumentStorageCodec.decode(binary)
+            let elapsedMs = Date().timeIntervalSince(start) * 1000.0
+            XCTAssertEqual(full.planes[48], planes[48])
+            fullDurationsMs.append(elapsedMs)
+        }
+        fullDurationsMs.sort()
+        let medianFullMs = fullDurationsMs[fullDurationsMs.count / 2]
+
+        // Targeted single-plane fetch must beat full decode and stay well under 50 ms even on
+        // loaded debug CI runners (sub-ms in release builds).
+        XCTAssertLessThan(
+            medianMs,
+            medianFullMs,
+            "Targeted single-plane fetch (\(medianMs) ms) should be faster than full decode (\(medianFullMs) ms)"
+        )
+        XCTAssertLessThan(
+            medianMs,
+            50.0,
+            "Targeted single-plane fetch took \(medianMs) ms (expected < 50 ms even in debug CI)"
+        )
     }
 }
