@@ -1,0 +1,12 @@
+{
+  "schema_version": 2,
+  "change_id": "guard-lzfse-plane-index-test-assertions-for-linux-ci",
+  "implementation_commit": "4260252094ca1e2716f6fe4887c7a39c8b8f4866",
+  "implementation_tree": "faaca448c63b91c1a029fc79fba8c0de84540743",
+  "contract_digest": "a4eeac1b34c95ff3b60433a28c066a8fe117f92fa12560b81a8dac8b2b038b30",
+  "workspace_digest": "4aaa9f10f10a7c41b2febb51dbbcd5b247ae58fa6cb0805a31c488781ab05583",
+  "closing_digest": "4a46e1ece01ad744fd4ed11080fbab3fb196ec1c1ac75f0345099dc2d6ec18ad",
+  "review_digest": "fa4a87e7dc505bcd8e4feebc41e2ab5e9cadb3846d5509322e804c7b36d03028",
+  "finalization_digest": "7ee8736659c68820823d5a766a06a28b6f4673e3c975bef264c9135293eedcfb",
+  "timestamp": 1797891807
+}
