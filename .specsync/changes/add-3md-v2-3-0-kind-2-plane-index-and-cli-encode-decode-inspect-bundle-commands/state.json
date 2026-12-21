@@ -7,10 +7,11 @@
   "title": "Add 3md v2.3.0 kind-2 plane index and CLI encode decode inspect bundle commands",
   "description": "Add 3md v2.3.0 kind-2 plane index and CLI encode decode inspect bundle commands",
   "kind": "feature",
-  "state": "approved",
+  "state": "verifying",
+  "canonical_applied": true,
   "base_commit": "05d59463a24dc9e32b75e1658f20fa6bbef51a19",
   "created_at": 1797890468,
-  "updated_at": 1797890666,
+  "updated_at": 1797890672,
   "affected_specs": [
     "ThreeMDCLI",
     "ThreeMD"
