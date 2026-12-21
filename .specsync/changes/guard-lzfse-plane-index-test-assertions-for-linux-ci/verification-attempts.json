@@ -16,6 +16,22 @@
         }
       ],
       "requirement_ids": []
+    },
+    {
+      "timestamp": 1797891632,
+      "commit": "4d90c0ea11957a29178bd723eb1a89bfcc172f3a",
+      "contract_digest": "a4eeac1b34c95ff3b60433a28c066a8fe117f92fa12560b81a8dac8b2b038b30",
+      "execution_digest": "2804cbe6bc8148a2e3818ee12c34b7457752b6918467777cb12cf428698a9e62",
+      "workspace_digest": "4aaa9f10f10a7c41b2febb51dbbcd5b247ae58fa6cb0805a31c488781ab05583",
+      "passed": true,
+      "commands": [
+        {
+          "command": "specsync check --spec ThreeMD",
+          "success": true,
+          "exit_code": 0
+        }
+      ],
+      "requirement_ids": []
     }
   ]
 }
