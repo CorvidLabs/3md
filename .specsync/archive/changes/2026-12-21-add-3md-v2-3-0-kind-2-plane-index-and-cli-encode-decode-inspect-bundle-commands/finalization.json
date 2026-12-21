@@ -1,0 +1,12 @@
+{
+  "schema_version": 2,
+  "change_id": "add-3md-v2-3-0-kind-2-plane-index-and-cli-encode-decode-inspect-bundle-commands",
+  "implementation_commit": "47811ed6dbf048b68c1f172e6e84384e2499880e",
+  "implementation_tree": "be0986857ac62401c320edde6cd9a0f1cc5efc89",
+  "contract_digest": "6791f61746d81cf41c56c40dfb18f6946db2ef2c54f3f816d28f2472715d73b7",
+  "workspace_digest": "b8911af4bcd35a39a713582fe66c581533676266afc837ff7d18a1ed5781dfb5",
+  "closing_digest": "a15a541830f453bbda1be08cfe7dcbb55a69db7b508fe2b287394de06bd75ea7",
+  "review_digest": "7bca47d5e809292d8b18fad2d487f97d661ab86097d7bcc9d77595456b7eb8c3",
+  "finalization_digest": "08a00c1011532fafc98feba808cf968fa46b1766725431d8d82b2e154cc5eef0",
+  "timestamp": 1797890795
+}

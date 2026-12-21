@@ -1,6 +1,6 @@
 ---
 id: add-3md-v2-3-0-kind-2-plane-index-and-cli-encode-decode-inspect-bundle-commands
-state: verifying
+state: archived
 type: feature
 base_commit: 05d59463a24dc9e32b75e1658f20fa6bbef51a19
 ---

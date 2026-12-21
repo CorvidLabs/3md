@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "workflow_version": 3,
+  "workflow_origin_version": 2,
+  "id": "add-3md-v2-3-0-kind-2-plane-index-and-cli-encode-decode-inspect-bundle-commands",
+  "slug": "add-3md-v2-3-0-kind-2-plane-index-and-cli-encode-decode-inspect-bundle-commands",
+  "title": "Add 3md v2.3.0 kind-2 plane index and CLI encode decode inspect bundle commands",
+  "description": "Add 3md v2.3.0 kind-2 plane index and CLI encode decode inspect bundle commands",
+  "kind": "feature",
+  "state": "archived",
+  "canonical_applied": true,
+  "base_commit": "05d59463a24dc9e32b75e1658f20fa6bbef51a19",
+  "created_at": 1797890468,
+  "updated_at": 1797890798,
+  "affected_specs": [
+    "ThreeMDCLI",
+    "ThreeMD"
+  ],
+  "affected_paths": [
+    "Sources/CLI/main.swift",
+    "Sources/ThreeMD/DocumentStorageCodec.swift",
+    "Sources/ThreeMD/DocumentStoragePlaneIndex.swift",
+    "Tests/ThreeMDTests/DocumentStoragePlaneIndexTests.swift",
+    "rust/src/storage.rs",
+    "rust/src/structured.rs",
+    "specs/ThreeMD/ThreeMD.spec.md",
+    "specs/ThreeMDCLI/ThreeMDCLI.spec.md"
+  ],
+  "no_spec_change": true,
+  "no_spec_change_rationale": "Specs ThreeMD.spec.md and ThreeMDCLI.spec.md are already updated directly in 05d5946 with 100% export coverage.",
+  "acceptance_criteria": [
+    "Swift 326/326 tests, Rust all tests, swift-format, clippy, CLI smoke, and specsync check --strict (100% coverage) all pass"
+  ],
+  "selected_artifacts": [
+    "context",
+    "requirements",
+    "plan",
+    "tasks",
+    "testing",
+    "docs",
+    "design"
+  ],
+  "dependencies": [],
+  "answers": {
+    "architecture_risk": "no",
+    "constraints": "none",
+    "public_contract": "no"
+  }
+}
