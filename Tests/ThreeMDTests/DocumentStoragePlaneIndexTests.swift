@@ -48,12 +48,16 @@ final class DocumentStoragePlaneIndexTests: XCTestCase {
 
     func testDecodePlaneMatchesFullDecodeAcrossAllFormats() throws {
         let document = sampleDocument()
-        let encodedFormats: [Data] = [
+        var encodedFormats: [Data] = [
             try DocumentStorageCodec.encode(document, format: .binary(compression: .none)),
-            try DocumentStorageCodec.encode(document, format: .binary(compression: .lzfse)),
             try DocumentStorageCodec.encodeTextContainer(document, compression: .none),
             try DocumentStorageCodec.encode(document, format: .text),
         ]
+        #if canImport(Compression)
+            encodedFormats.append(
+                try DocumentStorageCodec.encode(document, format: .binary(compression: .lzfse))
+            )
+        #endif
 
         for data in encodedFormats {
             let full = try DocumentStorageCodec.decode(data)
@@ -75,12 +79,16 @@ final class DocumentStoragePlaneIndexTests: XCTestCase {
 
     func testPlaneIndexMatchesFullDecodeAcrossAllFormats() throws {
         let document = sampleDocument()
-        let encodedFormats: [Data] = [
+        var encodedFormats: [Data] = [
             try DocumentStorageCodec.encode(document, format: .binary(compression: .none)),
-            try DocumentStorageCodec.encode(document, format: .binary(compression: .lzfse)),
             try DocumentStorageCodec.encodeTextContainer(document, compression: .none),
             try DocumentStorageCodec.encode(document, format: .text),
         ]
+        #if canImport(Compression)
+            encodedFormats.append(
+                try DocumentStorageCodec.encode(document, format: .binary(compression: .lzfse))
+            )
+        #endif
 
         let expected = document.planes.map { plane in
             DocumentPlaneSummary(
