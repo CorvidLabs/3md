@@ -54,9 +54,9 @@ final class DocumentStoragePlaneIndexTests: XCTestCase {
             try DocumentStorageCodec.encode(document, format: .text),
         ]
         #if canImport(Compression)
-            encodedFormats.append(
-                try DocumentStorageCodec.encode(document, format: .binary(compression: .lzfse))
-            )
+        encodedFormats.append(
+            try DocumentStorageCodec.encode(document, format: .binary(compression: .lzfse))
+        )
         #endif
 
         for data in encodedFormats {
@@ -85,9 +85,9 @@ final class DocumentStoragePlaneIndexTests: XCTestCase {
             try DocumentStorageCodec.encode(document, format: .text),
         ]
         #if canImport(Compression)
-            encodedFormats.append(
-                try DocumentStorageCodec.encode(document, format: .binary(compression: .lzfse))
-            )
+        encodedFormats.append(
+            try DocumentStorageCodec.encode(document, format: .binary(compression: .lzfse))
+        )
         #endif
 
         let expected = document.planes.map { plane in
