@@ -7,10 +7,11 @@
   "title": "Guard lzfse plane-index test assertions for Linux CI",
   "description": "Guard lzfse plane-index test assertions for Linux CI",
   "kind": "bug_fix",
-  "state": "approved",
+  "state": "verifying",
+  "canonical_applied": true,
   "base_commit": "9fbd490caa273f1671cd9b54c5d2e44675a008ba",
   "created_at": 1797891561,
-  "updated_at": 1797891625,
+  "updated_at": 1797891631,
   "affected_specs": [
     "ThreeMD"
   ],

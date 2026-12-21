@@ -1,6 +1,6 @@
 ---
 id: guard-lzfse-plane-index-test-assertions-for-linux-ci
-state: approved
+state: verifying
 type: bug_fix
 base_commit: 9fbd490caa273f1671cd9b54c5d2e44675a008ba
 ---
