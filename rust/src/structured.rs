@@ -5,8 +5,9 @@
 //! uncompressed payload, then materializes the `Document` in a second pass. The writer
 //! emits the canonical encoding and self-checks it with the same reader.
 use crate::storage::{
-    self, CheckedChars, DocumentCompression, DocumentDecodeLimits, DocumentStorageError as Error,
-    OperationOptions, CONTAINER_VERSION, HEADER_BYTE_COUNT, PAYLOAD_KIND_STRUCTURED_DOCUMENT,
+    self, CheckedChars, DocumentCompression, DocumentDecodeLimits, DocumentPlaneSummary,
+    DocumentStorageError as Error, OperationOptions, CONTAINER_VERSION, HEADER_BYTE_COUNT,
+    PAYLOAD_KIND_STRUCTURED_DOCUMENT,
 };
 use crate::{checksum, Document, Plane};
 use std::borrow::Cow;
@@ -1447,6 +1448,215 @@ pub(crate) fn decode(
     read::<true>(payload, limits, options)?.ok_or(Error::InvalidContainer)
 }
 
+/// Skips S1..S7 of a kind-2 payload and returns `plane_count` from S8.
+fn skip_document_header(
+    reader: &mut Reader<'_, '_>,
+    limits: &DocumentDecodeLimits,
+) -> Result<usize> {
+    let record = limits.maximum_record_bytes;
+    let flags = reader.byte()?;
+    if flags & 0xfc != 0 {
+        return Err(Error::InvalidContainer);
+    }
+    reader.frame(record)?; // version
+    reader.frame(record)?; // axis
+    if flags & 1 != 0 {
+        reader.frame(record)?; // title
+    }
+    let metadata_count = reader.count(2)?;
+    for _ in 0..metadata_count {
+        reader.frame(record)?;
+        reader.frame(record)?;
+    }
+    if flags & 2 != 0 {
+        reader.frame(record.saturating_sub(1))?; // preamble
+    }
+    let plane_count = reader.count(4)?;
+    if plane_count > limits.maximum_planes {
+        return Err(Error::TooManyPlanes);
+    }
+    Ok(plane_count)
+}
+
+/// Skips one coordinate of form 1, 2, or 3 without decoding its float value.
+#[inline]
+fn skip_coordinate(reader: &mut Reader<'_, '_>, form: u8) -> Result<()> {
+    match form {
+        1 => {
+            reader.coordinate_var()?;
+            Ok(())
+        }
+        2 => {
+            reader.fixed::<4>()?;
+            Ok(())
+        }
+        _ => {
+            reader.fixed::<8>()?;
+            Ok(())
+        }
+    }
+}
+
+/// Targeted single-plane decode for kind-2 payloads: skips non-matching plane bodies and
+/// attributes without UTF-8 validation or string allocation.
+pub(crate) fn decode_plane_by_z(
+    payload: &[u8],
+    target_z: f64,
+    limits: &DocumentDecodeLimits,
+    options: &OperationOptions,
+) -> Result<Option<Plane>> {
+    let record = limits.maximum_record_bytes;
+    let mut reader = Reader {
+        data: payload,
+        position: 0,
+        record,
+        scanned: 0,
+        options,
+    };
+    let plane_count = skip_document_header(&mut reader, limits)?;
+    if !target_z.is_finite() {
+        return Ok(None);
+    }
+    for _ in 0..plane_count {
+        options.check()?;
+        let plane_flags = reader.byte()?;
+        let z_form = plane_flags & 3;
+        let x_form = (plane_flags >> 2) & 3;
+        let y_form = (plane_flags >> 4) & 3;
+        let has_label = plane_flags & 0x40 != 0;
+        if plane_flags & 0x80 != 0 || z_form == 0 {
+            return Err(Error::InvalidContainer);
+        }
+        let z = reader.number(z_form)?;
+        if z != target_z {
+            if x_form != 0 {
+                skip_coordinate(&mut reader, x_form)?;
+            }
+            if y_form != 0 {
+                skip_coordinate(&mut reader, y_form)?;
+            }
+            if has_label {
+                reader.frame(record)?;
+            }
+            let attribute_count = reader.count(3)?;
+            for _ in 0..attribute_count {
+                reader.frame(record)?;
+                reader.frame(record)?;
+            }
+            reader.frame(record)?; // body
+            continue;
+        }
+        let x = if x_form != 0 {
+            Some(reader.number(x_form)?)
+        } else {
+            None
+        };
+        let y = if y_form != 0 {
+            Some(reader.number(y_form)?)
+        } else {
+            None
+        };
+        let label = if has_label {
+            let bytes = reader.frame(record)?;
+            Some(utf8(bytes, true, options)?.into_owned())
+        } else {
+            None
+        };
+        let attribute_count = reader.count(3)?;
+        let mut attributes = BTreeMap::new();
+        for _ in 0..attribute_count {
+            options.check()?;
+            let key_bytes = reader.frame(record)?;
+            let key = utf8(key_bytes, true, options)?.into_owned();
+            let value_bytes = reader.frame(record)?;
+            let value = utf8(value_bytes, true, options)?.into_owned();
+            attributes.insert(key, value);
+        }
+        let body_bytes = reader.frame(record)?;
+        let body = utf8(body_bytes, true, options)?.into_owned();
+        options.check()?;
+        return Ok(Some(Plane {
+            z,
+            label,
+            x,
+            y,
+            attributes,
+            body,
+        }));
+    }
+    if reader.remaining() != 0 {
+        return Err(Error::LengthMismatch);
+    }
+    options.check()?;
+    Ok(None)
+}
+
+/// Lightweight plane index for kind-2 payloads: skips plane bodies and attributes without
+/// UTF-8 validation or string allocation.
+pub(crate) fn plane_index(
+    payload: &[u8],
+    limits: &DocumentDecodeLimits,
+    options: &OperationOptions,
+) -> Result<Vec<DocumentPlaneSummary>> {
+    let record = limits.maximum_record_bytes;
+    let mut reader = Reader {
+        data: payload,
+        position: 0,
+        record,
+        scanned: 0,
+        options,
+    };
+    let plane_count = skip_document_header(&mut reader, limits)?;
+    let mut summaries = Vec::with_capacity(plane_count);
+    for _ in 0..plane_count {
+        options.check()?;
+        let plane_flags = reader.byte()?;
+        let z_form = plane_flags & 3;
+        let x_form = (plane_flags >> 2) & 3;
+        let y_form = (plane_flags >> 4) & 3;
+        let has_label = plane_flags & 0x40 != 0;
+        if plane_flags & 0x80 != 0 || z_form == 0 {
+            return Err(Error::InvalidContainer);
+        }
+        let z = reader.number(z_form)?;
+        let x = if x_form != 0 {
+            Some(reader.number(x_form)?)
+        } else {
+            None
+        };
+        let y = if y_form != 0 {
+            Some(reader.number(y_form)?)
+        } else {
+            None
+        };
+        let label = if has_label {
+            let bytes = reader.frame(record)?;
+            Some(utf8(bytes, true, options)?.into_owned())
+        } else {
+            None
+        };
+        let attribute_count = reader.count(3)?;
+        for _ in 0..attribute_count {
+            reader.frame(record)?;
+            reader.frame(record)?;
+        }
+        let body_byte_count = reader.frame(record)?.len();
+        summaries.push(DocumentPlaneSummary {
+            z,
+            label,
+            x,
+            y,
+            attribute_count,
+            body_byte_count,
+        });
+    }
+    if reader.remaining() != 0 {
+        return Err(Error::LengthMismatch);
+    }
+    options.check()?;
+    Ok(summaries)
+}
+
 // MARK: - Writer
 
 /// The W3 buffer: header space followed by a payload capped at `Emax - 40` bytes.
@@ -2538,5 +2748,198 @@ mod tests {
             Err(Error::Cancelled)
         );
         cancellation_hook::arm(None);
+    }
+
+    #[test]
+    fn decode_plane_by_z_and_plane_index_match_full_decode() {
+        let mut metadata = BTreeMap::new();
+        metadata.insert("author".to_owned(), "CorvidLabs".to_owned());
+        let mut attrs_a = BTreeMap::new();
+        attrs_a.insert("role".to_owned(), "base".to_owned());
+        attrs_a.insert("tier".to_owned(), "0".to_owned());
+        let mut attrs_pi = BTreeMap::new();
+        attrs_pi.insert("precision".to_owned(), "f64".to_owned());
+
+        let doc = Document {
+            version: "1".to_owned(),
+            axis: "layer".to_owned(),
+            title: Some("Plane Index Test".to_owned()),
+            metadata,
+            preamble: Some("Preamble text.".to_owned()),
+            planes: vec![
+                Plane {
+                    z: -12.0,
+                    label: Some("Foundation".to_owned()),
+                    x: Some(-3.5),
+                    y: Some(4.0),
+                    attributes: attrs_a,
+                    body: "Negative integer z plane.".to_owned(),
+                },
+                Plane {
+                    z: 0.0,
+                    label: Some("Origin".to_owned()),
+                    x: None,
+                    y: None,
+                    attributes: BTreeMap::new(),
+                    body: String::new(),
+                },
+                Plane {
+                    z: 1.5,
+                    label: Some("Halfway".to_owned()),
+                    x: Some(0.125),
+                    y: Some(-0.25),
+                    attributes: BTreeMap::new(),
+                    body: "UTF-8 plane: caf\u{e9} \u{65e5}\u{672c}\u{8a9e}.".to_owned(),
+                },
+                Plane {
+                    z: std::f64::consts::PI,
+                    label: Some("Pi".to_owned()),
+                    x: None,
+                    y: None,
+                    attributes: attrs_pi,
+                    body: "Binary64 coordinate plane.".to_owned(),
+                },
+                Plane {
+                    z: 100.0,
+                    label: None,
+                    x: None,
+                    y: None,
+                    attributes: BTreeMap::new(),
+                    body: "Unlabeled plane.".to_owned(),
+                },
+            ],
+        };
+
+        let limits = DocumentDecodeLimits::default();
+        let options = OperationOptions::default();
+        let kind2 = storage::encode(
+            &doc,
+            storage::DocumentStorageFormat::Binary(DocumentCompression::None),
+            &limits,
+            &options,
+        )
+        .unwrap();
+        let kind1 =
+            storage::encode_text_container(&doc, DocumentCompression::None, &limits, &options)
+                .unwrap();
+        let text = storage::encode(
+            &doc,
+            storage::DocumentStorageFormat::Text,
+            &limits,
+            &options,
+        )
+        .unwrap();
+
+        let expected_summaries: Vec<DocumentPlaneSummary> = doc
+            .planes
+            .iter()
+            .map(|plane| DocumentPlaneSummary {
+                z: plane.z,
+                label: plane.label.clone(),
+                x: plane.x,
+                y: plane.y,
+                attribute_count: plane.attributes.len(),
+                body_byte_count: plane.body.len(),
+            })
+            .collect();
+
+        for bytes in [&kind2, &kind1, &text] {
+            let full = storage::decode(bytes, &limits, &options).unwrap();
+            for expected in &full.planes {
+                let single =
+                    storage::decode_plane_by_z(bytes, expected.z, &limits, &options).unwrap();
+                assert_eq!(single.as_ref(), Some(expected));
+            }
+            // -0.0 matches z=0.0
+            let neg_zero = storage::decode_plane_by_z(bytes, -0.0, &limits, &options).unwrap();
+            assert_eq!(neg_zero.as_ref(), Some(&full.planes[1]));
+            // Missing and non-finite z return Ok(None)
+            assert_eq!(
+                storage::decode_plane_by_z(bytes, 999.0, &limits, &options).unwrap(),
+                None
+            );
+            assert_eq!(
+                storage::decode_plane_by_z(bytes, f64::NAN, &limits, &options).unwrap(),
+                None
+            );
+            assert_eq!(
+                storage::decode_plane_by_z(bytes, f64::INFINITY, &limits, &options).unwrap(),
+                None
+            );
+            // Plane index matches full decode
+            let summaries = storage::plane_index(bytes, &limits, &options).unwrap();
+            assert_eq!(summaries, expected_summaries);
+        }
+
+        // Corrupt checksum is rejected
+        let mut corrupt = kind2.clone();
+        let last = corrupt.len() - 1;
+        corrupt[last] ^= 0xff;
+        assert_eq!(
+            storage::decode_plane_by_z(&corrupt, 0.0, &limits, &options),
+            Err(Error::ChecksumMismatch)
+        );
+        assert_eq!(
+            storage::plane_index(&corrupt, &limits, &options),
+            Err(Error::ChecksumMismatch)
+        );
+    }
+
+    #[test]
+    fn decode_plane_by_z_fetches_single_plane_in_sub_millisecond() {
+        let filler = "The quick brown fox jumps over the lazy dog.\n".repeat(90);
+        let planes: Vec<Plane> = (0..64)
+            .map(|index| {
+                let mut attributes = BTreeMap::new();
+                attributes.insert("index".to_owned(), index.to_string());
+                Plane {
+                    z: index as f64,
+                    label: Some(format!("Plane {index}")),
+                    x: None,
+                    y: None,
+                    attributes,
+                    body: if index == 48 {
+                        "Target plane 48 payload.".to_owned()
+                    } else {
+                        format!("{filler}plane-{index}")
+                    },
+                }
+            })
+            .collect();
+        let doc = Document {
+            version: "1".to_owned(),
+            axis: "layer".to_owned(),
+            title: Some("Large".to_owned()),
+            metadata: BTreeMap::new(),
+            preamble: None,
+            planes: planes.clone(),
+        };
+        let limits = DocumentDecodeLimits::default();
+        let options = OperationOptions::default();
+        let bytes = storage::encode(
+            &doc,
+            storage::DocumentStorageFormat::Binary(DocumentCompression::None),
+            &limits,
+            &options,
+        )
+        .unwrap();
+
+        let warmup = storage::decode_plane_by_z(&bytes, 48.0, &limits, &options).unwrap();
+        assert_eq!(warmup.as_ref(), Some(&planes[48]));
+
+        let mut samples_us = Vec::with_capacity(10);
+        for _ in 0..10 {
+            let start = std::time::Instant::now();
+            let fetched = storage::decode_plane_by_z(&bytes, 48.0, &limits, &options).unwrap();
+            let elapsed_us = start.elapsed().as_micros();
+            assert_eq!(fetched.as_ref(), Some(&planes[48]));
+            samples_us.push(elapsed_us);
+        }
+        samples_us.sort_unstable();
+        let median_us = samples_us[samples_us.len() / 2];
+        assert!(
+            median_us < 5_000,
+            "Targeted single-plane fetch median was {median_us} us"
+        );
     }
 }

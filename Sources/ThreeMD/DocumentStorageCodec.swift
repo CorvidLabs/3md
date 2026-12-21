@@ -145,7 +145,7 @@ public enum DocumentStorageCodec {
     // MARK: - Private Methods
 
     /// D4 to D12 of SPEC 11.1 over the complete input; the payload itself is decoded afterwards (D13, D14).
-    private static func checkedHeader(
+    internal static func checkedHeader(
         _ bytes: UnsafeRawBufferPointer,
         limits: DocumentDecodeLimits
     ) throws -> CheckedHeader {
@@ -184,10 +184,10 @@ public enum DocumentStorageCodec {
     }
 
     /// The header fields that steps D13 and D14 need after D4 to D12 passed.
-    private struct CheckedHeader {
-        fileprivate let kind: DocumentPayloadKind
-        fileprivate let compression: DocumentCompression
-        fileprivate let decodedByteCount: Int
+    internal struct CheckedHeader {
+        internal let kind: DocumentPayloadKind
+        internal let compression: DocumentCompression
+        internal let decodedByteCount: Int
     }
 }
 
